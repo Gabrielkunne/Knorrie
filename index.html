@@ -106,17 +106,38 @@
     }
 
     [data-theme="ocean"] {
-      --bg-base: #eaf9f8;
-      --accent: #0d9488;
-      --accent-soft: rgba(13, 148, 136, 0.16);
-      --accent-border: rgba(13, 148, 136, 0.4);
-      --accent-text: #0f766e;
-      --chart-stroke: #0d9488;
-      --chart-fill-1: rgba(13, 148, 136, 0.32);
-      --blob-1: rgba(45, 212, 191, 0.58);
-      --blob-2: rgba(253, 224, 71, 0.42);
-      --blob-3: rgba(56, 189, 248, 0.48);
-      --blob-4: rgba(167, 243, 208, 0.5);
+      --bg-base: #d8f4f8;
+      --glass-bg: rgba(224, 249, 253, 0.56);
+      --glass-bg-strong: rgba(235, 252, 255, 0.78);
+      --glass-bg-subtle: rgba(207, 245, 252, 0.48);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-border-subtle: rgba(103, 232, 249, 0.45);
+
+      --nav-glass-bg: rgba(207, 246, 253, 0.52);
+      --nav-glass-border: rgba(255, 255, 255, 0.9);
+      --nav-lens-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(165, 243, 252, 0.6));
+      --nav-shadow: 0 20px 44px -14px rgba(14, 116, 144, 0.28), 0 6px 16px -8px rgba(8, 145, 178, 0.18);
+
+      --text-primary: #063140;
+      --text-secondary: #155366;
+      --text-muted: #2c7a8f;
+
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.16);
+      --accent-border: rgba(2, 132, 199, 0.44);
+      --accent-text: #0369a1;
+
+      --chart-stroke: #0891b2;
+      --chart-fill-1: rgba(6, 182, 212, 0.38);
+      --chart-fill-2: rgba(14, 165, 233, 0.04);
+
+      --shadow-soft: 0 10px 28px -12px rgba(14, 116, 144, 0.22);
+      --shadow-ambient: 0 24px 60px -18px rgba(3, 105, 161, 0.24);
+
+      --blob-1: rgba(6, 182, 212, 0.62);
+      --blob-2: rgba(56, 189, 248, 0.58);
+      --blob-3: rgba(45, 212, 191, 0.52);
+      --blob-4: rgba(125, 211, 252, 0.56);
     }
 
     [data-theme="sunset"] {
@@ -676,12 +697,49 @@
        Hero Stage & Piggy Bank
        ============================ */
     .hero-stage {
-      padding: 18px 18px 22px;
+      padding: 56px 18px 22px;
       text-align: center;
+    }
+    .hero-goal-btn,
+    .hero-goal-btn[data-liquid-btn] {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow:
+        0 3px 0 rgba(15, 76, 92, 0.08),
+        var(--shadow-soft),
+        inset 0 1px 1px rgba(255, 255, 255, 0.72);
+      white-space: nowrap;
+    }
+    .hero-goal-btn.is-active,
+    .hero-goal-btn.is-active[data-liquid-btn] {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+    [data-theme="dark"] .hero-goal-btn,
+    [data-theme="dark"] .hero-goal-btn[data-liquid-btn] {
+      box-shadow:
+        0 3px 0 rgba(0, 0, 0, 0.35),
+        var(--shadow-soft),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16);
     }
     .pig-arena {
       position: relative;
-      height: 232px;
+      height: 256px;
+      padding-top: 28px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -689,18 +747,19 @@
     }
     .speech-bubble {
       position: absolute;
-      top: 4px;
+      top: -6px;
       left: 50%;
       transform: translateX(-50%) translateY(8px) scale(0.92);
-      max-width: 92%;
-      padding: 10px 16px;
+      width: max-content;
+      max-width: 96%;
+      padding: 10px 14px;
       border-radius: 20px;
       background: var(--glass-bg-strong);
       backdrop-filter: blur(20px) saturate(190%);
       -webkit-backdrop-filter: blur(20px) saturate(190%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--shadow-soft);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 650;
       line-height: 1.3;
       color: var(--text-primary);
@@ -712,6 +771,10 @@
     .speech-bubble.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0) scale(1);
+    }
+    .speech-bubble.is-clickable {
+      pointer-events: auto;
+      cursor: pointer;
     }
     .speech-bubble::after {
       content: '';
@@ -750,6 +813,71 @@
     .piggy-svg.bounce { animation: pigBounce 0.72s var(--spring); }
     .piggy-svg.wiggle { animation: pigWiggle 0.55s ease; }
     .piggy-svg.withdraw { animation: pigWithdraw 0.6s ease; }
+    .piggy-svg.is-broke {
+      filter: grayscale(0.58) brightness(0.93) drop-shadow(0 14px 20px rgba(30, 41, 59, 0.22));
+      animation: pigBrokeIdle 5.5s ease-in-out infinite;
+    }
+    .piggy-svg.is-broke.wiggle { animation: pigWiggle 0.55s ease; }
+    .piggy-svg.is-broke.pet { animation: pigBounce 0.72s var(--spring); }
+    .piggy-svg.is-low {
+      filter: saturate(0.72) brightness(0.97) drop-shadow(0 16px 22px rgba(100, 116, 139, 0.24));
+      animation: pigLowIdle 4.8s ease-in-out infinite;
+    }
+    .piggy-svg.is-low.wiggle { animation: pigWiggle 0.55s ease; }
+    .piggy-svg.is-low.pet { animation: pigBounce 0.72s var(--spring); }
+    .piggy-svg.is-rich {
+      filter: drop-shadow(0 18px 30px rgba(245, 158, 11, 0.42)) saturate(1.12) brightness(1.03);
+    }
+    /* Knorrie kijkt omhoog naar zijn tekstballon */
+    #pigEyeNormal {
+      transition: transform 0.3s var(--spring);
+      transform-origin: 172px 102px;
+    }
+    .piggy-svg.is-reading #pigEyeNormal {
+      transform: translate(-1px, -3.5px);
+    }
+    .piggy-svg.is-reading {
+      transform: rotate(-3deg) translateY(-2px);
+    }
+    .piggy-svg.is-gold {
+      filter: hue-rotate(15deg) saturate(1.45) brightness(1.08) drop-shadow(0 20px 36px rgba(245, 158, 11, 0.62));
+    }
+    .piggy-svg.is-gold #pigBodyEllipse,
+    .piggy-svg.is-gold ellipse[fill="url(#pigBodyGrad)"] {
+      fill: url(#goldBodyGrad);
+    }
+    .piggy-svg.is-gold ellipse[fill="url(#snoutGrad)"] {
+      fill: url(#goldSnoutGrad);
+    }
+    .piggy-svg.is-gold path[fill="url(#earFrontGrad)"] {
+      fill: url(#goldEarFrontGrad);
+    }
+    .piggy-svg.is-gold path[fill="url(#earBackGrad)"] {
+      fill: url(#goldEarBackGrad);
+    }
+    .piggy-svg.is-gold rect[fill="url(#legFrontGrad)"] {
+      fill: url(#goldLegFrontGrad);
+    }
+    .piggy-svg.is-gold rect[fill="url(#legBackGrad)"] {
+      fill: url(#goldLegBackGrad);
+    }
+    .piggy-svg.is-gold path[stroke="#df5a9b"] {
+      stroke: #d97706;
+    }
+    #pigRichOverlay {
+      transition: opacity 0.35s ease;
+    }
+    @keyframes pigLowIdle {
+      0%, 100% { transform: translateY(1px) rotate(-0.8deg) scale(0.995); }
+      50% { transform: translateY(-1px) rotate(0.5deg) scale(1); }
+    }
+    @keyframes pigBrokeIdle {
+      0%, 100% { transform: translateY(2px) rotate(-1.5deg) scale(0.985); }
+      50% { transform: translateY(5px) rotate(-2.2deg) scale(0.98); }
+    }
+    #pigBrokeOverlay {
+      transition: opacity 0.35s ease;
+    }
     @keyframes pigIdle {
       0%, 100% { transform: translateY(0) scale(1, 1); }
       50% { transform: translateY(-4px) scale(1.012, 0.992); }
@@ -819,10 +947,28 @@
       top: 56%;
       font-size: 16px;
       animation: sparklePop 0.9s var(--smooth) forwards;
-    }
-    @keyframes sparklePop {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2) rotate(var(--rot)); }
+      function showSpeech(text, duration = 3600, onClick = null) {
+        const el = document.getElementById('speechBubble');
+        if (!el) return;
+        el.textContent = text;
+        if (typeof onClick === 'function') {
+          el.classList.add('is-clickable');
+          el.onclick = () => {
+            el.classList.remove('show', 'is-clickable');
+            el.onclick = null;
+            onClick();
+          };
+        } else {
+          el.classList.remove('is-clickable');
+          el.onclick = null;
+        }
+        el.classList.add('show');
+        clearTimeout(speechTimer);
+        speechTimer = setTimeout(() => {
+          el.classList.remove('show', 'is-clickable');
+          el.onclick = null;
+        }, duration);
+      }
     }
 
     /* Balance */
@@ -1529,7 +1675,7 @@
 
             <!-- Floating gold coin above slot -->
             <circle cx="31" cy="15" r="6.2" fill="url(#logoCoin)" stroke="#fde047" stroke-width="1.2"/>
-            <text x="31" y="18.4" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="800" fill="#78350f">€</text>
+            <text id="logoCoinSymbol" x="31" y="18.4" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="800" fill="#78350f">€</text>
 
             <!-- Curled tail -->
             <path d="M16 37c-4-1-5-6-2-7.5" stroke="#ffd6e8" stroke-width="2.6" stroke-linecap="round" fill="none"/>
@@ -1573,6 +1719,16 @@
     <!-- SCREEN 1: SPAARVARKEN -->
     <section class="screen active" id="screen-home">
       <div class="glass hero-stage">
+        <button type="button" class="hero-goal-btn" id="heroGoalBtn" data-liquid-btn aria-label="Spaardoel instellen">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.16 10.66A7.9 7.9 0 1 1 13.34 6.84"/>
+            <path d="M14.08 12.35A4.4 4.4 0 1 1 11.65 9.92"/>
+            <circle cx="10" cy="14" r="2" fill="var(--danger, #f43f5e)" stroke="none"/>
+            <path d="M10.2 13.8L20.2 3.8"/>
+            <path d="M18 2.6V6H21.4" stroke="var(--danger, #f43f5e)" stroke-width="1.9"/>
+          </svg>
+          <span id="heroGoalBtnLabel">Spaardoel</span>
+        </button>
         <div class="pig-arena">
           <div class="speech-bubble" id="speechBubble" role="status" aria-live="polite"></div>
           <div class="coin-fx" id="coinFx" aria-hidden="true">€</div>
@@ -1636,6 +1792,36 @@
                   <stop offset="0%" stop-color="rgba(255, 86, 136, 0.48)"/>
                   <stop offset="100%" stop-color="rgba(255, 86, 136, 0)"/>
                 </radialGradient>
+                <!-- Gouden kleurverlopen voor € 100,00+ -->
+                <radialGradient id="goldBodyGrad" cx="34%" cy="26%" r="76%">
+                  <stop offset="0%" stop-color="#fef9c3"/>
+                  <stop offset="32%" stop-color="#fde047"/>
+                  <stop offset="68%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </radialGradient>
+                <radialGradient id="goldSnoutGrad" cx="34%" cy="28%" r="74%">
+                  <stop offset="0%" stop-color="#fef3c7"/>
+                  <stop offset="58%" stop-color="#fbbf24"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </radialGradient>
+                <linearGradient id="goldEarBackGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fbbf24"/>
+                  <stop offset="100%" stop-color="#92400e"/>
+                </linearGradient>
+                <linearGradient id="goldEarFrontGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+                  <stop offset="0%" stop-color="#fef08a"/>
+                  <stop offset="55%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+                <linearGradient id="goldLegBackGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#d97706"/>
+                  <stop offset="100%" stop-color="#92400e"/>
+                </linearGradient>
+                <linearGradient id="goldLegFrontGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fde047"/>
+                  <stop offset="70%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
               </defs>
 
               <!-- Soft rose-tinted ambient shadow -->
@@ -1707,16 +1893,46 @@
               </g>
 
               <!-- Glossy 3D-feeling snout -->
-              <ellipse cx="209" cy="121" rx="20" ry="23" fill="rgba(166, 38, 96, 0.2)"/>
-              <ellipse cx="211" cy="116" rx="21" ry="25" fill="url(#snoutGrad)" stroke="rgba(255,255,255,0.72)" stroke-width="2"/>
-              <ellipse cx="205" cy="102" rx="10" ry="5" transform="rotate(-14 205 102)" fill="rgba(255,255,255,0.55)"/>
-              <ellipse cx="205" cy="116" rx="3.4" ry="5.6" fill="#6d1942"/>
-              <ellipse cx="217" cy="116" rx="3.4" ry="5.6" fill="#6d1942"/>
-              <ellipse cx="204" cy="113.5" rx="1.1" ry="1.8" fill="rgba(255,255,255,0.22)"/>
-              <ellipse cx="216" cy="113.5" rx="1.1" ry="1.8" fill="rgba(255,255,255,0.22)"/>
+              <ellipse cx="204" cy="117" rx="18" ry="20" fill="rgba(166, 38, 96, 0.16)"/>
+              <ellipse cx="206" cy="113" rx="19" ry="21" fill="url(#snoutGrad)" stroke="rgba(255,255,255,0.75)" stroke-width="1.8"/>
+              <ellipse cx="200" cy="102" rx="8.5" ry="4" transform="rotate(-14 200 102)" fill="rgba(255,255,255,0.58)"/>
+              <ellipse cx="201" cy="113" rx="2.9" ry="4.8" fill="#6d1942"/>
+              <ellipse cx="211" cy="113" rx="2.9" ry="4.8" fill="#6d1942"/>
+              <ellipse cx="200.2" cy="111.1" rx="0.95" ry="1.4" fill="rgba(255,255,255,0.28)"/>
+              <ellipse cx="210.2" cy="111.1" rx="0.95" ry="1.4" fill="rgba(255,255,255,0.28)"/>
 
               <!-- Sweet smile -->
-              <path id="pigSmile" d="M177 136 Q188 145 198 134" stroke="#7d204d" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+              <path id="pigSmile" d="M168 134 Q179 143 190 135" stroke="#7d204d" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+              <!-- Rijke details (alleen zichtbaar bij € 50,00 of meer) -->
+              <g id="pigRichOverlay" style="display:none;">
+                <g transform="translate(114, 16) rotate(-6)">
+                  <path d="M4 34 L0 10 L14 22 L24 4 L34 22 L48 10 L44 34 Z" fill="url(#logoCoin)" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+                  <rect x="3" y="30" width="42" height="6" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+                  <circle cx="24" cy="18" r="2.6" fill="#fef08a"/>
+                  <circle cx="12" cy="24" r="2" fill="#f472b6"/>
+                  <circle cx="36" cy="24" r="2" fill="#38bdf8"/>
+                </g>
+              </g>
+
+              <!-- Arm & gebroken details (alleen zichtbaar bij € 0,00) -->
+              <g id="pigBrokeOverlay" style="display:none;">
+                <!-- Kleine barst op de zijkant/buik -->
+                <path d="M126 78 L119 92 L128 103 L121 116 L130 128" stroke="#475569" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88"/>
+                <path d="M128 103 L137 107" stroke="#475569" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.72"/>
+                <path d="M119 92 L111 94" stroke="#475569" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.65"/>
+                <!-- Pleister over de barst -->
+                <g transform="rotate(-24 106 118)">
+                  <rect x="90" y="110" width="32" height="16" rx="5" fill="#fde6d2" stroke="#d4a373" stroke-width="1.4"/>
+                  <rect x="101" y="110" width="10" height="16" fill="#fff5eb" opacity="0.85"/>
+                  <circle cx="95" cy="115" r="1" fill="#c08a58"/>
+                  <circle cx="95" cy="121" r="1" fill="#c08a58"/>
+                  <circle cx="117" cy="115" r="1" fill="#c08a58"/>
+                  <circle cx="117" cy="121" r="1" fill="#c08a58"/>
+                </g>
+                <!-- Klein traantje bij het oog -->
+                <path d="M167 110 C164 115, 164 120, 167 120 C170 120, 170 115, 167 110 Z" fill="#60a5fa" opacity="0.88"/>
+              </g>
             </svg>
           </button>
         </div>
@@ -1900,45 +2116,39 @@
               <button type="button" class="motion-btn" data-lang="en" data-liquid-btn>English</button>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="settings-group">
-        <div class="group-title" id="groupSoundTitle">Geluid &amp; Privacy</div>
-        <div class="glass-card" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="setting-row">
-            <div class="setting-info">
-              <h3 id="soundToggleTitle">Geluidseffecten</h3>
-              <p id="soundToggleDesc">Hoor een helder muntje-geluid bij het sparen.</p>
+          <div class="field-stack">
+            <span class="field-label" id="currencyLabel">Valuta / Currency</span>
+            <div class="motion-grid" style="grid-template-columns:repeat(4,1fr);">
+              <button type="button" class="motion-btn" data-currency="auto" data-liquid-btn>Auto</button>
+              <button type="button" class="motion-btn" data-currency="EUR" data-liquid-btn>€ EUR</button>
+              <button type="button" class="motion-btn" data-currency="USD" data-liquid-btn>$ USD</button>
+              <button type="button" class="motion-btn" data-currency="GBP" data-liquid-btn>£ GBP</button>
+              <button type="button" class="motion-btn" data-currency="CHF" data-liquid-btn>CHF</button>
+              <button type="button" class="motion-btn" data-currency="JPY" data-liquid-btn>¥ JPY</button>
+              <button type="button" class="motion-btn" data-currency="SEK" data-liquid-btn>kr SEK</button>
+              <button type="button" class="motion-btn" data-currency="PLN" data-liquid-btn>zł PLN</button>
             </div>
-            <label class="switch"><input type="checkbox" id="soundToggle" /><span class="switch-track"></span></label>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="btn-pill primary" id="testDepositSoundBtn" data-liquid-btn>🪙 Test muntje</button>
-          </div>
-          <div class="setting-row">
-            <div class="setting-info">
-              <h3 id="hapticToggleTitle">Trilfeedback</h3>
-              <p id="hapticToggleDesc">Korte tik bij het indrukken van knoppen.</p>
-            </div>
-            <label class="switch"><input type="checkbox" id="hapticToggle" /><span class="switch-track"></span></label>
-          </div>
-          <div class="setting-row">
-            <div class="setting-info">
-              <h3 id="hideDefTitle">Saldo standaard verbergen</h3>
-              <p id="hideDefDesc">Start met •••• voor extra privacy.</p>
-            </div>
-            <label class="switch"><input type="checkbox" id="hideDefaultToggle" /><span class="switch-track"></span></label>
           </div>
         </div>
       </div>
 
       <div class="settings-group">
         <div class="group-title" id="groupDataTitle">Gegevens</div>
-        <div class="glass-card">
-          <div class="btn-row">
-            <button type="button" class="btn-pill danger" id="clearTxBtn" data-liquid-btn>Alle transacties wissen</button>
-            <button type="button" class="btn-pill" id="resetAppBtn" data-liquid-btn>App resetten</button>
+        <div class="glass-card" style="display:flex;flex-direction:column;gap:8px;padding:12px 14px;">
+          <div class="field-stack" style="gap:4px;">
+            <label class="field-label" for="personalCodeInput" id="personalCodeLabel" style="font-size:0.75rem;">Persoonlijke code (opslaan &amp; ophalen)</label>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="text" class="text-input" id="personalCodeInput" maxlength="32" placeholder="Bijv. knorrie123" autocomplete="off" style="flex:1;min-width:0;padding:8px 12px;font-size:0.84rem;border-radius:12px;" />
+              <button type="button" class="btn-pill primary" id="confirmPersonalCodeBtn" data-liquid-btn style="padding:8px 12px;font-size:0.78rem;flex-shrink:0;">Bevestig</button>
+            </div>
+            <div class="btn-row" style="gap:6px;margin-top:2px;">
+              <button type="button" class="btn-pill primary" id="saveToCodeBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Opslaan op code</button>
+              <button type="button" class="btn-pill" id="loadFromCodeBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Ophalen met code</button>
+            </div>
+          </div>
+          <div class="btn-row" style="gap:6px;padding-top:6px;border-top:1px solid var(--glass-border-subtle);">
+            <button type="button" class="btn-pill danger" id="clearTxBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Alle transacties wissen</button>
+            <button type="button" class="btn-pill" id="resetAppBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">App resetten</button>
           </div>
         </div>
       </div>
@@ -1972,7 +2182,7 @@
         <button type="button" class="icon-btn" id="closeMoneyModalBtn" data-liquid-btn aria-label="Sluit">✕</button>
       </div>
       <div class="money-input-wrap">
-        <span>€</span>
+        <span id="moneyModalCurrencySymbol">€</span>
         <input type="text" inputmode="decimal" class="money-input" id="moneyInput" placeholder="0,00" />
       </div>
       <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px;">
@@ -2034,26 +2244,66 @@
       </div>
       <p id="confirmMessage" style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:16px;"></p>
       <div class="action-grid">
-        <button type="button" class="btn-pill" id="confirmCancelBtn" data-liquid-btn>Annuleren</button>
-        <button type="button" class="btn-pill danger" id="confirmOkBtn" data-liquid-btn>Bevestigen</button>
+  <!-- Set / Edit Savings Goal Modal -->
+  <div class="modal-overlay" id="goalModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet" id="goalModalSheet">
+      <div class="modal-head">
+        <h2 id="goalModalTitle">Spaardoel instellen</h2>
+        <button type="button" class="icon-btn" id="closeGoalModalBtn" data-liquid-btn aria-label="Sluit">✕</button>
+      </div>
+      <div class="field-stack" style="margin-bottom:10px;">
+        <label class="field-label" for="goalModalNameInput" id="goalModalNameLabel">Waar spaar je voor?</label>
+        <input type="text" class="text-input" id="goalModalNameInput" maxlength="32" placeholder="Bijv. Nieuwe fiets" />
+      </div>
+      <div class="field-stack" style="margin-bottom:8px;">
+        <label class="field-label" for="goalModalAmountInput" id="goalModalAmountLabel">Doelbedrag (€)</label>
+        <input type="text" inputmode="decimal" class="text-input" id="goalModalAmountInput" placeholder="Bijv. 100,00" />
+      </div>
+      <div class="inline-error" id="goalModalError"></div>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="btn-pill danger" id="goalModalRemoveBtn" data-liquid-btn style="display:none;align-items:center;justify-content:center;flex-shrink:0;">Verwijderen</button>
+        <button type="button" class="cta-btn cta-in" id="goalModalSaveBtn" data-liquid-btn style="flex:1;">Opslaan</button>
       </div>
     </div>
   </div>
 
-  <!-- Adjust Balance Modal -->
-  <div class="modal-overlay" id="adjustModal" role="dialog" aria-modal="true">
+  <!-- Welcome / Goal Prompt Modal -->
+  <div class="modal-overlay" id="welcomeGoalModal" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h2>Saldo corrigeren</h2>
-        <button type="button" class="icon-btn" id="closeAdjustBtn" data-liquid-btn aria-label="Sluit">✕</button>
+        <h2 id="welcomeModalTitle">Hoi! Ik ben Knorrie 🐷</h2>
+        <button type="button" class="icon-btn" id="closeWelcomeGoalBtn" data-liquid-btn aria-label="Sluit">✕</button>
       </div>
-      <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:12px;">Vul het echte totaalbedrag in dat nu in je spaarpot zit. We maken automatisch een correctie-regel aan.</p>
-      <div class="money-input-wrap">
-        <span>€</span>
-        <input type="text" inputmode="decimal" class="money-input" id="adjustInput" placeholder="0,00" />
+
+      <!-- Stap 1: Knorrie stelt zich eerst voor -->
+      <div id="welcomeStepIntro" style="text-align:center;">
+        <div style="width:92px;height:92px;margin:4px auto 14px;border-radius:28px;display:grid;place-items:center;font-size:3.2rem;background:linear-gradient(135deg,rgba(244,114,182,0.28),rgba(16,185,129,0.24));border:1px solid var(--glass-border);box-shadow:var(--shadow-soft);">
+          🐷
+        </div>
+        <p id="welcomeModalDesc" style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:18px;line-height:1.5;">
+          Leuk dat je er bent! Ik pas goed op al je centjes. Zullen we samen kijken waar jij voor wilt sparen?
+        </p>
+        <div class="action-grid">
+          <button type="button" class="btn-pill" id="skipWelcomeGoalBtn" data-liquid-btn>Later</button>
+          <button type="button" class="cta-btn cta-in" id="nextWelcomeStepBtn" data-liquid-btn>Volgende →</button>
+        </div>
       </div>
-      <div class="inline-error" id="adjustError"></div>
-      <button type="button" class="cta-btn cta-in" id="applyAdjustBtn" data-liquid-btn style="width:100%;">Saldo bijwerken</button>
+
+      <!-- Stap 2: Invullen waar je voor spaart -->
+      <div id="welcomeStepGoal" style="display:none;">
+        <div class="field-stack" style="margin-bottom:10px;">
+          <label class="field-label" for="welcomeGoalNameInput" id="welcomeGoalNameLabel">Waar spaar je voor?</label>
+          <input type="text" class="text-input" id="welcomeGoalNameInput" maxlength="32" placeholder="Bijv. Nieuwe fiets" />
+        </div>
+        <div class="field-stack" style="margin-bottom:14px;">
+          <label class="field-label" for="welcomeGoalAmountInput" id="welcomeGoalAmountLabel">Doelbedrag (€, optioneel)</label>
+          <input type="text" inputmode="decimal" class="text-input" id="welcomeGoalAmountInput" placeholder="Bijv. 100,00" />
+        </div>
+        <div class="action-grid">
+          <button type="button" class="btn-pill" id="backWelcomeStepBtn" data-liquid-btn>← Terug</button>
+          <button type="button" class="cta-btn cta-in" id="saveWelcomeGoalBtn" data-liquid-btn>Opslaan</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2082,6 +2332,7 @@
           blur: 22,
           motion: 'normal',
           language: 'auto',
+          currency: 'auto',
           sound: true,
           haptic: true,
           hideDefault: false,
@@ -2282,15 +2533,15 @@
           errInvalidAmt: 'Enter a valid amount greater than €0.00.',
           errNotEnough: "I don't have that much saved yet!",
           errNotEnoughModal: "There isn't that much in your piggy bank yet!",
-          errInvalidCode: "That doesn't look like a valid sync code (starts with SV1-).",
-          errReadCode: 'Could not read sync code.',
+          errInvalidCode: 'This does not look like a valid sync code (starts with SV1-).',
+          errReadCode: 'Could not read the code.',
           errInvalidZero: 'Enter a valid amount (0 or higher).',
           confirmDelTitle: 'Delete transaction?',
-          confirmDelMsg: (amt, label) => `Delete ${amt} (${label})?`,
+          confirmDelMsg: (amt, label) => `Do you want to delete ${amt} (${label})?`,
           confirmClearTitle: 'Clear all transactions?',
-          confirmClearMsg: 'Your balance will return to €0.00. Your settings will be kept.',
-          confirmResetTitle: 'Reset entire app?',
-          confirmResetMsg: 'All transactions and settings will be reset to their defaults.',
+          confirmClearMsg: 'Your balance will return to 0.00. Your settings will be kept.',
+          confirmResetTitle: 'Reset app completely?',
+          confirmResetMsg: 'All transactions and settings will be reset to defaults.',
           btnCancel: 'Cancel',
           btnConfirm: 'Confirm',
           adjustTitle: 'Adjust balance',
@@ -2302,20 +2553,20 @@
           groupSound: 'Sound & Privacy',
           groupData: 'Data',
           pressEffectLabel: 'Button press effect',
-          languageLabel: 'Language / Taal',
+          languageLabel: 'Taal / Language',
           langAuto: 'Auto',
-          motionLabels: { off: 'Off', subtle: 'Light', normal: 'Normal', bouncy: 'Deep' },
+          motionLabels: { off: 'Off', subtle: 'Subtle', normal: 'Normal', bouncy: 'Deep' },
           themeLabels: { light: 'Fresh Light', dark: 'Soft Dark', ocean: 'Ocean Mint', sunset: 'Sunset' },
           testCoin: '🪙 Test coin',
           pigThank: (namePart, amt) => [
             `Thank you${namePart}! ${amt} is safely inside!`,
             `How sweet! Thanks for the ${amt}!`,
-            `Oink oink, thank you${namePart}! One step richer!`,
+            `Oink oink, thanks${namePart}! One step richer!`,
             `Awesome! ${amt} added, I'm shining!`,
           ],
-          pigGoal100: (namePart) => `Wow${namePart}! You reached 100% of your goal! 🎉`,
-          pigGoal75: (namePart) => `Already at 75%! Keep going${namePart}!`,
-          pigGoal50: () => `Halfway there! 50% of your goal reached!`,
+          pigGoal100: (namePart) => `Wow${namePart}! Your savings goal is 100% reached! 🎉`,
+          pigGoal75: (namePart) => `Already at 75% of your goal! Keep going${namePart}!`,
+          pigGoal50: () => `Halfway there! 50% of your savings goal reached!`,
           pigOut: (amt) => `No problem, enjoy your ${amt}!`,
           pigTap: (namePart) => [
             `Oink oink! Got any spare change?`,
@@ -2326,7 +2577,7 @@
             'Zakgeld': 'Allowance',
             'Werk': 'Work',
             'Cadeau': 'Gift',
-            'Statiegeld': 'Deposit refund',
+            'Statiegeld': 'Deposit',
             'Boodschappen': 'Groceries',
             'Iets leuks': 'Something fun',
             'Overig': 'Other',
@@ -2337,10 +2588,76 @@
       function detectLang() {
         const pref = (state && state.settings && state.settings.language) || 'auto';
         if (pref === 'nl' || pref === 'en') return pref;
+        const rawLangs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || navigator.userLanguage || 'en'];
+        for (const entry of rawLangs) {
+          const code = String(entry || '').toLowerCase();
+          if (code.startsWith('nl')) return 'nl';
+          if (code.startsWith('en')) return 'en';
+        }
+        return String(rawLangs[0] || '').toLowerCase().startsWith('nl') ? 'nl' : 'en';
+      }
+
+      function getCurrencyMeta(code) {
+        const map = {
+          EUR: { symbol: '€', minor: '¢' },
+          USD: { symbol: '$', minor: '¢' },
+          GBP: { symbol: '£', minor: 'p' },
+          CHF: { symbol: 'CHF', minor: 'rp' },
+          JPY: { symbol: '¥', minor: '¥' },
+          SEK: { symbol: 'kr', minor: 'öre' },
+          NOK: { symbol: 'kr', minor: 'øre' },
+          DKK: { symbol: 'kr', minor: 'øre' },
+          PLN: { symbol: 'zł', minor: 'gr' },
+          CAD: { symbol: 'C$', minor: '¢' },
+          AUD: { symbol: 'A$', minor: '¢' },
+        };
+        return map[code] || { symbol: code, minor: '¢' };
+      }
+
+      function detectCurrency() {
+        const pref = (state && state.settings && state.settings.currency) || 'auto';
+        if (pref && pref !== 'auto') return pref;
         const langs = Array.isArray(navigator.languages) && navigator.languages.length
           ? navigator.languages
-          : [navigator.language || 'nl'];
-        return langs.some((l) => String(l).toLowerCase().startsWith('nl')) ? 'nl' : 'en';
+          : [navigator.language || 'nl-NL'];
+        for (const l of langs) {
+          const s = String(l).toLowerCase();
+          if (s.includes('-gb') || s === 'en-gb') return 'GBP';
+          if (s.includes('-us') || s === 'en-us') return 'USD';
+          if (s.includes('-ca')) return 'CAD';
+          if (s.includes('-au')) return 'AUD';
+          if (s.includes('-ch')) return 'CHF';
+          if (s.includes('-jp')) return 'JPY';
+          if (s.includes('-se')) return 'SEK';
+          if (s.includes('-no')) return 'NOK';
+          if (s.includes('-dk')) return 'DKK';
+          if (s.includes('-pl')) return 'PLN';
+          if (s.includes('-nl') || s.includes('-be') || s.includes('-de') || s.includes('-fr') || s.includes('-es') || s.includes('-it')) return 'EUR';
+        }
+        return 'EUR';
+      }
+
+      function getCurrencySymbol() {
+        return getCurrencyMeta(detectCurrency()).symbol;
+      }
+
+      function getBalanceCents() {
+        return state.transactions.reduce((acc, tx) => acc + (tx.type === 'in' ? tx.amountCents : -tx.amountCents), 0);
+      }
+      function formatCents(c) {
+        const currency = detectCurrency();
+        const locale = detectLang() === 'en' ? 'en-US' : 'nl-NL';
+        try {
+          return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(c / 100);
+        } catch {
+          return `${getCurrencySymbol()} ${(c / 100).toFixed(2)}`;
+        }
+      }
+      function formatChipCents(c) {
+        const sym = getCurrencySymbol();
+        return c % 100 === 0 ? `${sym} ${c / 100}` : formatCents(c);
       }
 
       function on(id, event, handler) {
@@ -2487,16 +2804,6 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
         updateSyncUI('local');
       }
-      function getBalanceCents() {
-        return state.transactions.reduce((acc, tx) => acc + (tx.type === 'in' ? tx.amountCents : -tx.amountCents), 0);
-      }
-      function formatCents(c) {
-        const locale = detectLang() === 'en' ? 'en-IE' : 'nl-NL';
-        return new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(c / 100);
-      }
-      function formatChipCents(c) {
-        return c % 100 === 0 ? `€ ${c / 100}` : formatCents(c);
-      }
       function parseEuroToCents(str) {
         if (typeof str !== 'string') return NaN;
         const cleaned = str.trim().replace(/\s/g, '').replace(/\./g, (m, i, s) => (s.indexOf(',') > -1 ? '' : '.')).replace(',', '.');
@@ -2627,10 +2934,16 @@
 
       function showSpeech(text, duration = 3600) {
         const el = document.getElementById('speechBubble');
+        const svg = document.getElementById('piggySvg');
+        if (!el) return;
         el.textContent = text;
         el.classList.add('show');
+        if (svg) svg.classList.add('is-reading');
         clearTimeout(speechTimer);
-        speechTimer = setTimeout(() => el.classList.remove('show'), duration);
+        speechTimer = setTimeout(() => {
+          el.classList.remove('show');
+          if (svg) svg.classList.remove('is-reading');
+        }, duration);
       }
 
       function spawnSparkles() {
@@ -2659,41 +2972,151 @@
 
         const namePart = state.settings.userName.trim() ? ` ${state.settings.userName.trim()}` : '';
         const amt = formatCents(amountCents);
+        const bal = getBalanceCents();
+        const isEn = detectLang() === 'en';
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
         if (type === 'in') {
           coin.classList.add('drop');
           svg.classList.add('bounce');
           setPigEye('happy');
-          spawnSparkles();
           playSound(goalMilestone ? 'milestone' : 'deposit');
           setTimeout(() => setPigEye('normal'), 2000);
           const msgs = t('pigThank', namePart, amt);
-          if (goalMilestone === 100) showSpeech(t('pigGoal100', namePart), 5000);
-          else if (goalMilestone === 75) showSpeech(t('pigGoal75', namePart), 4400);
+          if (goalMilestone === 100) {
+            spawnConfetti(32);
+            const gName = (state.settings.goalName || '').trim();
+            const congrats = gName
+              ? (isEn
+                ? `Congratulations${namePart}! You reached your goal "${gName}"! 🎉🥳`
+                : `Gefeliciteerd${namePart}! Je hebt je spaardoel "${gName}" gehaald! 🎉🥳`)
+              : t('pigGoal100', namePart);
+            showSpeech(congrats, 6000);
+          } else if (goalMilestone === 75) showSpeech(t('pigGoal75', namePart), 4400);
           else if (goalMilestone === 50) showSpeech(t('pigGoal50'), 4400);
-          else showSpeech(msgs[Math.floor(Math.random() * msgs.length)]);
+          else if (amountCents >= 5000) {
+            showSpeech(pick(isEn ? [
+              `WHOA${namePart}! ${amt}?! I feel SO heavy and rich! 🤩`,
+              `JACKPOT! Thank you so much for ${amt}${namePart}! 💎`,
+            ] : [
+              `WOOW${namePart}! ${amt}?! Ik voel me nu SUPER zwaar en rijk! 🤩`,
+              `JACKPOT! Mega bedankt voor die ${amt}${namePart}! 💎`,
+            ]), 4200);
+          } else if (amountCents <= 20) {
+            showSpeech(pick(isEn ? [
+              `Every little coin counts! Thanks for ${amt} 🪙`,
+              `Cute coin! ${amt} safely tucked away!`,
+            ] : [
+              `Alle kleine beetjes helpen! Bedankt voor ${amt} 🪙`,
+              `Wat een schattig muntje! ${amt} ligt veilig!`,
+            ]), 3400);
+          } else showSpeech(pick(msgs));
         } else if (type === 'out') {
           coin.classList.add('rise');
           svg.classList.add('withdraw');
           playSound('withdraw');
-          showSpeech(t('pigOut', amt));
+          if (bal === 0) {
+            showSpeech(pick(isEn ? [
+              `Oh no, I'm completely empty now! 💔`,
+              `Echo... echo... nothing left inside! 🥺`,
+            ] : [
+              `Oh nee, ik ben nu helemaal leeg! 💔`,
+              `Echo... echo... er zit niks meer in! 🥺`,
+            ]), 3600);
+          } else if (bal < 500) {
+            showSpeech(pick(isEn ? [
+              `Careful, I'm getting pretty light now (${formatCents(bal)})!`,
+              `My tummy feels lighter... only ${formatCents(bal)} left.`,
+            ] : [
+              `Pas op, ik word nu wel erg licht (${formatCents(bal)})!`,
+              `Mijn buikje voelt wat leger... nog ${formatCents(bal)} over.`,
+            ]), 3400);
+          } else if (amountCents >= 2000) {
+            showSpeech(pick(isEn ? [
+              `Ooh, big purchase of ${amt}? Have fun${namePart}! 🛍️`,
+              `Enjoy your ${amt}! We'll save it back up soon!`,
+            ] : [
+              `Oeh, iets groots gekocht voor ${amt}? Veel plezier${namePart}! 🛍️`,
+              `Geniet van je ${amt}! We sparen het zo weer bij elkaar!`,
+            ]), 3600);
+          } else {
+            showSpeech(t('pigOut', amt));
+          }
+        } else if (type === 'superpet') {
+          svg.classList.add('bounce');
+          setPigEye('happy');
+          spawnSparkles(['🎉', '💖', '✨', '🥰', '🪙', '⭐']);
+          spawnConfetti(18);
+          playSound('milestone');
+          haptic(25);
+          setTimeout(() => setPigEye('normal'), 2200);
+          showSpeech(pick(isEn ? [
+            `Hahaha stop, that tickles so much${namePart}! 😂💖`,
+            `BEST. HUMAN. EVER! I'm the happiest piggy alive! 🥳`,
+          ] : [
+            `Hahaha stop, dat kietelt enorm${namePart}! 😂💖`,
+            `ALLERLIEFSTE BAASJE OOIT! Ik ben de blijste big van het land! 🥳`,
+          ]), 3600);
         } else if (type === 'pet') {
           svg.classList.add('pet');
           setPigEye('happy');
           spawnSparkles(['💖', '✨', '💕', '🪙']);
           haptic(18);
           setTimeout(() => setPigEye('normal'), 1600);
-          const isEn = detectLang() === 'en';
-          showSpeech(isEn ? `Yay, thanks for the pets${namePart}! 💖` : `Jeej, dankje voor het aaien${namePart}! 💖`, 2800);
+          showSpeech(pick(isEn ? [
+            `Yay, thanks for the pets${namePart}! 💖`,
+            `Oink oink, that feels so nice! 🥰`,
+            `You're the best, keep saving${namePart}! ✨`,
+          ] : [
+            `Jeej, dankje voor het aaien${namePart}! 💖`,
+            `Knor knor, dat voelt zo fijn! 🥰`,
+            `Lief van je${namePart}! Blijf lekker sparen! ✨`,
+          ]), 2800);
         } else {
           svg.classList.add('wiggle');
           setPigEye('happy');
-          spawnSparkles(['✨', '💖']);
           haptic(10);
           setTimeout(() => setPigEye('normal'), 900);
           playSound('tap');
-          const tapMsgs = t('pigTap', namePart);
-          showSpeech(tapMsgs[Math.floor(Math.random() * tapMsgs.length)], 2600);
+          if (bal === 0) {
+            showSpeech(pick(isEn ? [
+              `I'm totally broke${namePart}... feed me a coin? 🥺`,
+              `Nothing rattles inside me anymore... 💔`,
+              `Even a 5 cent coin would make my day! 🪙`,
+            ] : [
+              `Ik ben helemaal blut${namePart}... heb je een muntje voor me? 🥺`,
+              `Er rammelt helemaal niks meer in mij... 💔`,
+              `Zelfs 5 cent maakt mijn hele dag al goed! 🪙`,
+            ]), 3200);
+          } else if (bal < 500) {
+            const lowMsgs = isEn
+              ? [
+                  `It's still a bit empty in here${namePart}...`,
+                  `My tummy is rumbling, got any spare coins?`,
+                  `Only ${formatCents(bal)} left... every cent helps!`,
+                  `I hear a tiny coin rattling! Want to add a friend?`,
+                ]
+              : [
+                  `Het is hier nog een beetje leeg${namePart}...`,
+                  `Mijn buikje rammelt, nog wat kleingeld over?`,
+                  `Nog maar ${formatCents(bal)}... elke cent helpt!`,
+                  `Ik hoor één eenzaam muntje rammelen... krijgt 'ie een vriendje?`,
+                ];
+            showSpeech(pick(lowMsgs), 3000);
+          } else if (bal >= 5000) {
+            showSpeech(pick(isEn ? [
+              `Wow, I'm getting nice and heavy (${formatCents(bal)})! 💪`,
+              `Look at that shiny ${formatCents(bal)}! So proud of you${namePart}! ✨`,
+              `Rich piggy vibes! 😎`,
+            ] : [
+              `Zo, ik word lekker zwaar (${formatCents(bal)})! 💪`,
+              `Kijk die mooie ${formatCents(bal)} eens! Trots op jou${namePart}! ✨`,
+              `Rijke big vibes vandaag! 😎`,
+            ]), 3000);
+          } else {
+            const tapMsgs = t('pigTap', namePart);
+            showSpeech(pick(tapMsgs), 2600);
+          }
         }
       }
 
@@ -2719,20 +3142,22 @@
         if (type === 'out' && amountCents > oldBal) return false;
 
         const tx = {
-          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
           type,
           amountCents,
           label,
-          note: note.trim(),
+          note: String(note || '').trim(),
           createdAt: new Date().toISOString(),
         };
         state.transactions.unshift(tx);
         saveState();
 
+        const bal = getBalanceCents();
         let milestone = null;
         if (type === 'in' && state.settings.goalEnabled && state.settings.goalAmountCents > 0) {
-          const oldPct = (oldBal / state.settings.goalAmountCents) * 100;
-          const newPct = (getBalanceCents() / state.settings.goalAmountCents) * 100;
+          const target = state.settings.goalAmountCents;
+          const oldPct = (oldBal / target) * 100;
+          const newPct = (bal / target) * 100;
           if (oldPct < 100 && newPct >= 100) milestone = 100;
           else if (oldPct < 75 && newPct >= 75) milestone = 75;
           else if (oldPct < 50 && newPct >= 50) milestone = 50;
@@ -2770,6 +3195,21 @@
         document.querySelectorAll('[data-lang]').forEach((b) => {
           b.classList.toggle('active', b.dataset.lang === (state.settings.language || 'auto'));
         });
+        document.querySelectorAll('[data-currency]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.currency === (state.settings.currency || 'auto'));
+        });
+        const curSym = getCurrencySymbol();
+        const curCode = detectCurrency();
+        const coinEl = document.getElementById('coinFx');
+        if (coinEl) coinEl.textContent = curSym.length > 2 ? curSym[0] : curSym;
+        const logoSym = document.getElementById('logoCoinSymbol');
+        if (logoSym) logoSym.textContent = curSym.length > 2 ? curSym[0] : curSym;
+        const moneySym = document.getElementById('moneyModalCurrencySymbol');
+        if (moneySym) moneySym.textContent = curSym;
+        const adjustSym = document.getElementById('adjustCurrencySymbol');
+        if (adjustSym) adjustSym.textContent = curSym;
+        const goalAmtLbl = document.getElementById('goalAmountFieldLabel');
+        if (goalAmtLbl) goalAmtLbl.textContent = lang === 'en' ? `Target amount (${curCode})` : `Doelbedrag (${curSym})`;
         const setTxt = (id, val) => {
           const el = document.getElementById(id);
           if (el) el.textContent = val;
@@ -2781,6 +3221,11 @@
 
         const activePigName = (state && state.settings && state.settings.pigName ? state.settings.pigName.trim() : '') || 'Knorrie';
         setTxt('headerTitle', activePigName);
+        setTxt('heroGoalBtnLabel', lang === 'en' ? 'Goal' : 'Spaardoel');
+        const heroGoalBtnEl = document.getElementById('heroGoalBtn');
+        if (heroGoalBtnEl) {
+          heroGoalBtnEl.setAttribute('aria-label', lang === 'en' ? 'Set savings goal' : 'Spaardoel instellen');
+        }
         setTxt('openDepositBtn', t('addMoney'));
         setTxt('openWithdrawBtn', t('takeMoney'));
         setTxt('quickModeInBtn', t('inLabel'));
@@ -3064,6 +3509,22 @@
         }
       }
 
+      function spawnConfetti(count = 28) {
+        const colors = ['#10b981', '#f472b6', '#fbbf24', '#38bdf8', '#a78bfa', '#fb7185'];
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti-piece';
+          piece.style.left = `${Math.random() * 100}vw`;
+          piece.style.background = colors[i % colors.length];
+          piece.style.animationDelay = `${(Math.random() * 0.45).toFixed(2)}s`;
+          piece.style.setProperty('--dur', `${(2 + Math.random() * 1.4).toFixed(2)}s`);
+          piece.style.setProperty('--drift', `${Math.round((Math.random() - 0.5) * 140)}px`);
+          piece.style.setProperty('--spin', `${Math.round(360 + Math.random() * 540)}deg`);
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 4000);
+        }
+      }
+
       /* ============================
          Navigation & Liquid Glass Bar
          ============================ */
@@ -3308,13 +3769,39 @@
             ? t('movementsSaved', state.transactions.length)
             : t('firstCoinHint', pigName);
         }
-        if (eyeBtn) {
-          eyeBtn.innerHTML = balanceHidden
-            ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
-            : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
-        }
-
+        if (eyeBtn) eyeBtn.setAttribute('aria-pressed', String(balanceHidden));
         renderGoalCard(bal);
+        const heroGoalBtnEl = document.getElementById('heroGoalBtn');
+        if (heroGoalBtnEl) {
+          heroGoalBtnEl.classList.toggle('is-active', Boolean(state.settings.goalEnabled && state.settings.goalAmountCents > 0));
+        }
+        // Arme, hongerige, blije, rijke & gouden look voor Knorrie op basis van saldo
+        const piggySvgState = document.getElementById('piggySvg');
+        const brokeOverlay = document.getElementById('pigBrokeOverlay');
+        const richOverlay = document.getElementById('pigRichOverlay');
+        const smileEl = document.getElementById('pigSmile');
+        const isBroke = bal <= 0;
+        const isLow = bal > 0 && bal < 500;
+        const isRich = bal >= 5000;
+        const isGold = bal >= 10000;
+        if (piggySvgState) {
+          piggySvgState.classList.toggle('is-broke', isBroke);
+          piggySvgState.classList.toggle('is-low', isLow);
+          piggySvgState.classList.toggle('is-rich', isRich && !isGold);
+          piggySvgState.classList.toggle('is-gold', isGold);
+        }
+        if (brokeOverlay) brokeOverlay.style.display = (isBroke || isLow) ? '' : 'none';
+        if (richOverlay) richOverlay.style.display = isRich ? '' : 'none';
+        if (smileEl) {
+          smileEl.setAttribute(
+            'd',
+            isBroke
+              ? 'M169 140 Q179 131 189 140'
+              : (isLow
+                ? 'M169 137 Q179 137 189 136'
+                : (isRich ? 'M166 133 Q179 146 192 134' : 'M168 134 Q179 143 190 135'))
+          );
+        }
 
         const qIn = document.getElementById('quickModeInBtn');
         const qOut = document.getElementById('quickModeOutBtn');
@@ -3415,6 +3902,114 @@
       on('headerSettingsBtn', 'click', () => switchScreen('settings'));
       on('goOverviewBtn', 'click', () => switchScreen('overview'));
       on('goalCardBtn', 'click', () => switchScreen('settings'));
+
+      function openGoalModal() {
+        const isEn = detectLang() === 'en';
+        const curSym = getCurrencySymbol();
+        const curCode = detectCurrency();
+        const modal = document.getElementById('goalModal');
+        const titleEl = document.getElementById('goalModalTitle');
+        const nameLbl = document.getElementById('goalModalNameLabel');
+        const nameInp = document.getElementById('goalModalNameInput');
+        const amtLbl = document.getElementById('goalModalAmountLabel');
+        const amtInp = document.getElementById('goalModalAmountInput');
+        const errEl = document.getElementById('goalModalError');
+        const removeBtn = document.getElementById('goalModalRemoveBtn');
+        const saveBtn = document.getElementById('goalModalSaveBtn');
+
+        if (titleEl) titleEl.textContent = isEn ? 'Set savings goal' : 'Spaardoel instellen';
+        if (nameLbl) nameLbl.textContent = isEn ? 'What are you saving for?' : 'Waar spaar je voor?';
+        if (nameInp) {
+          nameInp.placeholder = isEn ? 'e.g. New bike' : 'Bijv. Nieuwe fiets';
+          const savedName = (state.settings.goalName || '').trim();
+          nameInp.value = state.settings.goalEnabled
+            ? savedName
+            : (savedName && savedName !== 'Spaardoel' && savedName !== 'Savings goal' ? savedName : '');
+        }
+        if (amtLbl) amtLbl.textContent = isEn ? `Target amount (${curCode})` : `Doelbedrag (${curSym})`;
+        if (amtInp) {
+          amtInp.placeholder = isEn ? 'e.g. 100.00' : 'Bijv. 100,00';
+          amtInp.value = state.settings.goalAmountCents > 0
+            ? (state.settings.goalAmountCents / 100).toFixed(2).replace('.', ',')
+            : '';
+        }
+        if (errEl) errEl.textContent = '';
+        if (removeBtn) {
+          removeBtn.textContent = isEn ? 'Remove' : 'Verwijderen';
+          removeBtn.style.display = state.settings.goalEnabled ? 'inline-flex' : 'none';
+        }
+        if (saveBtn) saveBtn.textContent = isEn ? 'Save' : 'Opslaan';
+
+        if (modal) modal.classList.add('open');
+        if (nameInp) setTimeout(() => nameInp.focus(), 120);
+      }
+
+      function saveGoalFromModal() {
+        const isEn = detectLang() === 'en';
+        const curSym = getCurrencySymbol();
+        const nameInp = document.getElementById('goalModalNameInput');
+        const amtInp = document.getElementById('goalModalAmountInput');
+        const errEl = document.getElementById('goalModalError');
+        const sheet = document.getElementById('goalModalSheet');
+
+        const cents = parseEuroToCents(amtInp ? amtInp.value : '');
+        if (Number.isNaN(cents)) {
+          if (errEl) {
+            errEl.textContent = isEn
+              ? `Enter a valid target amount greater than ${curSym} 0.00.`
+              : `Vul een geldig doelbedrag groter dan ${curSym} 0,00 in.`;
+          }
+          if (sheet) {
+            sheet.classList.add('shake');
+            setTimeout(() => sheet.classList.remove('shake'), 400);
+          }
+          return;
+        }
+
+        const rawName = (nameInp ? nameInp.value : '').trim();
+        const goalName = rawName || (isEn ? 'Savings goal' : 'Spaardoel');
+
+        state.settings.goalName = goalName;
+        state.settings.goalAmountCents = cents;
+        state.settings.goalEnabled = true;
+        saveState();
+        renderAll();
+        closeAllModals();
+
+        showToast(isEn ? `Goal "${goalName}" saved!` : `Spaardoel "${goalName}" opgeslagen!`);
+        showSpeech(
+          isEn
+            ? `Goal set: "${goalName}" (${formatCents(cents)}). Let's save!`
+            : `Spaardoel ingesteld: "${goalName}" (${formatCents(cents)}). Succes met sparen!`,
+          4200
+        );
+      }
+
+      on('heroGoalBtn', 'click', openGoalModal);
+      on('closeGoalModalBtn', 'click', closeAllModals);
+      on('goalModalSaveBtn', 'click', saveGoalFromModal);
+      on('goalModalRemoveBtn', 'click', () => {
+        const isEn = detectLang() === 'en';
+        state.settings.goalEnabled = false;
+        saveState();
+        renderAll();
+        closeAllModals();
+        showToast(isEn ? 'Savings goal removed' : 'Spaardoel verwijderd');
+      });
+      on('goalModalNameInput', 'keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const amtInp = document.getElementById('goalModalAmountInput');
+          if (amtInp && !amtInp.value.trim()) amtInp.focus();
+          else saveGoalFromModal();
+        }
+      });
+      on('goalModalAmountInput', 'keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveGoalFromModal();
+        }
+      });
       document.querySelectorAll('.nav-btn').forEach((b) => {
         b.addEventListener('click', () => switchScreen(b.dataset.nav));
       });
@@ -3424,12 +4019,15 @@
       on('piggyTapBtn', 'click', () => {
         pigTapCount++;
         clearTimeout(pigTapResetTimer);
-        if (pigTapCount >= 3) {
+        if (pigTapCount >= 5) {
           pigTapCount = 0;
+          triggerPigReaction('superpet', 0);
+        } else if (pigTapCount === 3) {
           triggerPigReaction('pet', 0);
+          pigTapResetTimer = setTimeout(() => { pigTapCount = 0; }, 1200);
         } else {
           triggerPigReaction('tap', 0);
-          pigTapResetTimer = setTimeout(() => { pigTapCount = 0; }, 1100);
+          pigTapResetTimer = setTimeout(() => { pigTapCount = 0; }, 1200);
         }
       });
 
@@ -3694,36 +4292,12 @@
           showToast(t('toastLangUpdated'));
         });
       });
-
-      on('soundToggle', 'change', (e) => {
-        state.settings.sound = e.target.checked;
-        saveState();
-      });
-      on('testDepositSoundBtn', 'click', () => {
-        if (!state.settings.sound) {
-          showToast(t('toastSoundFirst'));
-          return;
-        }
-        playSound('deposit');
-      });
-      on('hapticToggle', 'change', (e) => {
-        state.settings.haptic = e.target.checked;
-        saveState();
-        if (e.target.checked) haptic(14);
-      });
-      on('hideDefaultToggle', 'change', (e) => {
-        state.settings.hideDefault = e.target.checked;
-        balanceHidden = e.target.checked;
-        saveState();
-        renderAll();
-      });
-
-      on('clearTxBtn', 'click', () => {
-        openConfirm(t('confirmClearTitle'), t('confirmClearMsg'), () => {
-          state.transactions = [];
+      document.querySelectorAll('[data-currency]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.settings.currency = b.dataset.currency;
           saveState();
           renderAll();
-          showToast(t('toastCleared'));
+          showToast(detectLang() === 'en' ? `Currency set to ${detectCurrency()}` : `Valuta ingesteld op ${detectCurrency()}`);
         });
       });
       on('resetAppBtn', 'click', () => {
@@ -3735,6 +4309,123 @@
           updateNavIndicator();
           showToast(t('toastReset'));
         });
+      });
+
+      // Persoonlijke code & Sync-code (opslaan, ophalen en overzetten naar andere apparaten)
+      const PERSONAL_VAULT_PREFIX = 'spaarvarken_vault_';
+
+      function encodeSyncCode(obj) {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return 'SV1-' + btoa(bin);
+      }
+
+      function decodeSyncCode(raw) {
+        const cleaned = String(raw || '').trim();
+        if (!cleaned.startsWith('SV1-')) throw new Error('Invalid code');
+        const bin = atob(cleaned.slice(4));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      // Opslaan op code & Ophalen met code kiezen alleen de actie; pas Bevestig voert het uit.
+      let personalCodeAction = 'save';
+
+      function updatePersonalCodeActionUI() {
+        const saveBtn = document.getElementById('saveToCodeBtn');
+        const loadBtn = document.getElementById('loadFromCodeBtn');
+        if (saveBtn) saveBtn.classList.toggle('primary', personalCodeAction === 'save');
+        if (loadBtn) loadBtn.classList.toggle('primary', personalCodeAction === 'load');
+      }
+
+      on('saveToCodeBtn', 'click', () => {
+        personalCodeAction = 'save';
+        updatePersonalCodeActionUI();
+      });
+
+      on('loadFromCodeBtn', 'click', () => {
+        personalCodeAction = 'load';
+        updatePersonalCodeActionUI();
+      });
+
+      on('confirmPersonalCodeBtn', 'click', () => {
+        const code = (document.getElementById('personalCodeInput')?.value || '').trim().toLowerCase();
+        const isEn = detectLang() === 'en';
+        if (!code) {
+          showToast(isEn ? 'Enter a personal code first' : 'Vul eerst een persoonlijke code in');
+          return;
+        }
+        try {
+          if (personalCodeAction === 'save') {
+            localStorage.setItem(PERSONAL_VAULT_PREFIX + code, JSON.stringify(state));
+            showToast(isEn ? `Saved to code "${code}"!` : `Opgeslagen op code "${code}"!`);
+          } else {
+            const existing = localStorage.getItem(PERSONAL_VAULT_PREFIX + code);
+            if (!existing) {
+              showToast(isEn ? `No data found for "${code}"` : `Geen gegevens gevonden voor "${code}"`);
+              return;
+            }
+            const parsed = JSON.parse(existing);
+            if (applyLoadedState(parsed)) {
+              showToast(isEn ? `Loaded data for "${code}"!` : `Gegevens voor "${code}" opgehaald!`);
+            } else {
+              showToast(t('errReadCode'));
+            }
+          }
+        } catch {
+          showToast(t('errReadCode'));
+        }
+      });
+
+      on('copySyncCodeBtn', 'click', () => {
+        try {
+          const code = encodeSyncCode(state);
+          const ta = document.createElement('textarea');
+          ta.value = code;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(t('toastCopied'));
+        } catch {
+          showToast(t('toastCopyFail'));
+        }
+      });
+
+      on('openSyncCodeModalBtn', 'click', () => {
+        const ta = document.getElementById('syncCodeTextarea');
+        const err = document.getElementById('syncCodeError');
+        if (ta) ta.value = '';
+        if (err) err.textContent = '';
+        const modal = document.getElementById('syncCodeModal');
+        if (modal) modal.classList.add('open');
+      });
+
+      on('closeSyncCodeModalBtn', 'click', closeAllModals);
+
+      on('applySyncCodeBtn', 'click', () => {
+        const raw = document.getElementById('syncCodeTextarea')?.value || '';
+        const err = document.getElementById('syncCodeError');
+        if (!raw.trim().startsWith('SV1-')) {
+          if (err) err.textContent = t('errInvalidCode');
+          return;
+        }
+        try {
+          const parsed = decodeSyncCode(raw);
+          if (!applyLoadedState(parsed)) {
+            if (err) err.textContent = t('errReadCode');
+            return;
+          }
+          closeAllModals();
+          showToast(t('toastRestored'));
+        } catch {
+          if (err) err.textContent = t('errReadCode');
+        }
       });
 
       // Confirm modal buttons
@@ -3761,11 +4452,57 @@
       bindLiquidPointer();
       bindNavGlassEffects();
       renderAll();
-      updateSyncUI('local');
       requestAnimationFrame(updateNavIndicator);
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(updateNavIndicator);
-      }
+      // Knorrie begroet je bij het opstarten
+      setTimeout(() => {
+        const isEn = detectLang() === 'en';
+        const namePart = state.settings.userName.trim() ? ` ${state.settings.userName.trim()}` : '';
+        const pigName = (state.settings.pigName || 'Knorrie').trim() || 'Knorrie';
+        const introText = isEn
+          ? `Hi${namePart}! I'm ${pigName}, your happy piggy bank! 🐷 I'll keep all your coins safe. Got any spare change for me today?`
+          : `Hoi${namePart}! Ik ben ${pigName}, jouw vrolijke spaarvarken! 🐷 Ik pas goed op al je centjes. Heb je vandaag een muntje voor me?`;
+        showSpeech(introText, 5200);
+      }, 650);
+
+      on('closeWelcomeGoalBtn', 'click', closeAllModals);
+      on('skipWelcomeGoalBtn', 'click', closeAllModals);
+      on('nextWelcomeStepBtn', 'click', () => {
+        const stepIntro = document.getElementById('welcomeStepIntro');
+        const stepGoal = document.getElementById('welcomeStepGoal');
+        const welcomeNameInp = document.getElementById('welcomeGoalNameInput');
+        if (stepIntro) stepIntro.style.display = 'none';
+        if (stepGoal) stepGoal.style.display = 'block';
+        if (welcomeNameInp) setTimeout(() => welcomeNameInp.focus(), 120);
+      });
+      on('backWelcomeStepBtn', 'click', () => {
+        const stepIntro = document.getElementById('welcomeStepIntro');
+        const stepGoal = document.getElementById('welcomeStepGoal');
+        if (stepGoal) stepGoal.style.display = 'none';
+        if (stepIntro) stepIntro.style.display = 'block';
+      });
+      on('saveWelcomeGoalBtn', 'click', () => {
+        const isEn = detectLang() === 'en';
+        const goalName = (document.getElementById('welcomeGoalNameInput')?.value || '').trim();
+        const rawAmt = (document.getElementById('welcomeGoalAmountInput')?.value || '').trim();
+        const parsedCents = parseEuroToCents(rawAmt);
+        if (goalName) {
+          state.settings.goalName = goalName;
+          state.settings.goalEnabled = true;
+          if (!Number.isNaN(parsedCents)) {
+            state.settings.goalAmountCents = parsedCents;
+          }
+          saveState();
+          renderAll();
+          triggerPigReaction('pet', 0);
+          showSpeech(
+            isEn
+              ? `Awesome goal: "${goalName}"! Let's start saving! 🎯✨`
+              : `Gaaf doel: "${goalName}"! Laten we beginnen met sparen! 🎯✨`,
+            4200
+          );
+        }
+        closeAllModals();
+      });
     })();
   </script>
 </body>
