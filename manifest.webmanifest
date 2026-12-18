@@ -8,14 +8,59 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#eef8f7",
   "theme_color": "#10b981",
-  "categories": ["finance", "productivity", "lifestyle"],
+  "categories": [
+    "finance",
+    "productivity",
+    "lifestyle"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/screenshot-sparen-warm.webp",
+      "sizes": "741x1536",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Knorrie met spaarsaldo en snelle geldknoppen"
+    },
+    {
+      "src": "./screenshots/screenshot-sparen-roze.webp",
+      "sizes": "741x1536",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Knorrie in roze uitvoering met spaarsaldo"
+    },
+    {
+      "src": "./screenshots/screenshot-lege-spaarpot.webp",
+      "sizes": "741x1536",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Knorrie bij een leeg spaarsaldo"
+    }
   ]
 }
