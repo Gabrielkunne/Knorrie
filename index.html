@@ -2247,6 +2247,22 @@
     </div>
   </div>
 
+  <!-- Adjust Balance Modal -->
+  <div class="modal-overlay" id="adjustModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>Saldo corrigeren</h2>
+        <button type="button" class="icon-btn" id="closeAdjustBtn" data-liquid-btn aria-label="Sluit">✕</button>
+      </div>
+      <div class="money-input-wrap">
+        <span id="adjustCurrencySymbol">€</span>
+        <input type="text" inputmode="decimal" class="money-input" id="adjustInput" placeholder="0,00" autocomplete="off" />
+      </div>
+      <div class="inline-error" id="adjustError"></div>
+      <button type="button" class="cta-btn cta-in" id="applyAdjustBtn" data-liquid-btn style="width:100%;">Saldo bijwerken</button>
+    </div>
+  </div>
+
   <!-- Sync Code Restore Modal -->
   <div class="modal-overlay" id="syncCodeModal" role="dialog" aria-modal="true">
     <div class="modal-sheet">
