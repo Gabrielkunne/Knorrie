@@ -1,2 +1,2 @@
 # Knorrie
-Your Piggy bank
+Child Friendly Piggy bank 
