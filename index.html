@@ -2785,16 +2785,65 @@
         tone(1568, 0.16, 0.34, 'sine', 0.06);
       }
 
-      function playSound(kind) {
+      // Muntje valt in het spaarvarken: tik op de gleuf, gerammel binnenin en een zachte plof
+      function playCoinDrop(coins = 1) {
+        const base = audioCtx.currentTime;
+        const ring = (when, freq, gain, decay) => {
+          // metaalachtige klank: niet-harmonische boventonen die snel uitdoven
+          [1, 2.76, 5.4, 8.93].forEach((mult, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            const end = decay / (1 + i * 0.9);
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq * mult, base + when);
+            g.gain.setValueAtTime(0.0001, base + when);
+            g.gain.exponentialRampToValueAtTime(gain / (1 + i * 1.4), base + when + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.0001, base + when + end);
+            o.connect(g).connect(audioCtx.destination);
+            o.start(base + when);
+            o.stop(base + when + end + 0.02);
+          });
+        };
+        const thud = (when, gain) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(190, base + when);
+          o.frequency.exponentialRampToValueAtTime(70, base + when + 0.14);
+          g.gain.setValueAtTime(0.0001, base + when);
+          g.gain.exponentialRampToValueAtTime(gain, base + when + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, base + when + 0.16);
+          o.connect(g).connect(audioCtx.destination);
+          o.start(base + when);
+          o.stop(base + when + 0.18);
+        };
+        for (let c = 0; c < coins; c++) {
+          const t0 = 0.5 + c * 0.2;               // het muntje bereikt de gleuf na ~0,5 s
+          const f = 2300 + Math.random() * 500;   // elk muntje klinkt een tikje anders
+          ring(t0, f, 0.09, 0.3);
+          ring(t0 + 0.10, f * 0.78, 0.058, 0.14);
+          ring(t0 + 0.19, f * 0.62, 0.045, 0.12);
+          ring(t0 + 0.31, f * 0.84, 0.032, 0.10);
+          thud(t0 + 0.40, 0.12);
+        }
+      }
+
+      function coinsForAmount(amountCents) {
+        if (amountCents >= 5000) return 3;
+        if (amountCents >= 1000) return 2;
+        return 1;
+      }
+
+      function playSound(kind, amountCents = 0) {
         if (!state.settings.sound) return;
         ensureAudio();
         if (!audioCtx) return;
         try {
           if (kind === 'deposit') {
-            playCoinChime(0);
+            playCoinDrop(coinsForAmount(amountCents));
           } else if (kind === 'milestone') {
-            playCoinChime(0);
-            playCoinChime(0.14);
+            playCoinDrop(coinsForAmount(amountCents));
+            playCoinChime(0.95);
           }
         } catch {}
       }
@@ -3028,7 +3077,7 @@
           coin.classList.add('drop');
           svg.classList.add('bounce');
           setPigEye('happy');
-          playSound(goalMilestone ? 'milestone' : 'deposit');
+          playSound(goalMilestone ? 'milestone' : 'deposit', amountCents);
           setTimeout(() => setPigEye('normal'), 2000);
           const msgs = t('pigThank', namePart, amt);
           if (goalMilestone === 100) {
@@ -3307,7 +3356,7 @@
         setTxt('themeLabel', isEn ? 'Theme' : 'Thema');
         setTxt('blurFieldLabel', isEn ? 'Glass blur' : 'Glasvervaging (blur)');
         setTxt('soundToggleTitle', isEn ? 'Sound effects' : 'Geluidseffecten');
-        setTxt('soundToggleDesc', isEn ? 'Hear a crisp coin chime when saving.' : 'Hoor een helder muntje-geluid bij het sparen.');
+        setTxt('soundToggleDesc', isEn ? 'Hear a coin drop into the piggy bank when saving.' : 'Hoor een muntje in het spaarvarken vallen als je spaart.');
         setTxt('hapticToggleTitle', isEn ? 'Haptic feedback' : 'Trilfeedback');
         setTxt('hapticToggleDesc', isEn ? 'Short tap when pressing buttons.' : 'Korte tik bij het indrukken van knoppen.');
         setTxt('hideDefTitle', isEn ? 'Hide balance by default' : 'Saldo standaard verbergen');
