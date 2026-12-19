@@ -4729,15 +4729,29 @@
         else window.addEventListener('load', registerSW);
       })();
 
-      // Knorrie begroet je bij het opstarten
+      // Knorrie begroet je elke keer op een vrolijke, wisselende manier bij het opstarten
       setTimeout(() => {
         const isEn = detectLang() === 'en';
         const namePart = state.settings.userName.trim() ? ` ${state.settings.userName.trim()}` : '';
-        const pigName = (state.settings.pigName || 'Knorrie').trim() || 'Knorrie';
-        const introText = isEn
-          ? `Hi${namePart}! I'm ${pigName}, your happy piggy bank! 🐷 I'll keep all your coins safe. Got any spare change for me today?`
-          : `Hoi${namePart}! Ik ben ${pigName}, jouw vrolijke spaarvarken! 🐷 Ik pas goed op al je centjes. Heb je vandaag een muntje voor me?`;
-        showSpeech(introText, 5200);
+        const greetings = isEn ? [
+          `Hey${namePart}! 🐷 Nice to see you again! Ready to make your savings grow?`,
+          `Oink oink${namePart}! ✨ Your piggy bank missed you!`,
+          `Welcome back${namePart}! 🪙 Shall we save a little something today?`,
+          `Hi${namePart}! I'm happy you're here! Let's make those coins count! 💖`,
+          `Look who's back${namePart}! 🐽 I've got room for more coins!`
+        ] : [
+          `Hee${namePart}! 🐷 Wat leuk dat je er weer bent! Zullen we lekker verder sparen?`,
+          `Knor knor${namePart}! ✨ Ik heb je gemist!`,
+          `Welkom terug${namePart}! 🪙 Heb je vandaag iets leuks om te sparen?`,
+          `Jaaa, je bent er weer${namePart}! 💖 Mijn spaarbuikje is er klaar voor!`,
+          `Hé, daar ben je${namePart}! 🐽 Tijd om je spaarpot te laten groeien!`,
+          `Een dikke knor voor jou${namePart}! 🎉 Fijn dat je weer langskomt!`
+        ];
+        const greeting = greetings[Math.floor(Math.random() * greetings.length)];
+        showSpeech(greeting, 4400);
+        spawnSparkles();
+        setPigEye('happy');
+        setTimeout(() => setPigEye('normal'), 1800);
       }, 650);
 
       on('closeWelcomeGoalBtn', 'click', closeAllModals);
