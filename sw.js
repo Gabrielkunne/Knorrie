@@ -1,12 +1,14 @@
 /* Spaarvarken service worker
    Verhoog VERSION bij elke release, dan krijgen gebruikers de update-melding. */
-const VERSION = 'v8';
+const VERSION = 'v9';
 const SHELL_CACHE = `spaarvarken-shell-${VERSION}`;
 const FONT_CACHE = 'spaarvarken-fonts-v1';
 
 const SHELL = [
   './',
   'index.html',
+  'styles.css',
+  'app.js',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
