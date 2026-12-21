@@ -2572,7 +2572,33 @@
                 </g>
               </g>
 
-              <!-- Arm & gebroken details (alleen zichtbaar bij € 0,00) -->
+              <!-- Herstelbare breuk: de barsten verdwijnen stap voor stap terwijl Knorrie wordt gerepareerd. -->
+              <g id="pigRepairOverlay" style="display:none;">
+                <g id="pigBrokenCracks">
+                  <path d="M126 77 L116 91 L128 101 L116 113 L129 128 L121 140" stroke="#475569" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M128 101 L141 105 L146 96 M116 113 L104 111 L98 119 M129 128 L141 137" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M77 130 L68 139 L78 146 M187 145 L197 153 L190 162" stroke="#64748b" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                  <path d="M46 111 L36 105 L31 116 L40 123 Z" fill="#f7a7c9" stroke="#a83b70" stroke-width="1.8"/>
+                  <path d="M210 155 L221 149 L228 160 L216 166 Z" fill="#f7a7c9" stroke="#a83b70" stroke-width="1.8"/>
+                </g>
+                <g id="pigRepairPatches" opacity="0">
+                  <g transform="rotate(-24 106 118)">
+                    <rect x="90" y="110" width="32" height="16" rx="5" fill="#fde6d2" stroke="#d4a373" stroke-width="1.4"/>
+                    <rect x="101" y="110" width="10" height="16" fill="#fff5eb" opacity="0.85"/>
+                    <circle cx="95" cy="115" r="1" fill="#c08a58"/><circle cx="95" cy="121" r="1" fill="#c08a58"/>
+                    <circle cx="117" cy="115" r="1" fill="#c08a58"/><circle cx="117" cy="121" r="1" fill="#c08a58"/>
+                  </g>
+                  <path d="M126 78 L119 92 L128 103 L121 116 L130 128" stroke="#fef3c7" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M126 78 L119 92 L128 103 L121 116 L130 128" stroke="#d97706" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round" fill="none"/>
+                  <path d="M77 130 L68 139 L78 146" stroke="#fef3c7" stroke-width="4" stroke-linecap="round" fill="none"/>
+                </g>
+                <g id="pigRepairGlow" opacity="0">
+                  <ellipse cx="132" cy="116" rx="82" ry="63" stroke="#fde68a" stroke-width="3" stroke-dasharray="5 7" fill="none"/>
+                  <path d="M118 72 l4 -8 l4 8 M137 151 l4 -8 l4 8" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                </g>
+              </g>
+
+              <!-- Legacy broken overlay kept hidden; repair stages are handled above. -->
               <g id="pigBrokeOverlay" style="display:none;">
                 <!-- Kleine barst op de zijkant/buik -->
                 <path d="M126 78 L119 92 L128 103 L121 116 L130 128" stroke="#475569" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88"/>
@@ -4536,6 +4562,10 @@
         const piggySvgState = document.getElementById('piggySvg');
         const pigArena = document.querySelector('.pig-arena');
         const brokeOverlay = document.getElementById('pigBrokeOverlay');
+        const repairOverlay = document.getElementById('pigRepairOverlay');
+        const brokenCracks = document.getElementById('pigBrokenCracks');
+        const repairPatches = document.getElementById('pigRepairPatches');
+        const repairGlow = document.getElementById('pigRepairGlow');
         const richOverlay = document.getElementById('pigRichOverlay');
         const smileEl = document.getElementById('pigSmile');
         const growthStatus = document.getElementById('pigGrowthStatus');
@@ -4622,7 +4652,13 @@
           pigArena.style.setProperty('--pig-ring-inner-opacity', (ringStrength * 0.45).toFixed(3));
           pigArena.classList.toggle('is-shiny', isShiny);
         }
-        if (brokeOverlay) brokeOverlay.style.display = isBroke ? '' : 'none';
+        // De eerste € 250 is een zichtbaar reparatie-avontuur: iedere euro maakt Knorrie een stukje heel.
+        const repairProgress = Math.max(0, Math.min(1, bal / 25000));
+        if (repairOverlay) repairOverlay.style.display = repairProgress < 1 ? '' : 'none';
+        if (brokenCracks) brokenCracks.style.opacity = String(1 - repairProgress * 0.96);
+        if (repairPatches) repairPatches.style.opacity = String(Math.min(1, repairProgress * 1.35));
+        if (repairGlow) repairGlow.style.opacity = String(Math.max(0, (repairProgress - 0.45) / 0.55));
+        if (brokeOverlay) brokeOverlay.style.display = 'none';
         if (richOverlay) richOverlay.style.display = isRich ? '' : 'none';
         if (smileEl) {
           smileEl.setAttribute(
@@ -4637,9 +4673,12 @@
 
         if (growthName && growthLevelEl && growthFill && growthNext) {
           let growthTitle;
-          if (bal <= 0) growthTitle = isEn ? '🌱 Waiting for the first coin' : '🌱 Wachten op het eerste muntje';
-          else if (bal < 10000) growthTitle = isEn ? '🐷 A little piglet is growing' : '🐷 Knorrie groeit lekker door';
-          else if (bal < 25000) growthTitle = isEn ? '😊 A happier, bigger piggy' : '😊 Een blijere, grotere Knorrie';
+          if (bal <= 0) growthTitle = isEn ? '🩹 Broken Knorrie needs a little help' : '🩹 Knorrie is helemaal stuk';
+          else if (bal < 2500) growthTitle = isEn ? '🧩 First pieces are coming back' : '🧩 De eerste stukjes komen terug';
+          else if (bal < 5000) growthTitle = isEn ? '🩹 Knorrie is being patched up' : '🩹 Knorrie krijgt pleisters';
+          else if (bal < 10000) growthTitle = isEn ? '🔧 More and more is repaired' : '🔧 Steeds meer wordt gemaakt';
+          else if (bal < 15000) growthTitle = isEn ? '✨ Almost back together' : '✨ Bijna weer één geheel';
+          else if (bal < 25000) growthTitle = isEn ? '💗 Nearly fully restored' : '💗 Bijna helemaal hersteld';
           else if (bal < 50000) growthTitle = isEn ? '💪 A strong saving pig' : '💪 Een stevige spaarbig';
           else if (bal < 100000) growthTitle = isEn ? '✨ A really big piggy' : '✨ Een flinke spaarbig';
           else if (bal < 500000) growthTitle = isEn ? '👑 Saving superstar' : '👑 Spaar-superster';
