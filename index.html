@@ -3156,12 +3156,14 @@
         document.querySelectorAll('.modal-overlay').forEach((m) => m.classList.remove('open'));
       }
 
-      function openConfirm(title, message, onOk) {
+      function openConfirm(title, message, onOk, okLabel) {
         const titleEl = document.getElementById('confirmTitle');
         const msgEl = document.getElementById('confirmMessage');
         if (titleEl) titleEl.textContent = title;
         if (msgEl) msgEl.textContent = message;
         confirmCallback = onOk;
+        const okBtn = document.getElementById('confirmOkBtn');
+        if (okBtn) okBtn.textContent = okLabel || t('btnConfirm');
         const modal = document.getElementById('confirmModal');
         if (modal) modal.classList.add('open');
       }
@@ -5715,6 +5717,62 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeAllModals();
       });
+
+      // Terugknop op de telefoon: eerst venster sluiten of naar Knorrie, daarna pas om bevestiging vragen
+      (function setupBackGuard() {
+        if (!window.matchMedia('(pointer: coarse)').matches) return;
+        const modal = document.getElementById('confirmModal');
+        const isArmed = () => Boolean(history.state && history.state.knorrieGuard);
+        let asking = false;
+        let leaving = false;
+        // Een extra stap in de geschiedenis vangt de eerste keer 'terug' op.
+        // Browsers tellen die alleen mee na een tik, daarom pas dan toevoegen.
+        const arm = () => {
+          if (!asking && !leaving && !isArmed()) history.pushState({ knorrieGuard: true }, '');
+        };
+        document.addEventListener('click', arm, true);
+        document.addEventListener('touchend', arm, { capture: true, passive: true });
+        window.addEventListener('pageshow', () => { leaving = false; });
+
+        window.addEventListener('popstate', () => {
+          if (leaving || isArmed()) return;
+          if (asking) return;
+          if (document.querySelector('.modal-overlay.open')) {
+            closeAllModals();
+            arm();
+            return;
+          }
+          if (!document.getElementById('screen-home').classList.contains('active')) {
+            switchScreen('home');
+            arm();
+            return;
+          }
+          const isEn = detectLang() === 'en';
+          asking = true;
+          openConfirm(
+            isEn ? 'Close Knorrie?' : 'Knorrie sluiten?',
+            isEn ? 'Do you really want to leave? Your savings stay saved.' : 'Weet je zeker dat je weg wilt? Je spaargeld blijft bewaard.',
+            () => {
+              leaving = true;
+              history.back();
+              // Als er niets is om naar terug te gaan, mag een app zichzelf niet altijd sluiten
+              setTimeout(() => {
+                window.close();
+                showToast(isEn ? 'Press back once more to close' : 'Druk nog een keer op terug om te sluiten');
+                leaving = false;
+              }, 500);
+            },
+            isEn ? 'Close' : 'Sluiten'
+          );
+        });
+
+        // Venster dicht zonder te sluiten (Annuleren, kruisje of ernaast tikken): weer beveiligen
+        new MutationObserver(() => {
+          if (!asking || modal.classList.contains('open')) return;
+          asking = false;
+          setTimeout(arm, 0);
+        }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+      })();
 
       // Init
       bindLiquidPointer();
