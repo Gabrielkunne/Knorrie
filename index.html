@@ -2206,6 +2206,9 @@
       #screen-overview > .stats-grid { grid-column: 1 / -1; }
     }
 
+    /* Binnenschuivende schermen mogen de pagina niet breder maken: op telefoons rekte de menubalk dan mee */
+    .app-shell { overflow-x: clip; }
+
     /* =========================================================
        Menubalk: beter leesbaar en rustiger bij het indrukken
        ========================================================= */
