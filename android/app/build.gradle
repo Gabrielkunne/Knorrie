@@ -1,0 +1,76 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keyFile = rootProject.file('keystore.properties')
+def key = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { key.load(it) }
+
+android {
+    namespace 'io.github.plonqi.knorrie'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.plonqi.knorrie'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        if (keyFile.exists()) {
+            release {
+                storeFile rootProject.file(key['storeFile'])
+                storePassword key['storePassword']
+                keyAlias key['keyAlias']
+                keyPassword key['storePassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (keyFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    dependenciesInfo {
+        includeInApk = false
+    }
+}
+
+/** Maakt van ../../index.html de versie voor in de app: lettertype erin, geen internet nodig. */
+abstract class WebTask extends DefaultTask {
+    @InputFile abstract RegularFileProperty getSite()
+    @InputFile abstract RegularFileProperty getBridge()
+    @InputFile abstract RegularFileProperty getFont()
+    @OutputDirectory abstract DirectoryProperty getOut()
+
+    @TaskAction void run() {
+        String html = site.get().asFile.getText('UTF-8')
+        String font = font.get().asFile.bytes.encodeBase64().toString()
+        String links = /(?m)^\s*<link [^>]*(fonts\.googleapis|fonts\.gstatic|rel="manifest"|icons\/)[^>]*>\n/
+        if (!(html =~ /fonts\.googleapis/)) throw new GradleException('Lettertype niet gevonden in index.html')
+        html = html.replaceAll(links, '')
+        // De camera-uitsparing geeft de app zelf door, dat werkt op elke Android-versie
+        html = html.replace('env(safe-area-inset-', 'var(--app-inset-')
+        String head = "<style>@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;" +
+                "src:url(data:font/woff2;base64," + font + ") format('woff2')}</style>\n" +
+                "  <script>\n" + bridge.get().asFile.getText('UTF-8') + "  </script>\n"
+        int at = html.indexOf('<style>')
+        html = html.substring(0, at) + head + '  ' + html.substring(at)
+        if (html.contains('src="http') || html.contains('href="http')) throw new GradleException('index.html laadt nog iets van internet')
+        out.get().file('index.html').asFile.setText(html, 'UTF-8')
+    }
+}
+
+def web = tasks.register('webAssets', WebTask) {
+    site = rootProject.file('../index.html')
+    bridge = file('web/bridge.js')
+    font = file('web/plus-jakarta-sans.woff2')
+}
+androidComponents {
+    onVariants(selector().all()) { it.sources.assets.addGeneratedSourceDirectory(web, { t -> t.out }) }
+}

@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+# De sleutel waarmee de app wordt ondertekend: nooit op GitHub zetten
+keystore.properties
+*.jks
+*.p12

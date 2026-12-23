@@ -4,3 +4,24 @@
 it makes tracking your money fun and knorrie motivates you to put some money in him 
 
 he begins sad and poor but the more money you put in him the happier he gets. His appearance changes to
+
+
+## Installeren op Android
+
+1. Open [`Knorrie.apk`](https://plonqi.github.io/Knorrie/Knorrie.apk) op je telefoon (Android 8 of nieuwer).
+2. Tik op het gedownloade bestand en sta installeren uit deze bron toe.
+
+De app werkt zonder internet en heeft daar ook geen toegang toe. Je spaargeld staat alleen op je telefoon.
+
+Gebruikte je Knorrie al op de website? Kies daar **Instellingen → Kopieer sync-code** en in de app **Instellingen → Plak sync-code**.
+
+## De app bouwen
+
+De app staat in [`android/`](android) en gebruikt dezelfde `index.html` als de website. Verhoog bij elke nieuwe versie `versionCode` en `versionName` in `android/app/build.gradle`, en daarna:
+
+```
+cd android
+gradle assembleRelease    # app/build/outputs/apk/release/
+```
+
+Zet voor het ondertekenen `keystore.properties` en `knorrie-sleutel.p12` in `android/`. Die staan bewust niet op GitHub: alleen met dezelfde sleutel kan een nieuwe versie over de oude heen.

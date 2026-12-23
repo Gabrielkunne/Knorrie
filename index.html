@@ -2609,6 +2609,13 @@
               <button type="button" class="btn-pill" id="loadFromCodeBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Ophalen met code</button>
             </div>
           </div>
+          <div class="field-stack" style="gap:4px;padding-top:6px;border-top:1px solid var(--glass-border-subtle);">
+            <span class="field-label" id="syncCodeLabel" style="font-size:0.75rem;">Overzetten naar de app of een ander apparaat</span>
+            <div class="btn-row" style="gap:6px;">
+              <button type="button" class="btn-pill" id="copySyncCodeBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Kopieer sync-code</button>
+              <button type="button" class="btn-pill" id="openSyncCodeModalBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Plak sync-code</button>
+            </div>
+          </div>
           <div class="btn-row" style="gap:6px;padding-top:6px;border-top:1px solid var(--glass-border-subtle);">
             <button type="button" class="btn-pill danger" id="clearTxBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Alle transacties wissen</button>
             <button type="button" class="btn-pill" id="resetAppBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">App resetten</button>
@@ -2708,10 +2715,10 @@
   <div class="modal-overlay" id="syncCodeModal" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h2>Herstel met sync-code</h2>
+        <h2 id="syncCodeTitle">Herstel met sync-code</h2>
         <button type="button" class="icon-btn" id="closeSyncCodeModalBtn" data-liquid-btn aria-label="Sluit">✕</button>
       </div>
-      <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:12px;">Plak hier je gekopieerde sync-code om je saldo, transacties en instellingen over te zetten.</p>
+      <p id="syncCodeText" style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:12px;">Plak hier je gekopieerde sync-code om je saldo, transacties en instellingen over te zetten.</p>
       <textarea class="text-input" id="syncCodeTextarea" rows="4" placeholder="SV1-..."></textarea>
       <div class="inline-error" id="syncCodeError"></div>
       <button type="button" class="cta-btn cta-in" id="applySyncCodeBtn" data-liquid-btn style="width:100%;">Gegevens herstellen</button>
@@ -4423,6 +4430,14 @@
         setTxt('hapticToggleDesc', isEn ? 'Short tap when pressing buttons.' : 'Korte tik bij het indrukken van knoppen.');
         setTxt('hideDefTitle', isEn ? 'Hide balance by default' : 'Saldo standaard verbergen');
         setTxt('hideDefDesc', isEn ? 'Start with •••• for extra privacy.' : 'Start met •••• voor extra privacy.');
+        setTxt('syncCodeLabel', isEn ? 'Move to the app or another device' : 'Overzetten naar de app of een ander apparaat');
+        setTxt('copySyncCodeBtn', isEn ? 'Copy sync code' : 'Kopieer sync-code');
+        setTxt('openSyncCodeModalBtn', isEn ? 'Paste sync code' : 'Plak sync-code');
+        setTxt('syncCodeTitle', isEn ? 'Restore with sync code' : 'Herstel met sync-code');
+        setTxt('syncCodeText', isEn
+          ? 'Paste your copied sync code here to move your balance, transactions and settings.'
+          : 'Plak hier je gekopieerde sync-code om je saldo, transacties en instellingen over te zetten.');
+        setTxt('applySyncCodeBtn', isEn ? 'Restore data' : 'Gegevens herstellen');
         setTxt('clearTxBtn', isEn ? 'Clear all transactions' : 'Alle transacties wissen');
         setTxt('resetAppBtn', isEn ? 'Reset app' : 'App resetten');
 
@@ -5720,6 +5735,33 @@
 
       // Terugknop op de telefoon: eerst venster sluiten of naar Knorrie, daarna pas om bevestiging vragen
       (function setupBackGuard() {
+        // Sluit wat er open staat; false als er niets meer te sluiten is
+        const stepBack = () => {
+          if (document.querySelector('.modal-overlay.open')) {
+            closeAllModals();
+            return true;
+          }
+          if (!document.getElementById('screen-home').classList.contains('active')) {
+            switchScreen('home');
+            return true;
+          }
+          return false;
+        };
+        const askToLeave = (leave) => {
+          const isEn = detectLang() === 'en';
+          openConfirm(
+            isEn ? 'Close Knorrie?' : 'Knorrie sluiten?',
+            isEn ? 'Do you really want to leave? Your savings stay saved.' : 'Weet je zeker dat je weg wilt? Je spaargeld blijft bewaard.',
+            leave,
+            isEn ? 'Close' : 'Sluiten'
+          );
+        };
+
+        // In de Android-app (map android/) geeft de app de terugknop zelf door
+        if (window.KnorrieApp) {
+          window.knorrieBack = () => { if (!stepBack()) askToLeave(() => window.KnorrieApp.close()); };
+          return;
+        }
         if (!window.matchMedia('(pointer: coarse)').matches) return;
         const modal = document.getElementById('confirmModal');
         const isArmed = () => Boolean(history.state && history.state.knorrieGuard);
@@ -5737,33 +5779,21 @@
         window.addEventListener('popstate', () => {
           if (leaving || isArmed()) return;
           if (asking) return;
-          if (document.querySelector('.modal-overlay.open')) {
-            closeAllModals();
+          if (stepBack()) {
             arm();
             return;
           }
-          if (!document.getElementById('screen-home').classList.contains('active')) {
-            switchScreen('home');
-            arm();
-            return;
-          }
-          const isEn = detectLang() === 'en';
           asking = true;
-          openConfirm(
-            isEn ? 'Close Knorrie?' : 'Knorrie sluiten?',
-            isEn ? 'Do you really want to leave? Your savings stay saved.' : 'Weet je zeker dat je weg wilt? Je spaargeld blijft bewaard.',
-            () => {
-              leaving = true;
-              history.back();
-              // Als er niets is om naar terug te gaan, mag een app zichzelf niet altijd sluiten
-              setTimeout(() => {
-                window.close();
-                showToast(isEn ? 'Press back once more to close' : 'Druk nog een keer op terug om te sluiten');
-                leaving = false;
-              }, 500);
-            },
-            isEn ? 'Close' : 'Sluiten'
-          );
+          askToLeave(() => {
+            leaving = true;
+            history.back();
+            // Als er niets is om naar terug te gaan, mag een app zichzelf niet altijd sluiten
+            setTimeout(() => {
+              window.close();
+              showToast(detectLang() === 'en' ? 'Press back once more to close' : 'Druk nog een keer op terug om te sluiten');
+              leaving = false;
+            }, 500);
+          });
         });
 
         // Venster dicht zonder te sluiten (Annuleren, kruisje of ernaast tikken): weer beveiligen
