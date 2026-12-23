@@ -1443,7 +1443,7 @@
         inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
         inset 0 -1px 2px rgba(255, 255, 255, 0.28);
       transform: translate3d(6px, 0, 0);
-      transition: transform 0.55s var(--spring), width 0.45s var(--spring);
+      transition: transform 0.4s var(--smooth), width 0.3s var(--smooth);
       will-change: transform, width;
     }
     [data-theme="dark"] .bottom-nav {
@@ -2206,6 +2206,20 @@
       #screen-overview > .stats-grid { grid-column: 1 / -1; }
     }
 
+    /* =========================================================
+       Menubalk: beter leesbaar en rustiger bij het indrukken
+       ========================================================= */
+    :root .bottom-nav { background: linear-gradient(var(--nav-solid), var(--nav-solid)), var(--bg-base); }
+    :root { --nav-solid: rgba(255, 255, 255, 0.72); }
+    [data-theme="dark"] { --nav-solid: rgba(24, 38, 52, 0.86); }
+    html:not([data-press="off"]) .nav-btn.is-pressing,
+    html:not([data-press="off"]) .nav-btn:active { background: transparent; box-shadow: none !important; }
+    html:not([data-press="off"]) .nav-btn.is-pressing::after,
+    html:not([data-press="off"]) .nav-btn:active::after { opacity: 0; }
+    /* Tijdens typen op een telefoon niet boven het toetsenbord blijven zweven */
+    @media (pointer: coarse) {
+      body:has(input:is([type="text"], [type="search"]):focus) .bottom-nav-wrap { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -4637,13 +4651,15 @@
         const ind = document.getElementById('navIndicator');
         if (!nav || !ind) return;
         const active = nav.querySelector('.nav-btn.active');
-        if (!active) return;
-        const navRect = nav.getBoundingClientRect();
-        const btnRect = active.getBoundingClientRect();
-        if (!navRect.width || !btnRect.width) return;
-        const offsetX = btnRect.left - navRect.left - nav.clientLeft;
-        ind.style.width = `${btnRect.width}px`;
-        ind.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+        if (!active || !active.offsetWidth) return;
+        // offsetLeft/offsetWidth negeren de indruk-animatie, zodat het vlak altijd recht staat
+        ind.style.width = `${active.offsetWidth}px`;
+        ind.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
+      }
+      // Ook meebewegen als de balk van maat verandert (draaien, taal, lettertype, volledig scherm)
+      if (window.ResizeObserver) {
+        const navEl = document.getElementById('bottomNav');
+        if (navEl) new ResizeObserver(updateNavIndicator).observe(navEl);
       }
 
       function bindNavGlassEffects() {
