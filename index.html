@@ -5898,8 +5898,24 @@
       // Knorrie ploft bij het opstarten het scherm in
       PigRig.drop();
 
+      // Eerste bezoek: het welkomstvenster openen in plaats van de gewone begroeting
+      const WELCOME_SEEN_KEY = 'spaarvarken_welcome_seen_v1';
+      let firstVisit = false;
+      try {
+        firstVisit = !localStorage.getItem(WELCOME_SEEN_KEY)
+          && state.transactions.length === 0 && !state.settings.goalEnabled;
+        if (firstVisit) localStorage.setItem(WELCOME_SEEN_KEY, '1');
+      } catch {}
+
       // Knorrie begroet je elke keer op een vrolijke, wisselende manier bij het opstarten
       setTimeout(() => {
+        if (firstVisit) {
+          const welcome = document.getElementById('welcomeGoalModal');
+          if (welcome) welcome.classList.add('open');
+          PigRig.expr('happy', 1600);
+          PigRig.wave(1400);
+          return;
+        }
         const isEn = detectLang() === 'en';
         const namePart = state.settings.userName.trim() ? ` ${state.settings.userName.trim()}` : '';
         const greetings = isEn ? [
