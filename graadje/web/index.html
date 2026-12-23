@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Graadje</title>
+<meta name="claude:search" content="Een app die laat zien hoe warm de onderdelen van je telefoon zijn. Je ziet een draaibaar 3D-model van je eigen toestel, kijkt binnenin naar batterij, processor en camera's, en volgt de temperatuur in een grafiek. De hele achtergrond kleurt mee van koel blauw naar heet rood.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Zie hoe warm de onderdelen van je telefoon zijn.">
+<meta name="theme-color" content="#a4e3dc">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="fine">
+
+<main>
+  <section class="hero" aria-label="Je telefoon">
+    <header>
+      <button id="open-picker" class="model" aria-haspopup="dialog">
+        <span><b id="model-name">Telefoon laden</b><small id="model-note"></small></span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button>
+      <button id="flip" class="round" aria-label="Voorkant tonen">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8.5 6.5h-3A1.5 1.5 0 0 0 4 8v8a1.5 1.5 0 0 0 1.5 1.5h3M15.5 6.5h3A1.5 1.5 0 0 1 20 8v8a1.5 1.5 0 0 1-1.5 1.5h-3"/></svg>
+      </button>
+    </header>
+
+    <div class="readout" aria-live="off">
+      <p class="big"><span id="big-temp">–</span></p>
+      <p class="who"><b id="big-part">Even meten</b><span id="big-state"></span></p>
+      <p class="why" id="big-why"></p>
+    </div>
+
+    <div class="stage" id="stage">
+      <i class="shade" aria-hidden="true"></i>
+      <canvas id="phone" tabindex="0" aria-label="3D-model van je telefoon. Draai met slepen of de pijltjestoetsen."></canvas>
+      <svg id="lines" aria-hidden="true"></svg>
+      <div id="labels"></div>
+      <div id="swatches" role="radiogroup" aria-label="Kleur van de telefoon"></div>
+    </div>
+
+    <div class="seg" id="views" role="radiogroup" aria-label="Weergave">
+      <button role="radio" data-view="outside">Buitenkant</button>
+      <button role="radio" data-view="inside">Binnenin</button>
+      <button role="radio" data-view="heat">Warmtebeeld</button>
+    </div>
+  </section>
+
+  <div class="panel">
+    <section id="demo" hidden>
+      <p><b>Je ziet voorbeeldwaarden.</b> Een website mag de sensoren van je telefoon niet lezen. De Android-app doet dat wel.</p>
+      <div class="chips" id="scenes" role="radiogroup" aria-label="Voorbeeldsituatie"></div>
+    </section>
+
+    <section>
+      <h2>Onderdelen</h2>
+      <ul id="parts" class="parts"></ul>
+    </section>
+
+    <section>
+      <div class="row">
+        <h2>Verloop van de batterij</h2>
+        <div class="seg small" id="ranges" role="radiogroup" aria-label="Periode">
+          <button role="radio" data-range="1">1 uur</button>
+          <button role="radio" data-range="24">24 uur</button>
+          <button role="radio" data-range="168">7 dagen</button>
+        </div>
+      </div>
+      <dl class="stats" id="stats"></dl>
+      <div class="chart" id="chart"></div>
+      <details><summary>Toon als tabel</summary><div class="scroll"><table id="table"></table></div></details>
+    </section>
+
+    <section>
+      <h2>Nu op je telefoon</h2>
+      <dl class="facts" id="facts"></dl>
+    </section>
+
+    <section id="how"></section>
+  </div>
+</main>
+
+<dialog id="picker" aria-labelledby="picker-title">
+  <div class="sheet">
+    <header>
+      <h2 id="picker-title">Kies je telefoon</h2>
+      <button id="close-picker" class="round" aria-label="Sluiten"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    </header>
+    <input id="search" type="search" placeholder="Zoek op merk of model" autocomplete="off" aria-label="Zoek op merk of model">
+    <div id="phones"></div>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
