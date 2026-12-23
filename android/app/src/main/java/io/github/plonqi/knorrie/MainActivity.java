@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -27,6 +28,7 @@ public final class MainActivity extends Activity {
     private WebView web;
     private SharedPreferences store;
     private int top, bottom;
+    private static long lastCrash;
 
     @Override
     @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"}) // alleen het eigen bestand, geen internetrecht
@@ -178,7 +180,12 @@ public final class MainActivity extends Activity {
 
         @Override
         public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail detail) {
-            recreate(); // Android had geheugen nodig: gewoon opnieuw beginnen
+            // Meestal had Android geheugen nodig: opnieuw beginnen. Gaat het meteen weer mis, dan stoppen.
+            long now = SystemClock.elapsedRealtime();
+            boolean again = lastCrash > 0 && now - lastCrash < 60_000;
+            lastCrash = now;
+            if (again) finish();
+            else recreate();
             return true;
         }
     }
