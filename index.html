@@ -2212,9 +2212,13 @@
     /* =========================================================
        Menubalk: beter leesbaar en rustiger bij het indrukken
        ========================================================= */
-    :root .bottom-nav { background: linear-gradient(var(--nav-solid), var(--nav-solid)), var(--bg-base); }
-    :root { --nav-solid: rgba(255, 255, 255, 0.72); }
-    [data-theme="dark"] { --nav-solid: rgba(24, 38, 52, 0.86); }
+    /* Doorzichtig houden: met een dichte kleur erachter is het glas (backdrop-filter) niet te zien */
+    :root .bottom-nav { background: var(--nav-tint); }
+    :root { --nav-tint: rgba(255, 255, 255, 0.42); }
+    [data-theme="dark"] { --nav-tint: rgba(20, 32, 46, 0.5); }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      :root .bottom-nav { background: linear-gradient(var(--nav-tint), var(--nav-tint)), var(--bg-base); }
+    }
     html:not([data-press="off"]) .nav-btn.is-pressing,
     html:not([data-press="off"]) .nav-btn:active { background: transparent; box-shadow: none !important; }
     html:not([data-press="off"]) .nav-btn.is-pressing::after,
