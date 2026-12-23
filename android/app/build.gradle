@@ -56,6 +56,9 @@ abstract class WebTask extends DefaultTask {
         html = html.replaceAll(links, '')
         // De camera-uitsparing geeft de app zelf door, dat werkt op elke Android-versie
         html = html.replace('env(safe-area-inset-', 'var(--app-inset-')
+        // Oudere Android-browsers (voor 2021) kennen 'inset' en 'dvh' nog niet
+        html = html.replaceAll(/(?m)(^|[\s;{])inset:\s*(-?[\w.%]+);/, '$1top: $2; right: $2; bottom: $2; left: $2;')
+        html = html.replaceAll(/([\w-]+):\s*([^;{}]*\d)dvh([^;{}]*);/, '$1: $2vh$3; $0')
         String head = "<style>@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;" +
                 "src:url(data:font/woff2;base64," + font + ") format('woff2')}</style>\n" +
                 "  <script>\n" + bridge.get().asFile.getText('UTF-8') + "  </script>\n"
