@@ -145,6 +145,8 @@
       border-radius: 26px;
       padding: 18px;
     }
+    [data-theme="galaxy"] .glass,
+    [data-theme="galaxy"] .glass-card,
     [data-theme="dark"] .glass,
     [data-theme="dark"] .glass-card {
       box-shadow:
@@ -167,6 +169,7 @@
       border: 1px solid var(--glass-border);
       box-shadow: var(--shadow-soft), inset 0 1px 1px rgba(255, 255, 255, 0.65);
     }
+    [data-theme="galaxy"] .stat-card,
     [data-theme="dark"] .stat-card {
       box-shadow: var(--shadow-soft), inset 0 1px 1px rgba(255, 255, 255, 0.14);
     }
@@ -338,6 +341,8 @@
       box-shadow: 0 3px 0 rgba(15, 76, 92, 0.08), 0 6px 14px -8px rgba(0, 0, 0, 0.14);
       white-space: nowrap;
     }
+    [data-theme="galaxy"] .btn-pill,
+    [data-theme="galaxy"] .btn-pill[data-liquid-btn],
     [data-theme="dark"] .btn-pill,
     [data-theme="dark"] .btn-pill[data-liquid-btn] {
       box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 6px 14px -8px rgba(0, 0, 0, 0.4);
@@ -449,6 +454,7 @@
       transition: opacity 0.2s ease;
       z-index: 2;
     }
+    [data-theme="galaxy"] [data-liquid-btn]::after,
     [data-theme="dark"] [data-liquid-btn]::after {
       background:
         radial-gradient(
@@ -472,6 +478,8 @@
         box-shadow 0.09s ease-out,
         filter 0.09s ease-out;
     }
+    [data-theme="galaxy"]:not([data-press="off"]) [data-liquid-btn].is-pressing,
+    [data-theme="galaxy"]:not([data-press="off"]) [data-liquid-btn]:active,
     [data-theme="dark"]:not([data-press="off"]) [data-liquid-btn].is-pressing,
     [data-theme="dark"]:not([data-press="off"]) [data-liquid-btn]:active {
       filter: brightness(0.9);
@@ -618,6 +626,8 @@
       border-color: var(--accent-border);
       color: var(--accent-text);
     }
+    [data-theme="galaxy"] .hero-goal-btn,
+    [data-theme="galaxy"] .hero-goal-btn[data-liquid-btn],
     [data-theme="dark"] .hero-goal-btn,
     [data-theme="dark"] .hero-goal-btn[data-liquid-btn] {
       box-shadow:
@@ -983,6 +993,8 @@
         0 10px 24px -10px rgba(var(--danger-rgb), 0.28),
         inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
     }
+    [data-theme="galaxy"] .cta-btn,
+    [data-theme="galaxy"] .amount-chip,
     [data-theme="dark"] .cta-btn,
     [data-theme="dark"] .amount-chip {
       box-shadow:
@@ -1149,16 +1161,22 @@
       border-color: var(--danger-border) !important;
       color: var(--danger-text) !important;
     }
+    [data-theme="galaxy"] .quick-calc-slot.mode-in,
     [data-theme="dark"] .quick-calc-slot.mode-in {
       background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.14), rgba(28, 43, 55, 0.72));
     }
+    [data-theme="galaxy"] .quick-calc-slot.mode-out,
     [data-theme="dark"] .quick-calc-slot.mode-out {
       background: linear-gradient(145deg, rgba(var(--danger-rgb), 0.14), rgba(28, 43, 55, 0.72));
     }
+    [data-theme="galaxy"] .amount-chip.mode-in,
+    [data-theme="galaxy"] .amount-chip.mode-in[data-liquid-btn],
     [data-theme="dark"] .amount-chip.mode-in,
     [data-theme="dark"] .amount-chip.mode-in[data-liquid-btn] {
       background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.18), rgba(28, 43, 55, 0.7));
     }
+    [data-theme="galaxy"] .amount-chip.mode-out,
+    [data-theme="galaxy"] .amount-chip.mode-out[data-liquid-btn],
     [data-theme="dark"] .amount-chip.mode-out,
     [data-theme="dark"] .amount-chip.mode-out[data-liquid-btn] {
       background: linear-gradient(145deg, rgba(var(--danger-rgb), 0.16), rgba(28, 43, 55, 0.7));
@@ -1327,6 +1345,7 @@
       transition: transform 0.4s var(--smooth), width 0.3s var(--smooth);
       will-change: transform, width;
     }
+    [data-theme="galaxy"] .bottom-nav,
     [data-theme="dark"] .bottom-nav {
       box-shadow:
         var(--nav-shadow),
@@ -1335,9 +1354,11 @@
         inset 1px 0 3px rgba(255, 255, 255, 0.12),
         inset -1px 0 3px rgba(255, 255, 255, 0.12);
     }
+    [data-theme="galaxy"] .bottom-nav::before,
     [data-theme="dark"] .bottom-nav::before {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
     }
+    [data-theme="galaxy"] .nav-indicator,
     [data-theme="dark"] .nav-indicator {
       border-color: rgba(255, 255, 255, 0.26);
       box-shadow:
@@ -1366,6 +1387,7 @@
       color: var(--accent-text) !important;
       text-shadow: 0 1px 8px rgba(255, 255, 255, 0.4);
     }
+    [data-theme="galaxy"] .nav-btn.active,
     [data-theme="dark"] .nav-btn.active {
       text-shadow: 0 1px 10px rgba(var(--accent-rgb), 0.25);
     }
@@ -1878,6 +1900,72 @@
     }
 
 
+    /* Galaxy: vrij te spelen vanaf 1000 gespaard */
+    [data-theme="galaxy"] {
+      --bg-base: #12052e;
+      --sky-top: #0b0322;
+      --stars: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><g fill='white'><circle cx='18' cy='30' r='1'/><circle cx='74' cy='86' r='1.4' fill='%238ff3ff'/><circle cx='132' cy='22' r='.8'/><circle cx='196' cy='64' r='1.2'/><circle cx='240' cy='128' r='.9' fill='%23ffb3ec'/><circle cx='42' cy='150' r='.9'/><circle cx='110' cy='178' r='1.300'/><circle cx='168' cy='214' r='.8'/><circle cx='222' cy='236' r='1.300' fill='%23c9b8ff'/><circle cx='26' cy='232' r='1.100'/><circle cx='150' cy='120' r='.7'/></g></svg>");
+      --sky: linear-gradient(180deg, #0b0322 0%, #26085a 32%, #581a94 66%, #a8328f 100%);
+      --land: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'><path fill='%236a1f94' d='M0 130L120 70 260 140 420 60 560 150 740 70 900 150 1060 60 1200 120V300H0Z'/><path fill='%23431372' d='M0 196C220 130 420 206 640 180S1000 136 1200 188V300H0Z'/><path fill='%23260a50' d='M0 254C260 206 500 258 720 242S1040 216 1200 246V300H0Z'/></svg>");
+      --glass-bg: rgba(44, 16, 98, 0.56);
+      --glass-bg-strong: rgba(62, 26, 124, 0.84);
+      --glass-bg-subtle: rgba(214, 180, 255, 0.09);
+      --glass-border: rgba(222, 190, 255, 0.26);
+      --glass-border-subtle: rgba(222, 190, 255, 0.16);
+      --glass-sheen: linear-gradient(180deg, rgba(232, 206, 255, 0.15) 0%, rgba(232, 206, 255, 0.02) 40%, rgba(255, 255, 255, 0) 100%);
+      --glass-ring: linear-gradient(145deg, rgba(143, 243, 255, 0.75) 0%, rgba(200, 160, 255, 0.16) 36%, rgba(200, 160, 255, 0.06) 62%, rgba(255, 122, 217, 0.6) 100%);
+      --glass-edge: rgba(222, 190, 255, 0.12);
+      --glass-inner: rgba(255, 122, 217, 0.12);
+      --glass-sat: 160%;
+      --grain-opacity: 0.08;
+      --nav-tint: rgba(40, 14, 92, 0.48);
+      --nav-glass-bg: rgba(36, 12, 84, 0.58);
+      --nav-glass-border: rgba(222, 190, 255, 0.3);
+      --nav-lens-bg: linear-gradient(145deg, rgba(143, 243, 255, 0.26), rgba(255, 122, 217, 0.24));
+      --nav-shadow: 0 22px 48px -12px rgba(8, 0, 30, 0.75);
+      --text-primary: #fbf4ff;
+      --text-secondary: #dccbfa;
+      --text-muted: #c0abe8;
+      --on-sky: #d3bff5;
+      --accent-rgb: 126, 232, 255;
+      --accent: #57d9ff;
+      --accent2: #a98bff;
+      --accent3: #ff8ae0;
+      --accent-text: #9aefff;
+      --danger-rgb: 255, 128, 200;
+      --danger: #ff6fc0;
+      --danger-text: #ffb0df;
+      --input-bg: rgba(18, 4, 48, 0.62);
+      --modal-backdrop: rgba(8, 1, 26, 0.62);
+      --shadow-soft: 0 14px 32px -14px rgba(8, 0, 30, 0.7);
+      --shadow-ambient: 0 30px 70px -20px rgba(8, 0, 30, 0.8);
+      --shadow-tint: rgba(8, 0, 30, 0.7);
+      --chart-stroke: #7ee8ff;
+      --chart-fill-1: rgba(255, 122, 217, 0.42);
+      --chart-fill-2: rgba(126, 87, 255, 0.03);
+      --blob-1: rgba(64, 200, 255, 0.26);
+      --blob-2: rgba(255, 90, 200, 0.32);
+      --blob-3: rgba(130, 80, 255, 0.36);
+      --blob-4: rgba(255, 150, 110, 0.2);
+      --aurora-1: rgba(64, 200, 255, 0.24);
+      --aurora-2: rgba(200, 80, 255, 0.32);
+      --aurora-3: rgba(255, 90, 180, 0.26);
+      --grad-a: #8ff3ff;
+      --grad-b: #c3a6ff;
+      --grad-c: #ff9be6;
+      --brand-grad: linear-gradient(110deg, #ffffff, #ffc9f1);
+      --cta-in-a: #63ecff;
+      --cta-in-b: #b49bff;
+      --cta-in-text: #150540;
+      --cta-in-edge: #5a49c8;
+      --cta-in-glow: rgba(99, 200, 255, 0.55);
+      --cta-out-a: #9a2fb8;
+      --cta-out-b: #d13a86;
+      --cta-out-text: #fff0fa;
+      --cta-out-edge: #5c1a7e;
+      --cta-out-glow: rgba(224, 60, 160, 0.5);
+    }
+
     ::selection { background: var(--accent-soft); }
     html { scrollbar-color: var(--accent-border) transparent; }
 
@@ -1934,6 +2022,9 @@
       mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
       pointer-events: none;
     }
+    [data-theme="galaxy"] .glass,
+    [data-theme="galaxy"] .glass-card,
+    [data-theme="galaxy"] .stat-card,
     [data-theme="dark"] .glass,
     [data-theme="dark"] .glass-card,
     [data-theme="dark"] .stat-card {
@@ -2288,6 +2379,7 @@
        ========================================================= */
     :root .brand-dot { width: 46px; height: 46px; padding: 0; overflow: hidden; border: none; border-radius: 12px; background: none; box-shadow: 0 8px 18px -10px var(--shadow-tint); }
     .brand-dot svg { display: block; }
+    [data-theme="galaxy"] .brand-dot,
     [data-theme="dark"] .brand-dot { --logo-fg: #0b141a; }
     .header-actions { display: flex; gap: 10px; }
     .icon-btn[hidden] { display: none; }
@@ -2405,6 +2497,186 @@
       .quick-calc-slot { min-width: 0; padding: 4px 6px; }
       #screen-overview .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
+
+    /* =========================================================
+       Galaxy: thema, Galaxy-Knorrie en de show bij 1000 gespaard
+       ========================================================= */
+    [data-theme="galaxy"] .bg-mesh { background: var(--land) 50% 100% / 100% 34vh no-repeat, var(--stars), var(--sky); }
+    [data-theme="galaxy"] .scene i:nth-of-type(-n+3) {
+      display: block;
+      width: 15px;
+      height: 15px;
+      top: 13%;
+      left: 24%;
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'><path fill='%23d9fbff' d='M0 -10Q1.500 -1.500 10 0Q1.500 1.500 0 10Q-1.500 1.500 -10 0Q-1.500 -1.500 0 -10Z'/></svg>") 50% / contain no-repeat;
+      animation: sceneTwinkle 3.1s ease-in-out infinite;
+    }
+    [data-theme="galaxy"] .scene i:nth-of-type(2) { top: 46%; left: 91%; animation-delay: -1.1s; }
+    [data-theme="galaxy"] .scene i:nth-of-type(3) { top: 50%; left: 6%; width: 11px; height: 11px; animation-delay: -2.2s; }
+    [data-theme="galaxy"] .scene i:nth-of-type(4) {
+      display: block;
+      top: 8%;
+      left: 62%;
+      width: 78px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #fff, rgba(143, 243, 255, 0));
+      opacity: 0;
+      animation: sceneShoot 7s ease-in infinite 1.5s;
+    }
+    [data-theme="galaxy"] .scene i:nth-of-type(5) {
+      display: block;
+      top: 40%;
+      left: 0;
+      width: 44px;
+      height: 30px;
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 30'><path fill='%23baf7ff' fill-opacity='.85' d='M12 13a10 10 0 0 1 20 0z'/><circle cx='22' cy='9' r='3.500' fill='%2362d66b'/><circle cx='20.500' cy='8.500' r='.9' fill='%23102a14'/><circle cx='23.500' cy='8.500' r='.9' fill='%23102a14'/><ellipse cx='22' cy='16' rx='21' ry='6.500' fill='%23b7a2ff'/><ellipse cx='22' cy='14.500' rx='17' ry='3.600' fill='%23dccfff'/><circle cx='8' cy='17' r='1.700' fill='%23ffe27a'/><circle cx='17' cy='19.500' r='1.700' fill='%23ff8ae0'/><circle cx='27' cy='19.500' r='1.700' fill='%23ffe27a'/><circle cx='36' cy='17' r='1.700' fill='%23ff8ae0'/></svg>") 50% / contain no-repeat;
+      animation: sceneUfo 19s ease-in-out infinite;
+    }
+    @keyframes sceneUfo {
+      0% { transform: translate(-60px, 0) rotate(8deg); }
+      22% { transform: translate(14px, -18px) rotate(-6deg); }
+      30% { transform: translate(22px, -8px) rotate(4deg); }
+      46%, 100% { transform: translate(-70px, -74px) rotate(-14deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { [data-theme="galaxy"] .scene i:nth-of-type(5) { transform: translate(14px, -18px); } }
+
+    [data-theme="galaxy"] .quick-calc-slot.mode-in,
+    [data-theme="galaxy"] .amount-chip.mode-in,
+    [data-theme="galaxy"] .amount-chip.mode-in[data-liquid-btn] { background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.2), rgba(70, 28, 140, 0.72)); }
+    [data-theme="galaxy"] .quick-calc-slot.mode-out,
+    [data-theme="galaxy"] .amount-chip.mode-out,
+    [data-theme="galaxy"] .amount-chip.mode-out[data-liquid-btn] { background: linear-gradient(145deg, rgba(var(--danger-rgb), 0.2), rgba(86, 24, 124, 0.72)); }
+
+    /* Thema kiezen: op slot tot 1000 gespaard */
+    .theme-swatch.is-wide { grid-column: 1 / -1; position: relative; }
+    .swatch-lock { display: none; }
+    .theme-swatch.is-locked .swatch-scene { opacity: 0.42; background: #12052e; }
+    .theme-swatch.is-locked .swatch-frame { background: #12052e; }
+    .swatch-frame { display: block; position: relative; border-radius: 15px; overflow: hidden; }
+    .theme-swatch.is-locked .swatch-lock {
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+    .swatch-lock svg { margin-right: 8px; }
+
+    /* Galaxy-Knorrie */
+    .piggy-svg[data-mood="galaxy"] { --pig-1: #f3dcff; --pig-2: #b98aff; --pig-3: #6a35dc; --pig-4: #260a72; --pig-hoof: #1c0859; --pig-cheek: #ff5ac8; }
+    .only-galaxy { opacity: 0; transition: opacity 0.9s ease 0.3s; }
+    .pig-rig[data-mood="galaxy"] .only-galaxy { opacity: 1; }
+    .pig-rig:not([data-mood="galaxy"]) .pig-star { display: none; }
+    .pig-star { transform-box: fill-box; transform-origin: center; animation: sceneTwinkle 2.8s ease-in-out infinite; }
+    .pig-star:nth-of-type(2n) { animation-delay: -1.3s; }
+    .pig-star:nth-of-type(3n) { animation-delay: -2.1s; }
+    .pig-rig[data-mood="galaxy"] .pig-crown { transform: none; opacity: 1; }
+    .pig-rig[data-mood="galaxy"] .pig-breathe { animation: pigHover 3.6s ease-in-out infinite; }
+    @keyframes pigHover { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(-9px); } }
+    .pig-rig[data-mood="galaxy"] .pig-tail .pg-line { stroke: #a271ff; }
+    .pig-rig[data-mood="galaxy"] .eye-open ellipse { stroke: #f6eaff; stroke-width: 2.4; }
+    .pig-rig[data-mood="galaxy"] .eye-happy, .pig-rig[data-mood="galaxy"] .eye-sleep { stroke: #17044a; }
+    .pig-rig[data-mood="galaxy"] .pig-sheen { opacity: 0.55; animation: pigSheen 5.5s ease-in-out infinite; }
+    .pig-arena[data-mood="galaxy"] .pig-aura { --aura: rgba(190, 120, 255, 0.85); }
+    .pig-arena[data-mood="galaxy"] .pig-aura::before {
+      content: '';
+      position: absolute;
+      top: -6px; right: 22px; bottom: -6px; left: 22px;
+      border-radius: 50%;
+      background: conic-gradient(rgba(99, 236, 255, 0.85), rgba(170, 110, 255, 0) 22%, rgba(255, 110, 214, 0.85) 34%, rgba(170, 110, 255, 0) 56%, rgba(255, 214, 122, 0.75) 68%, rgba(170, 110, 255, 0) 88%, rgba(99, 236, 255, 0.85));
+      -webkit-mask: radial-gradient(closest-side, #000 40%, transparent);
+      mask: radial-gradient(closest-side, #000 40%, transparent);
+      animation: raysTurn 11s linear infinite;
+    }
+
+    /* Planeetjes die om hem heen draaien: een laag achter en een laag voor Knorrie */
+    .pig-orbit {
+      display: none;
+      position: absolute;
+      top: 57%;
+      left: 50%;
+      width: 15em;
+      height: 15em;
+      margin: -7.5em 0 0 -7.5em;
+      font-size: var(--orbit, 16px);
+      pointer-events: none;
+      transform: rotate(-13deg) scaleY(0.36);
+    }
+    .pig-arena[data-mood="galaxy"] .pig-orbit, .show-pig.is-galaxy .pig-orbit { display: block; }
+    .pig-orbit s { position: absolute; top: 0; right: 0; bottom: 0; left: 0; text-decoration: none; animation: orbitTurn 9s linear infinite, orbitBack 9s linear infinite; will-change: transform; }
+    .pig-orbit.front s { animation-name: orbitTurn, orbitFront; }
+    .pig-orbit b { position: absolute; top: 50%; left: 100%; width: 2em; height: 2em; margin: -1em 0 0 -1em; background: var(--planet) 50% / contain no-repeat; animation: orbitUpright 9s linear infinite; }
+    .pig-orbit s:nth-child(1) { --planet: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'><defs><linearGradient id='a' x2='1' y2='1'><stop stop-color='%23ffe2a0'/><stop offset='1' stop-color='%23ff7a8f'/></linearGradient></defs><g transform='rotate(-20)'><ellipse rx='18' ry='5.500' fill='none' stroke='%23ffd9f2' stroke-width='2.600'/><circle r='10' fill='url(%23a)'/><path d='M-18 0A18 5.500 0 0 0 18 0' fill='none' stroke='%23ffd9f2' stroke-width='2.600'/></g></svg>"); }
+    .pig-orbit s:nth-child(2) { --planet: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'><circle r='11' fill='%2346c8ff'/><path d='M-9 -6Q0 -1 5 -9.800A11 11 0 0 1 10.800 2Q3 0 -2 5T-10.500 3Z' fill='%237df0b8'/><circle cx='-4' cy='-5' r='2.500' fill='white' fill-opacity='.6'/></svg>"); top: 8%; right: 8%; bottom: 8%; left: 8%; animation-duration: 6.2s, 6.2s; animation-delay: -2.6s, -2.6s; }
+    .pig-orbit s:nth-child(2) b { width: 1.500em; height: 1.500em; margin: -0.750em 0 0 -0.750em; animation-duration: 6.2s; animation-delay: -2.6s; }
+    .pig-orbit s:nth-child(3) { --planet: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'><circle r='11' fill='%23c48bff'/><circle cx='-3' cy='-4' r='3' fill='%23a064ea'/><circle cx='4.500' cy='3' r='2.200' fill='%23a064ea'/></svg>"); top: -7%; right: -7%; bottom: -7%; left: -7%; animation-duration: 13s, 13s; animation-delay: -8s, -8s; }
+    .pig-orbit s:nth-child(3) b { width: 1.100em; height: 1.100em; margin: -0.550em 0 0 -0.550em; animation-duration: 13s; animation-delay: -8s; }
+    @keyframes orbitTurn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes orbitUpright { from { transform: rotate(0deg) scaleY(2.778) rotate(13deg); } to { transform: rotate(-360deg) scaleY(2.778) rotate(13deg); } }
+    @keyframes orbitBack { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+    @keyframes orbitFront { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .pig-orbit.front { display: none !important; }
+      .pig-orbit s, .pig-orbit b, .pig-star { animation: none !important; }
+      .pig-orbit b { transform: scaleY(2.778) rotate(13deg); }
+      .pig-orbit s:nth-child(1) { transform: rotate(-20deg); }
+      .pig-orbit s:nth-child(1) b { transform: rotate(20deg) scaleY(2.778) rotate(13deg); }
+      .pig-orbit s:nth-child(2) { transform: rotate(-160deg); }
+      .pig-orbit s:nth-child(2) b { transform: rotate(160deg) scaleY(2.778) rotate(13deg); }
+      .pig-orbit s:nth-child(3) { transform: rotate(-120deg); }
+      .pig-orbit s:nth-child(3) b { transform: rotate(120deg) scaleY(2.778) rotate(13deg); }
+    }
+
+    /* De show: zwart gat, oerknal, sterrenstelsel */
+    .galaxy-show {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      z-index: 120;
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      color: #fff;
+      text-align: center;
+    }
+    .galaxy-show canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    .show-pig { position: absolute; will-change: transform; }
+    .show-pig .piggy-svg { position: relative; display: block; transition: none; }
+    .show-pig .only-galaxy, .show-pig .pig-crown { transition: none; }
+    .show-title, .show-sub, .show-skip { position: absolute; left: 0; right: 0; margin: 0; pointer-events: none; transition: opacity 0.35s ease; }
+    .show-title { top: calc(env(safe-area-inset-top, 0px) + 5vh); font-weight: 800; line-height: 0.98; letter-spacing: -0.02em; }
+    .show-title span { display: block; white-space: nowrap; }
+    .show-title span, .show-title b { transition: none !important; }
+    .show-title b {
+      display: inline-block;
+      font-weight: 800;
+      opacity: 0;
+      background: linear-gradient(180deg, #ffffff 12%, #9aefff 40%, #c3a6ff 66%, #ff8ae0 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .galaxy-show.has-title .show-title b { animation: titleSlam 0.5s cubic-bezier(0.2, 1.2, 0.35, 1) both; }
+    @keyframes titleSlam { 0% { opacity: 0; transform: scale(5) rotate(-14deg); } 55% { opacity: 1; } 70% { transform: scale(0.92); } 100% { opacity: 1; transform: none; } }
+    .show-sub { bottom: 13vh; padding: 0 22px; font-size: clamp(1.05rem, 4.6vmin, 1.6rem); font-weight: 800; line-height: 1.45; opacity: 0; text-shadow: 0 2px 14px rgba(10, 0, 40, 0.8); }
+    .show-sub em { display: inline-block; margin-top: 8px; padding: 9px 18px; border-radius: 999px; font-style: normal; color: #1a0648; background: linear-gradient(110deg, #8ff3ff, #d9c2ff 55%, #ffb0ea); text-shadow: none; }
+    .galaxy-show.has-title .show-sub { opacity: 1; transition: opacity 0.6s ease 0.9s; }
+    .is-flat .show-title { top: 26%; right: auto; width: 33%; }
+    .is-flat .show-sub { left: auto; bottom: 34%; width: 33%; padding: 0 12px; }
+    .show-cry { position: absolute; margin: 0; padding: 10px 18px; border-radius: 20px; white-space: nowrap; font-size: 1.02rem; font-weight: 800; color: #2a0b5e; background: #fff; transform: translateX(-50%) scale(0); transition: transform 0.3s var(--spring); }
+    .show-cry.show { transform: translateX(-50%) scale(1); }
+    .show-skip { bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); font-size: 0.86rem; font-weight: 600; opacity: 0.72; animation: showFade 0.5s ease 1.7s backwards; }
+    .galaxy-show.is-leaving .show-title, .galaxy-show.is-leaving .show-sub, .galaxy-show.is-leaving .show-skip { opacity: 0; transition: opacity 0.35s ease; }
+    .galaxy-show.is-calm { animation: showFade 0.8s ease both; }
+    .galaxy-show.is-calm .show-title b { opacity: 1; animation: none; }
+    @keyframes showFade { from { opacity: 0; } }
+    body.galaxy-on .piggy-btn, body.galaxy-on .pig-arena .pig-orbit, body.galaxy-on .speech-bubble, body.galaxy-on .toast-wrap { visibility: hidden; }
   </style>
 </head>
 <body>
@@ -2435,6 +2707,15 @@
       <radialGradient id="scS3"><stop offset=".4" stop-color="#ffe9a0" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></radialGradient>
       <linearGradient id="scS4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb26b"/><stop offset=".5" stop-color="#e0608f"/><stop offset="1" stop-color="#8a45ad"/></linearGradient>
       <linearGradient id="scS5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3a273"/><stop offset="1" stop-color="#ffdcae"/></linearGradient>
+      <linearGradient id="scG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0326"/><stop offset=".4" stop-color="#2c0b63"/><stop offset=".74" stop-color="#7422a6"/><stop offset="1" stop-color="#e0569f"/></linearGradient>
+      <radialGradient id="scG2"><stop offset="0" stop-color="#fffbe8"/><stop offset=".14" stop-color="#ffe3b0" stop-opacity=".95"/><stop offset=".42" stop-color="#ff7ad0" stop-opacity=".5"/><stop offset="1" stop-color="#7a3cff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="scG3"><stop offset="0" stop-color="#35d6ff" stop-opacity=".5"/><stop offset="1" stop-color="#35d6ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="scG4"><stop offset="0" stop-color="#ff4fc0" stop-opacity=".5"/><stop offset="1" stop-color="#ff4fc0" stop-opacity="0"/></radialGradient>
+      <linearGradient id="scG5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d3cc4"/><stop offset="1" stop-color="#3a1580"/></linearGradient>
+      <linearGradient id="scG6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".5" stop-color="#ff7f96"/><stop offset="1" stop-color="#8a3ddb"/></linearGradient>
+      <radialGradient id="scGaA"><stop offset="0" stop-color="#ffd9a8" stop-opacity="0.6"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient>
+      <radialGradient id="scGaB"><stop offset="0" stop-color="#ff74d2" stop-opacity="0.55"/><stop offset="1" stop-color="#ff74d2" stop-opacity="0"/></radialGradient>
+      <radialGradient id="scGaC"><stop offset="0" stop-color="#6f9bff" stop-opacity="0.5"/><stop offset="1" stop-color="#6f9bff" stop-opacity="0"/></radialGradient>
       <g id="scCloud"><path d="M18 40a16 16 0 0 1-1-32 24 24 0 0 1 44-5 18 18 0 0 1 27 10 14 14 0 0 1 2 27z" fill="#fff"/><path d="M18 40a16 16 0 0 1-14-9c18 6 60 5 97-1a14 14 0 0 1-11 10z" fill="#cfeeff"/></g>
       <g id="scPine"><path d="M0 0L13 24H7L17 42H9L21 62H-21L-9 42H-17L-7 24H-13Z"/></g>
       <g id="scFlower"><g fill="#fff"><circle cy="-4.200" r="3"/><circle cx="4" cy="-1.300" r="3"/><circle cx="2.500" cy="3.400" r="3"/><circle cx="-2.500" cy="3.400" r="3"/><circle cx="-4" cy="-1.300" r="3"/></g><circle r="2.600" fill="#ffc83d"/></g>
@@ -2501,6 +2782,21 @@
         <path d="M352 262l3 6 6.800.9-5 4.800 1.200 6.800-6-3.200-6 3.200 1.200-6.800-5-4.800 6.800-.9z" fill="#e8607f" stroke="#e8607f" stroke-width="3" stroke-linejoin="round"/>
       </symbol>
     </defs>
+
+      <!-- Galaxy: op een maantje voor een draaiend sterrenstelsel -->
+      <symbol id="scene-galaxy" viewBox="0 10 400 300" preserveAspectRatio="xMidYMax slice">
+        <rect y="-200" width="400" height="500" fill="#0d0326"/><rect width="400" height="300" fill="url(#scG1)"/>
+        <circle cx="70" cy="150" r="130" fill="url(#scG3)"/><circle cx="350" cy="190" r="130" fill="url(#scG4)"/><circle cx="330" cy="30" r="90" fill="url(#scG3)" opacity=".6"/>
+        <g fill="#fff"><circle cx="169" cy="202" r="1"/><circle cx="206" cy="126" r="0.8"/><circle cx="41" cy="170" r="0.8"/><circle cx="191" cy="109" r="0.8"/><circle cx="263" cy="14" r="0.8"/><circle cx="48" cy="71" r="1.5"/><circle cx="39" cy="21" r="0.8"/><circle cx="286" cy="68" r="0.8"/><circle cx="293" cy="-9" r="1"/><circle cx="326" cy="120" r="0.8"/><circle cx="299" cy="109" r="1.5"/><circle cx="29" cy="16" r="0.8"/><circle cx="289" cy="179" r="1"/><circle cx="152" cy="67" r="1"/><circle cx="280" cy="-10" r="1.2"/><circle cx="290" cy="168" r="1"/><circle cx="56" cy="108" r="1"/><circle cx="194" cy="-16" r="0.8"/><circle cx="292" cy="-25" r="1"/><circle cx="258" cy="134" r="1.5"/><circle cx="164" cy="79" r="1.5"/><circle cx="189" cy="36" r="1"/><circle cx="96" cy="138" r="1"/><circle cx="45" cy="107" r="1.2"/><circle cx="272" cy="86" r="1.2"/><circle cx="377" cy="74" r="1.2"/><circle cx="315" cy="-22" r="0.8"/><circle cx="266" cy="67" r="1"/><circle cx="391" cy="47" r="1"/><circle cx="254" cy="67" r="0.8"/><circle cx="346" cy="-21" r="1.2"/><circle cx="178" cy="137" r="1.2"/><circle cx="308" cy="87" r="1.5"/><circle cx="39" cy="175" r="0.8"/></g>
+        <g transform="translate(200 122) rotate(-20) scale(1 .52)"><circle r="176" fill="url(#scG2)" opacity=".7"/><circle cx="16" cy="9" r="19" fill="url(#scGaA)"/><circle cx="19" cy="15" r="20" fill="url(#scGaA)"/><circle cx="20" cy="23" r="21" fill="url(#scGaA)"/><circle cx="19" cy="32" r="22" fill="url(#scGaA)"/><circle cx="15" cy="41" r="23" fill="url(#scGaA)"/><circle cx="8" cy="49" r="24" fill="url(#scGaA)"/><circle cx="-1" cy="56" r="25" fill="url(#scGaA)"/><circle cx="-12" cy="62" r="27" fill="url(#scGaA)"/><circle cx="-25" cy="64" r="28" fill="url(#scGaA)"/><circle cx="-39" cy="64" r="29" fill="url(#scGaA)"/><circle cx="-55" cy="61" r="30" fill="url(#scGaB)"/><circle cx="-70" cy="54" r="31" fill="url(#scGaB)"/><circle cx="-84" cy="44" r="32" fill="url(#scGaB)"/><circle cx="-97" cy="30" r="33" fill="url(#scGaB)"/><circle cx="-107" cy="13" r="34" fill="url(#scGaB)"/><circle cx="-114" cy="-7" r="35" fill="url(#scGaB)"/><circle cx="-117" cy="-28" r="36" fill="url(#scGaB)"/><circle cx="-116" cy="-51" r="37" fill="url(#scGaB)"/><circle cx="-110" cy="-75" r="38" fill="url(#scGaB)"/><circle cx="-99" cy="-98" r="40" fill="url(#scGaC)"/><circle cx="-84" cy="-119" r="41" fill="url(#scGaC)"/><circle cx="-64" cy="-138" r="42" fill="url(#scGaC)"/><circle cx="-40" cy="-154" r="43" fill="url(#scGaC)"/><circle cx="-12" cy="-165" r="44" fill="url(#scGaC)"/><circle cx="18" cy="-171" r="45" fill="url(#scGaC)"/><circle cx="50" cy="-171" r="46" fill="url(#scGaC)"/><circle cx="-16" cy="-9" r="19" fill="url(#scGaA)"/><circle cx="-19" cy="-15" r="20" fill="url(#scGaA)"/><circle cx="-20" cy="-23" r="21" fill="url(#scGaA)"/><circle cx="-19" cy="-32" r="22" fill="url(#scGaA)"/><circle cx="-15" cy="-41" r="23" fill="url(#scGaA)"/><circle cx="-8" cy="-49" r="24" fill="url(#scGaA)"/><circle cx="1" cy="-56" r="25" fill="url(#scGaA)"/><circle cx="12" cy="-62" r="27" fill="url(#scGaA)"/><circle cx="25" cy="-64" r="28" fill="url(#scGaA)"/><circle cx="39" cy="-64" r="29" fill="url(#scGaA)"/><circle cx="55" cy="-61" r="30" fill="url(#scGaB)"/><circle cx="70" cy="-54" r="31" fill="url(#scGaB)"/><circle cx="84" cy="-44" r="32" fill="url(#scGaB)"/><circle cx="97" cy="-30" r="33" fill="url(#scGaB)"/><circle cx="107" cy="-13" r="34" fill="url(#scGaB)"/><circle cx="114" cy="7" r="35" fill="url(#scGaB)"/><circle cx="117" cy="28" r="36" fill="url(#scGaB)"/><circle cx="116" cy="51" r="37" fill="url(#scGaB)"/><circle cx="110" cy="75" r="38" fill="url(#scGaB)"/><circle cx="99" cy="98" r="40" fill="url(#scGaC)"/><circle cx="84" cy="119" r="41" fill="url(#scGaC)"/><circle cx="64" cy="138" r="42" fill="url(#scGaC)"/><circle cx="40" cy="154" r="43" fill="url(#scGaC)"/><circle cx="12" cy="165" r="44" fill="url(#scGaC)"/><circle cx="-18" cy="171" r="45" fill="url(#scGaC)"/><circle cx="-50" cy="171" r="46" fill="url(#scGaC)"/><g fill="#fff" fill-opacity=".9"><circle cx="-63" cy="68" r="2.2"/><circle cx="-73" cy="57" r="1.3"/><circle cx="17" cy="47" r="1.3"/><circle cx="19" cy="30" r="1.7"/><circle cx="25" cy="36" r="1"/><circle cx="-115" cy="-1" r="2.2"/><circle cx="5" cy="-172" r="1.3"/><circle cx="-119" cy="-6" r="1"/><circle cx="19" cy="24" r="1"/><circle cx="-81" cy="-118" r="1.7"/><circle cx="-79" cy="45" r="1.7"/><circle cx="-89" cy="45" r="1"/><circle cx="-76" cy="53" r="1"/><circle cx="-69" cy="-113" r="1.7"/><circle cx="-101" cy="-97" r="1"/><circle cx="-60" cy="59" r="1.7"/><circle cx="-68" cy="46" r="1"/><circle cx="5" cy="55" r="1"/><circle cx="-89" cy="32" r="1"/><circle cx="-110" cy="7" r="1.3"/><circle cx="-92" cy="-110" r="1.7"/><circle cx="18" cy="16" r="2.2"/><circle cx="-91" cy="-107" r="1"/><circle cx="17" cy="15" r="2.2"/><circle cx="-74" cy="-126" r="2.2"/><circle cx="-100" cy="15" r="1.3"/><circle cx="-61" cy="62" r="1.3"/><circle cx="17" cy="14" r="1.7"/><circle cx="63" cy="-166" r="1"/><circle cx="20" cy="20" r="1.3"/><circle cx="2" cy="55" r="1.7"/><circle cx="-35" cy="-147" r="2.2"/><circle cx="16" cy="29" r="1.3"/><circle cx="17" cy="16" r="1.7"/><circle cx="-27" cy="75" r="2.2"/><circle cx="-53" cy="-142" r="1.3"/><circle cx="-42" cy="-151" r="1.3"/><circle cx="-64" cy="-135" r="1.3"/><circle cx="-99" cy="-92" r="1.3"/><circle cx="-104" cy="-76" r="2.2"/><circle cx="-53" cy="-150" r="1"/><circle cx="21" cy="32" r="1.7"/><circle cx="-3" cy="59" r="2.2"/><circle cx="-15" cy="66" r="1.3"/><circle cx="7" cy="-167" r="2.2"/><circle cx="-109" cy="10" r="1"/><circle cx="22" cy="-62" r="1"/><circle cx="-21" cy="-24" r="2.2"/><circle cx="80" cy="-44" r="1.7"/><circle cx="103" cy="-18" r="1.3"/><circle cx="-16" cy="-32" r="1.7"/><circle cx="111" cy="55" r="1.3"/><circle cx="112" cy="21" r="1.7"/><circle cx="117" cy="60" r="1"/><circle cx="-20" cy="-14" r="1.7"/><circle cx="22" cy="-68" r="1"/><circle cx="-25" cy="-22" r="1.3"/><circle cx="92" cy="113" r="1.7"/><circle cx="34" cy="-68" r="2.2"/><circle cx="36" cy="165" r="1"/><circle cx="72" cy="139" r="2.2"/><circle cx="47" cy="-66" r="1"/><circle cx="112" cy="34" r="1.7"/><circle cx="24" cy="157" r="1.7"/><circle cx="54" cy="-62" r="2.2"/><circle cx="73" cy="-59" r="1"/><circle cx="96" cy="-37" r="1"/><circle cx="88" cy="-41" r="1.3"/><circle cx="-46" cy="165" r="2.2"/><circle cx="18" cy="-59" r="1"/><circle cx="54" cy="-57" r="1.3"/><circle cx="85" cy="111" r="1.7"/><circle cx="124" cy="13" r="1.7"/><circle cx="67" cy="-52" r="1.7"/><circle cx="-16" cy="-50" r="1.3"/><circle cx="22" cy="158" r="2.2"/><circle cx="4" cy="-56" r="1.3"/><circle cx="91" cy="-39" r="1"/><circle cx="103" cy="84" r="1.3"/><circle cx="-19" cy="-34" r="2.2"/><circle cx="17" cy="-62" r="2.2"/><circle cx="108" cy="66" r="2.2"/><circle cx="34" cy="-63" r="1"/><circle cx="120" cy="44" r="1.7"/><circle cx="110" cy="-13" r="1"/><circle cx="107" cy="58" r="2.2"/><circle cx="89" cy="-27" r="1.3"/><circle cx="86" cy="115" r="1"/><circle cx="-46" cy="169" r="1.7"/><circle cx="-25" cy="170" r="1.3"/><circle cx="-9" cy="-52" r="1"/><circle cx="98" cy="100" r="1"/></g><circle r="60" fill="url(#scG2)"/></g>
+        <g transform="translate(342 72) rotate(-18)"><path d="M-40 0A40 11 0 0 1 40 0" fill="none" stroke="#ffd9f2" stroke-opacity=".8" stroke-width="5"/><circle r="23" fill="url(#scG6)"/><path d="M-22 -6Q0 2 22 -6M-21 8Q0 16 20 9" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/><path d="M-40 0A40 11 0 0 0 40 0" fill="none" stroke="#ffd9f2" stroke-width="5"/></g>
+        <g transform="translate(46 66)"><circle r="14" fill="#4bc4ff"/><path d="M-12 -7Q-2 -1 6 -12.500A14 14 0 0 1 13.700 3Q4 0 -3 6T-13.500 3Z" fill="#7df0b8"/></g>
+        <path d="M0 232L38 206 66 224 104 198 140 226 260 226 300 200 334 224 366 204 400 228V330H0Z" fill="#4c1a8e"/>
+        <g transform="translate(52 196)"><path d="M-9 44L-17 56H-8ZM9 44L17 56H8Z" fill="#ff5f9e"/><path d="M0 -4C12 10 13 30 9 50H-9C-13 30 -12 10 0 -4Z" fill="#fff"/><path d="M0 -4C6 3 9 11 10.500 18H-10.500C-9 11 -6 3 0 -4Z" fill="#ff5f9e"/><circle cy="27" r="5.500" fill="#45cfff" stroke="#c9b8ff" stroke-width="2"/></g>
+        <path d="M0 254C80 238 130 248 200 248S320 238 400 250V330H0Z" fill="url(#scG5)"/><path d="M0 254C80 238 130 248 200 248S320 238 400 250" fill="none" stroke="#ffb0ea" stroke-opacity=".75" stroke-width="1.800"/>
+        <g fill="#4a1d92" opacity=".75"><ellipse cx="104" cy="268" rx="17" ry="4.500"/><ellipse cx="296" cy="272" rx="21" ry="5"/><ellipse cx="24" cy="282" rx="14" ry="4"/></g>
+        <g><path d="M344 252l5-24 7 23z" fill="#8ff3ff"/><path d="M349 228l7 23-6 1z" fill="#45bfe8"/><path d="M356 253l9-34 9 33z" fill="#ffb0ea"/><path d="M365 219l9 33-8 1z" fill="#e06cc4"/><path d="M372 254l6-18 6 17z" fill="#c9b8ff"/><path d="M378 236l6 17-5 1z" fill="#9a7be8"/></g>
+      </symbol>
   </svg>
 
   <!-- Toast with Undo -->
@@ -2574,6 +2870,8 @@
                 <radialGradient id="pgCoin" cx="35%" cy="28%" r="80%"><stop offset="0%" stop-color="#fff6c2"/><stop offset="45%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#d97706"/></radialGradient>
                 <linearGradient id="pgCrown" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3b0"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
                 <linearGradient id="pgSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity=".75"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <radialGradient id="pgNebA"><stop offset="0%" stop-color="#ff5fcf" stop-opacity=".85"/><stop offset="100%" stop-color="#ff5fcf" stop-opacity="0"/></radialGradient><radialGradient id="pgNebB"><stop offset="0%" stop-color="#3fdcff" stop-opacity=".75"/><stop offset="100%" stop-color="#3fdcff" stop-opacity="0"/></radialGradient><radialGradient id="pgNebC"><stop offset="0%" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="100%" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+                <linearGradient id="pgRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8ff3ff"/><stop offset="50%" stop-color="#d9b8ff" stop-opacity=".25"/><stop offset="100%" stop-color="#ff7ad9"/></linearGradient>
                 <clipPath id="pgBodyClip"><path d="M130 42C184 42 217 82 217 132C217 180 182 205 130 205C78 205 43 180 43 132C43 82 76 42 130 42Z"/></clipPath>
                 <clipPath id="pgBellyClip"><ellipse cx="130" cy="172" rx="37" ry="21"/></clipPath>
               </defs>
@@ -2591,16 +2889,21 @@
                   <g><rect x="80" y="180" width="34" height="29" rx="14" fill="url(#pgLimb)"/><path class="pg-hoof" d="M80.5 197H113.500C113 205 106 209 97 209S81 205 80.5 197Z"/>
                     <rect x="146" y="180" width="34" height="29" rx="14" fill="url(#pgLimb)"/><path class="pg-hoof" d="M146.5 197H179.500C179 205 172 209 163 209S147 205 146.5 197Z"/></g>
                   <!-- Oren (achter het lijf, met eigen veer) -->
-                  <g id="pigEarL"><path d="M58 84C42 58 40 28 54 21C70 15 93 32 102 56Z" fill="url(#pgEar)" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/><path d="M64 73C54 54 51 37 58 33C67 30 81 41 88 56Z" fill="url(#pgEarIn)" opacity=".75"/></g>
-                  <g id="pigEarR"><path d="M202 84C218 58 220 28 206 21C190 15 167 32 158 56Z" fill="url(#pgEar)" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/><path d="M196 73C206 54 209 37 202 33C193 30 179 41 172 56Z" fill="url(#pgEarIn)" opacity=".75"/></g>
+                  <g id="pigEarL"><path d="M58 84C42 58 40 28 54 21C70 15 93 32 102 56Z" fill="url(#pgEar)" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/><path d="M64 73C54 54 51 37 58 33C67 30 81 41 88 56Z" fill="url(#pgEarIn)" opacity=".75"/><g class="only-galaxy" fill="#fff"><circle cx="50" cy="40" r="1.200"/><circle cx="88" cy="38" r="1.100"/><circle cx="56" cy="70" r="1"/><circle cx="66" cy="50" r="1.300"/></g></g>
+                  <g id="pigEarR"><path d="M202 84C218 58 220 28 206 21C190 15 167 32 158 56Z" fill="url(#pgEar)" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/><path d="M196 73C206 54 209 37 202 33C193 30 179 41 172 56Z" fill="url(#pgEarIn)" opacity=".75"/><g class="only-galaxy" fill="#fff"><circle cx="210" cy="42" r="1.200"/><circle cx="174" cy="36" r="1.100"/><circle cx="202" cy="70" r="1"/><circle cx="192" cy="50" r="1.300"/></g></g>
                   <!-- Lijf -->
                   <path d="M130 42C184 42 217 82 217 132C217 180 182 205 130 205C78 205 43 180 43 132C43 82 76 42 130 42Z" fill="url(#pgBody)"/>
                   <g clip-path="url(#pgBodyClip)">
                     <ellipse cx="130" cy="214" rx="78" ry="24" fill="#fff" opacity=".2"/>
+                    <g class="only-galaxy"><ellipse cx="72" cy="162" rx="62" ry="40" transform="rotate(-24 72 162)" fill="url(#pgNebA)"/><ellipse cx="192" cy="92" rx="56" ry="44" fill="url(#pgNebB)"/><ellipse cx="176" cy="182" rx="54" ry="32" fill="url(#pgNebA)"/><ellipse cx="116" cy="62" rx="44" ry="22" fill="url(#pgNebC)"/>
+                      <path d="M46 150C72 128 96 168 128 150S186 128 216 148" stroke="#ffd9f8" stroke-opacity=".28" stroke-width="7" stroke-linecap="round"/>
+                      <g fill="#fff"><circle cx="62" cy="128" r="1.3"/><circle cx="70" cy="92" r="1.1"/><circle cx="112" cy="66" r="1.2"/><circle cx="92" cy="60" r="0.9"/><circle cx="150" cy="68" r="1.1"/><circle cx="174" cy="72" r="1.5"/><circle cx="190" cy="88" r="1.1"/><circle cx="203" cy="112" r="1.4"/><circle cx="208" cy="140" r="1"/><circle cx="196" cy="152" r="1.3"/><circle cx="182" cy="178" r="1.2"/><circle cx="170" cy="192" r="1"/><circle cx="150" cy="198" r="1.2"/><circle cx="108" cy="196" r="1.1"/><circle cx="82" cy="184" r="1.4"/><circle cx="66" cy="166" r="1"/><circle cx="56" cy="146" r="1.2"/><circle cx="130" cy="80" r="0.9"/><circle cx="118" cy="86" r="0.8"/><circle cx="146" cy="84" r="0.8"/><circle cx="76" cy="150" r="1"/><circle cx="186" cy="164" r="0.9"/><circle cx="52" cy="116" r="1"/><circle cx="160" cy="58" r="0.9"/><circle cx="120" cy="48" r="1"/></g><g fill="#fff"><path class="pig-star" d="M72 134Q72.8 139.2 78 140Q72.8 140.8 72 146Q71.2 140.8 66 140Q71.2 139.2 72 134Z"/><path class="pig-star" d="M196 121Q197.0 127.0 203 128Q197.0 129.0 196 135Q195.0 129.0 189 128Q195.0 127.0 196 121Z"/><path class="pig-star" d="M100 69Q100.7 73.3 105 74Q100.7 74.7 100 79Q99.3 74.7 95 74Q99.3 73.3 100 69Z"/><path class="pig-star" d="M178 191Q178.7 195.3 183 196Q178.7 196.7 178 201Q177.3 196.7 173 196Q177.3 195.3 178 191Z"/><path class="pig-star" d="M160 71.5Q160.6 75.4 164.5 76Q160.6 76.6 160 80.5Q159.4 76.6 155.5 76Q159.4 75.4 160 71.5Z"/><path class="pig-star" d="M60 99.5Q60.6 103.4 64.5 104Q60.6 104.6 60 108.5Q59.4 104.6 55.5 104Q59.4 103.4 60 99.5Z"/></g></g>
                     <g id="pigGloss"><ellipse cx="84" cy="76" rx="27" ry="13" transform="rotate(-42 84 76)" fill="url(#pgGloss)"/><ellipse cx="60" cy="108" rx="4.5" ry="8" transform="rotate(14 60 108)" fill="#fff" opacity=".6"/></g>
                     <rect class="pig-sheen" x="-90" y="20" width="60" height="210" transform="skewX(-18)" fill="url(#pgSheen)"/>
                   </g>
                   <path d="M130 43.500C183 43.5 215.5 83 215.5 132C215.5 179 181 203.5 130 203.500C79 203.5 44.5 179 44.5 132C44.5 83 77 43.5 130 43.500Z" stroke="#fff" stroke-opacity=".42" stroke-width="1.8"/>
+
+                  <path class="only-galaxy" d="M130 43.500C183 43.5 215.5 83 215.5 132C215.5 179 181 203.5 130 203.500C79 203.5 44.5 179 44.5 132C44.5 83 77 43.5 130 43.500Z" stroke="url(#pgRim)" stroke-width="3.400"/>
 
                   <!-- Gleuf -->
                   <g id="pigSlot"><rect x="103" y="49" width="54" height="12" rx="6" fill="#fff" opacity=".55"/><rect x="106" y="51.5" width="48" height="7" rx="3.5" fill="#3b0d2a"/><rect class="pig-slot-glow" x="106" y="51.5" width="48" height="7" rx="3.5" fill="#fde047"/></g>
@@ -2667,6 +2970,12 @@
         <div class="hello-choices" id="helloChoices" hidden>
           <button type="button" class="btn-pill" id="helloLaterBtn" data-liquid-btn>Later</button>
           <button type="button" class="btn-pill primary" id="helloGoalBtn" data-liquid-btn>Ja, kies een doel</button>
+        </div>
+
+        <!-- Net Galaxy geworden: thema houden of niet -->
+        <div class="hello-choices" id="galaxyChoices" hidden>
+          <button type="button" class="btn-pill" id="galaxyBackBtn" data-liquid-btn>Oude thema terug</button>
+          <button type="button" class="btn-pill primary" id="galaxyKeepBtn" data-liquid-btn>Galaxy houden</button>
         </div>
 
         <div class="balance-label" id="pigNameLabel">Knorrie's saldo</div>
@@ -2823,6 +3132,13 @@
               <button type="button" class="theme-swatch" data-theme-choice="sunset" data-liquid-btn>
                 <svg class="swatch-scene" aria-hidden="true"><use href="#scene-sunset"/></svg>
                 <span data-theme-label="sunset">Zonsondergang</span>
+              </button>
+              <button type="button" class="theme-swatch is-wide is-locked" data-theme-choice="galaxy" id="galaxySwatch" data-liquid-btn>
+                <span class="swatch-frame">
+                  <svg class="swatch-scene" viewBox="0 62 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-galaxy" width="400" height="300"/></svg>
+                  <span class="swatch-lock"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="3"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg><span id="galaxyLockText">Vanaf € 1.000</span></span>
+                </span>
+                <span data-theme-label="galaxy">Galaxy</span>
               </button>
             </div>
           </div>
@@ -3074,6 +3390,7 @@
           sound: true,
           haptic: true,
           hideDefault: false,
+          galaxyUnlocked: false,
           autoSync: true,
           pigName: 'Knorrie',
           userName: '',
@@ -3180,7 +3497,28 @@
           languageLabel: 'Taal / Language',
           langAuto: 'Auto',
           motionLabels: { off: 'Uit', subtle: 'Licht', normal: 'Normaal', bouncy: 'Diep' },
-          themeLabels: { light: 'Fris Licht', dark: 'Zacht Donker', ocean: 'Oceaan Mint', sunset: 'Zonsondergang' },
+          themeLabels: { light: 'Fris Licht', dark: 'Zacht Donker', ocean: 'Oceaan Mint', sunset: 'Zonsondergang', galaxy: 'Galaxy' },
+          galaxyFrom: (amt) => `Vanaf ${amt}`,
+          galaxyLockedToast: (amt) => `Spaar ${amt} bij elkaar en speel Galaxy vrij!`,
+          galaxySaved: (amt) => `${amt} gespaard!`,
+          galaxyRich: 'Wat heb jij veel gespaard!',
+          galaxyUnlocked: 'Galaxy-thema vrijgespeeld',
+          galaxySkip: 'Tik om over te slaan',
+          galaxyCry: 'Eh... wat gebeurt er?!',
+          galaxyFall: 'AAAAAAH!',
+          galaxyAsk: (name) => `Ik ben nu GALAXY-${name}! 🌌 Zullen we het Galaxy-thema houden?`,
+          galaxyBack: (name) => `GALAXY-${name} is terug! 🌌 Ik straal weer als een sterrenstelsel!`,
+          galaxyKept: 'Jaaa! Samen door de ruimte! 🚀',
+          galaxyNotKept: 'Oké! Je vindt Galaxy altijd bij Instellingen. 🌌',
+          galaxyLost: 'Mijn sterren doven even... maar het Galaxy-thema blijft van jou! 🌠',
+          galaxyKeepBtn: 'Galaxy houden',
+          galaxyBackBtn: 'Oude thema terug',
+          galaxyTap: (namePart) => [
+            `Ik ben van sterrenstof gemaakt${namePart}! ✨`,
+            'Houston, we hebben een spaarkampioen! 🚀',
+            'Psst... in mijn buik past een heel heelal! 🌌',
+            `Jij spaart echt buitenaards goed${namePart}! 🛸`,
+          ],
           testCoin: '🪙 Test muntje',
           pigThank: (namePart, amt) => [
             `Dankjewel${namePart}! ${amt} zit er veilig in!`,
@@ -3294,7 +3632,28 @@
           languageLabel: 'Taal / Language',
           langAuto: 'Auto',
           motionLabels: { off: 'Off', subtle: 'Subtle', normal: 'Normal', bouncy: 'Deep' },
-          themeLabels: { light: 'Fresh Light', dark: 'Soft Dark', ocean: 'Ocean Mint', sunset: 'Sunset' },
+          themeLabels: { light: 'Fresh Light', dark: 'Soft Dark', ocean: 'Ocean Mint', sunset: 'Sunset', galaxy: 'Galaxy' },
+          galaxyFrom: (amt) => `From ${amt}`,
+          galaxyLockedToast: (amt) => `Save up ${amt} to unlock Galaxy!`,
+          galaxySaved: (amt) => `${amt} saved!`,
+          galaxyRich: 'Look how much you saved!',
+          galaxyUnlocked: 'Galaxy theme unlocked',
+          galaxySkip: 'Tap to skip',
+          galaxyCry: 'Uh... what is happening?!',
+          galaxyFall: 'AAAAAAH!',
+          galaxyAsk: (name) => `I'm GALAXY ${name} now! 🌌 Shall we keep the Galaxy theme?`,
+          galaxyBack: (name) => `GALAXY ${name} is back! 🌌 Shining like a galaxy again!`,
+          galaxyKept: 'Yesss! Off to space together! 🚀',
+          galaxyNotKept: 'Okay! You can always find Galaxy in Settings. 🌌',
+          galaxyLost: 'My stars are fading for a bit... but the Galaxy theme stays yours! 🌠',
+          galaxyKeepBtn: 'Keep Galaxy',
+          galaxyBackBtn: 'My old theme',
+          galaxyTap: (namePart) => [
+            `I'm made of stardust${namePart}! ✨`,
+            'Houston, we have a savings champion! 🚀',
+            'Psst... a whole universe fits in my belly! 🌌',
+            `Your saving skills are out of this world${namePart}! 🛸`,
+          ],
           testCoin: '🪙 Test coin',
           pigThank: (namePart, amt) => [
             `Thank you${namePart}! ${amt} is safely inside!`,
@@ -3391,6 +3750,14 @@
           return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(c / 100);
         } catch {
           return `${getCurrencySymbol()} ${(c / 100).toFixed(2)}`;
+        }
+      }
+      function formatWhole(c) {
+        const locale = detectLang() === 'en' ? 'en-US' : 'nl-NL';
+        try {
+          return new Intl.NumberFormat(locale, { style: 'currency', currency: detectCurrency(), minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(Math.floor(c / 100));
+        } catch {
+          return `${getCurrencySymbol()} ${Math.floor(c / 100)}`;
         }
       }
       function formatChipCents(c) {
@@ -3860,6 +4227,7 @@
         const COLORS = {
           heart: ['#fb7185', '#f472b6', '#f43f5e', '#ff9ecb'],
           spark: ['#fbbf24', '#fde047', '#f9a8d4', '#7dd3fc'],
+          galaxy: ['#8ff3ff', '#c3a6ff', '#ff8ae0', '#ffffff'],
           confetti: ['#10b981', '#f472b6', '#fbbf24', '#38bdf8', '#a78bfa', '#fb7185'],
         };
         function burst(x, y, kinds, count, power = 1) {
@@ -3868,7 +4236,7 @@
             const a = (Math.PI * 2 * i) / count + rand(-0.25, 0.25);
             const v = rand(130, 270) * power;
             const r = count > 6 ? 58 : 6;     // grote uitbarstingen starten om hem heen, niet op zijn gezicht
-            const colors = COLORS[kind];
+            const colors = kind === 'spark' && PigRig.mood() === 'galaxy' ? COLORS.galaxy : COLORS[kind];
             add({
               kind, x: x + Math.cos(a) * r, y: y + Math.sin(a) * r,
               vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90,
@@ -3933,9 +4301,9 @@
         let sleeping = false;
         let cheerful = false;      // tijdens de kennismaking blijft hij vrolijk, ook met een leeg buikje
         const GRAVITY = 2200;
-        const RANK = { broke: 0, low: 1, ok: 2, rich: 3, gold: 4 };
-        const BASE_EXPR = { broke: 'sad', low: 'meh', ok: 'idle', rich: 'idle', gold: 'idle' };
-        const EAR_DROOP = { broke: 34, low: 15, ok: 0, rich: -3, gold: -5 };
+        const RANK = { broke: 0, low: 1, ok: 2, rich: 3, gold: 4, galaxy: 5 };
+        const BASE_EXPR = { broke: 'sad', low: 'meh', ok: 'idle', rich: 'idle', gold: 'idle', galaxy: 'idle' };
+        const EAR_DROOP = { broke: 34, low: 15, ok: 0, rich: -3, gold: -5, galaxy: -7 };
 
         // Muntjes in het glazen buikje
         let pile = '';
@@ -4168,7 +4536,7 @@
           [svg, rig, arena].forEach((node) => { node.dataset.mood = next; });
           if (wasBase) expr('base');
           wake();
-          if (up) {
+          if (up && next !== 'galaxy') {      // Galaxy heeft zijn eigen show
             setTimeout(() => {
               if (!visible() || calm()) return;
               const c = center();
@@ -4433,7 +4801,9 @@
           PigRig.nudge({ squash: -3.5, earL: 120, earR: -120, belly: -60, pile: 70 });
           later(() => PigRig.expr('base'), 1100);
           playSound('withdraw');
-          if (bal === 0) {
+          if (bal < GALAXY_CENTS && bal + amountCents >= GALAXY_CENTS && state.settings.galaxyUnlocked) {
+            showSpeech(t('galaxyLost'), 4400);
+          } else if (bal === 0) {
             showSpeech(pick(isEn ? [
               `Oh no, I'm completely empty now! 💔`,
               `Echo... echo... nothing left inside! 🥺`,
@@ -4547,6 +4917,8 @@
                   `Ik hoor één eenzaam muntje rammelen... krijgt 'ie een vriendje?`,
                 ];
             showSpeech(pick(lowMsgs), 3000);
+          } else if (PigRig.mood() === 'galaxy') {
+            showSpeech(pick(t('galaxyTap', namePart)), 3000);
           } else if (bal >= 5000) {
             showSpeech(pick(isEn ? [
               `Wow, I'm getting nice and heavy (${formatCents(bal)})! 💪`,
@@ -4612,6 +4984,7 @@
         newTxId = null;
         floatDelta(type, amountCents);
         triggerPigReaction(type, amountCents, milestone);
+        if (galaxyTimer && milestone === 100) planGalaxyShow(4600);   // eerst je spaardoel vieren
         showToast(type === 'in' ? t('toastAdded', formatCents(amountCents)) : t('toastRemoved', formatCents(amountCents)), tx.id);
         return true;
       }
@@ -4622,12 +4995,681 @@
         renderAll();
       }
 
-      const THEMES = ['light', 'dark', 'ocean', 'sunset'];
+      const GALAXY_CENTS = 100000;
+      /* ============================
+         Galaxy-show: een zwart gat slokt alles op, oerknal, en Knorrie komt terug als sterrenstelsel.
+         Alles loopt op de echte klok (t in seconden), zodat het op trage telefoons even lang duurt.
+         ============================ */
+      const GalaxyShow = (() => {
+        const T = { fall: 2.25, gone: 3.75, bang: 4.5, title: 5.35, home: 10, end: 11 };
+        const TAU = Math.PI * 2;
+        const span = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+        const smooth = (k) => k * k * (3 - 2 * k);
+        const mix = (a, b, k) => a + (b - a) * k;
+        let show = null;
+
+        /* --- Plaatjes die één keer getekend worden --- */
+        let art = null;
+        function sprite(w, h, paint) {
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          paint(c.getContext('2d'));
+          return c;
+        }
+        function blob(g, x, y, r, stops) {
+          const f = g.createRadialGradient(x, y, 0, x, y, r);
+          stops.forEach(([at, color]) => f.addColorStop(at, color));
+          g.fillStyle = f;
+          g.fillRect(x - r, y - r, r * 2, r * 2);
+        }
+        function makeArt() {
+          if (art) return;
+          art = {
+            space: sprite(200, 360, (g) => {
+              g.fillStyle = '#080118'; g.fillRect(0, 0, 200, 360);
+              blob(g, 100, 160, 210, [[0, '#4a1597'], [0.5, '#210a55'], [1, 'rgba(8,1,24,0)']]);
+              blob(g, 30, 70, 110, [[0, 'rgba(40,190,255,.42)'], [1, 'rgba(40,190,255,0)']]);
+              blob(g, 180, 250, 130, [[0, 'rgba(255,70,190,.45)'], [1, 'rgba(255,70,190,0)']]);
+              blob(g, 40, 320, 100, [[0, 'rgba(130,80,255,.5)'], [1, 'rgba(130,80,255,0)']]);
+            }),
+            glow: sprite(256, 256, (g) => blob(g, 128, 128, 128, [[0, 'rgba(255,250,230,1)'], [0.12, 'rgba(255,214,160,.9)'], [0.4, 'rgba(255,100,210,.42)'], [0.7, 'rgba(120,70,255,.2)'], [1, 'rgba(120,70,255,0)']])),
+            // Drie nevelige armen, precies onder de losse sterren hieronder
+            spiral: sprite(640, 640, (g) => {
+              g.translate(320, 320);
+              g.globalCompositeOperation = 'lighter';
+              for (let arm = 0; arm < 3; arm++) {
+                for (let i = 0; i < 74; i++) {
+                  const k = 0.05 + (i / 74) * 0.9;
+                  const a = arm * (TAU / 3) + k * 4.8 + rand(-0.09, 0.09);
+                  const c = k < 0.28 ? '255,226,170' : k < 0.55 ? '255,110,214' : k < 0.78 ? '150,100,255' : '70,200,255';
+                  const f = 0.34 * (1 - k * 0.55);
+                  blob(g, Math.cos(a) * k * 300, Math.sin(a) * k * 300, 20 + k * 46, [[0, `rgba(${c},${f})`], [1, `rgba(${c},0)`]]);
+                }
+              }
+              blob(g, 0, 0, 120, [[0, 'rgba(255,252,236,1)'], [0.3, 'rgba(255,226,170,.8)'], [1, 'rgba(255,130,210,0)']]);
+            }),
+            halo: sprite(512, 512, (g) => blob(g, 256, 256, 256, [[0, 'rgba(255,255,255,0)'], [0.36, 'rgba(255,255,255,0)'], [0.385, 'rgba(255,250,230,1)'], [0.42, 'rgba(255,214,140,.95)'], [0.5, 'rgba(255,110,170,.62)'], [0.66, 'rgba(150,70,255,.3)'], [1, 'rgba(90,40,255,0)']])),
+            // Gloeiende schijf rond het zwarte gat: honderden losse boogjes
+            disc: sprite(512, 512, (g) => {
+              g.translate(256, 256);
+              g.globalCompositeOperation = 'lighter';
+              g.lineCap = 'round';
+              for (let i = 0; i < 520; i++) {
+                const k = Math.random();
+                const r = 92 + 158 * k;
+                const a = Math.random() * TAU;
+                g.globalAlpha = (0.06 + Math.random() * 0.34) * (1 - k * 0.75);
+                g.strokeStyle = k < 0.2 ? '#fff1cf' : k < 0.45 ? '#ffb35c' : k < 0.72 ? '#ff5fae' : (i % 2 ? '#8f5bff' : '#3fc8ff');
+                g.lineWidth = 0.8 + Math.random() * 5;
+                g.beginPath(); g.arc(0, 0, r, a, a + 0.25 + Math.random() * 1.3); g.stroke();
+              }
+            }),
+          };
+        }
+
+        const STAR_COLORS = ['#ffffff', '#9aefff', '#ffb0ea', '#ffe2a0'];
+        const DUST_COLORS = ['#fff6d8', '#ffc9f1', '#ff7ad9', '#a98bff', '#63d9ff'];
+        const BANG_COLORS = ['#ffffff', '#ffe27a', '#ff7ad9', '#8f6bff', '#5fe6ff'];
+
+        function makeParts(s) {
+          s.stars = STAR_COLORS.map(() => []);
+          for (let i = 0; i < 300; i++) s.stars[i % 4].push({ u: Math.random(), a: Math.random() * TAU });
+          // Drie spiraalarmen
+          s.dust = DUST_COLORS.map(() => []);
+          for (let i = 0; i < 1050; i++) {
+            const r = 0.06 + Math.pow(Math.random(), 0.7) * 0.94;
+            const off = (Math.random() + Math.random() + Math.random() - 1.5) * (0.5 + 0.35 * (1 - r));
+            const c = r < 0.2 ? 0 : r < 0.42 ? 1 + (i % 2) : 2 + (i % 3);
+            s.dust[Math.min(4, c)].push({ r, a: (i % 3) * (TAU / 3) + r * 4.8 + off, z: 1 + Math.random() * (r < 0.3 ? 1.2 : 1.9) });
+          }
+          s.shards = BANG_COLORS.map(() => []);
+          for (let i = 0; i < 460; i++) s.shards[i % 5].push({ a: Math.random() * TAU, v: 0.12 + Math.pow(Math.random(), 0.6) * 1.1 });
+          s.meteors = [0, 1, 2, 3, 4, 5].map((i) => ({ at: T.bang + 1.5 + i * 0.62, x: rand(0.05, 0.95), y: rand(0.02, 0.6), l: rand(0.16, 0.3) }));
+        }
+
+        const suck = (t) => 0.05 * t + 1.7 * Math.pow(span(t, 0.7, T.gone), 3);
+        const spread = (k) => 2.3 * (1 - Math.exp(-1.7 * k)) + 0.03 * k;
+
+        /* --- Eén beeld van de show --- */
+        function paint(s, t) {
+          const { ctx, w, h, cx, cy } = s;
+          const R = Math.min(w, h, 620);
+          const far = Math.hypot(w, h) * 0.62;
+          const after = t - T.bang;
+          const amp = s.calm ? 0 : after > 0 ? 30 * Math.exp(-after * 3) : t < T.gone ? 8 * Math.pow(span(t, 0.6, T.gone), 2) : 0;
+          ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
+          ctx.globalAlpha = 1;
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.clearRect(0, 0, w, h);
+          ctx.translate(rand(-amp, amp), rand(-amp, amp));
+
+          // Het wordt nacht over de hele app
+          ctx.fillStyle = `rgba(5,1,16,${(0.55 * smooth(span(t, 0.05, 1)) + 0.45 * smooth(span(t, 1.35, 2.2))).toFixed(3)})`;
+          ctx.fillRect(-40, -40, w + 80, h + 80);
+          if (after > 0) {
+            ctx.globalAlpha = s.calm ? 1 : span(after, 0, 0.9);
+            ctx.drawImage(art.space, -40, -40, w + 80, h + 80);
+          }
+
+          // Sterren: eerst het gat in gezogen, na de knal ervandaan
+          const quiet = t >= T.gone && after <= 0;
+          if (!quiet) {
+            const go = after > 0 ? spread(after) : -suck(t);
+            const was = after > 0 ? spread(Math.max(0, after - 0.045)) : -suck(t - 0.045);
+            const twist = after > 0 ? 0 : 5 * Math.pow(span(t, 0.7, T.gone), 2);
+            ctx.lineCap = 'round';
+            ctx.globalAlpha = span(t, 0.2, 1);
+            s.stars.forEach((list, c) => {
+              ctx.strokeStyle = STAR_COLORS[c];
+              ctx.lineWidth = 1.1 + c * 0.35;
+              ctx.beginPath();
+              for (let i = 0; i < list.length * s.q; i++) {
+                const p = list[i];
+                const u = ((p.u + go) % 1 + 1) % 1;
+                const v = Math.max(0, Math.min(1.2, u + (was - go) + (after > 0 ? -0.003 : 0.003)));
+                const r1 = Math.pow(u, 1.6) * far;
+                const r2 = Math.pow(v, 1.6) * far;
+                const a1 = p.a + twist * (1 - u) * (1 - u);
+                const a2 = p.a + twist * (1 - v) * (1 - v);
+                ctx.moveTo(cx + Math.cos(a1) * r1, cy + Math.sin(a1) * r1);
+                ctx.lineTo(cx + Math.cos(a2) * r2 + 0.6, cy + Math.sin(a2) * r2);
+              }
+              ctx.stroke();
+            });
+          }
+
+          if (after <= 0) {
+            hole(s, t, R);
+            if (quiet) dot(s, t, R);
+          } else galaxy(s, t, after, R, far);
+          ctx.globalAlpha = 1;
+        }
+
+        function hole(s, t, R) {
+          const { ctx, cx, cy } = s;
+          const grow = 1 - Math.pow(1 - span(t, 0.15, 1.5), 3);
+          const gulp = 1 + 0.35 * smooth(span(t, T.fall, T.gone));
+          const shut = 1 - Math.pow(span(t, T.gone, T.gone + 0.32), 2);
+          const r = R * 0.19 * grow * gulp * shut * (1 + 0.03 * Math.sin(t * 17));
+          if (r < 0.6) return;
+          const spin = t * 2.2 + 4 * Math.pow(span(t, 0.7, T.gone), 2);
+          const disc = () => { ctx.scale(1, 0.27); ctx.rotate(spin); const d = r * 2.75; ctx.drawImage(art.disc, -d, -d, d * 2, d * 2); };
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = 0.75;
+          ctx.drawImage(art.glow, -r * 4, -r * 4, r * 8, r * 8);
+          ctx.rotate(-0.24);
+          ctx.globalAlpha = 1;
+          ctx.save(); disc(); ctx.restore();
+          // Het licht buigt om het gat heen: een ring eromheen
+          const edge = r / 0.385;
+          ctx.drawImage(art.halo, -edge, -edge, edge * 2, edge * 2);
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = '#000';
+          ctx.beginPath(); ctx.arc(0, 0, r * 0.985, 0, TAU); ctx.fill();
+          // Voorste helft van de schijf loopt voor het gat langs
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.beginPath(); ctx.rect(-r * 3, 0, r * 6, r * 2); ctx.clip();
+          ctx.save(); disc(); ctx.restore();
+          ctx.scale(1, 0.27); ctx.rotate(-spin * 0.6); ctx.drawImage(art.disc, -r * 2.3, -r * 2.3, r * 4.6, r * 4.6);
+          ctx.restore();
+        }
+
+        // De stilte voor de knal: één fel puntje
+        function dot(s, t, R) {
+          const { ctx, cx, cy } = s;
+          const k = span(t, T.gone + 0.2, T.bang);
+          if (!k) return;
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const g = R * (0.05 + 0.12 * k * k) * (1 + 0.2 * Math.sin(t * 60));
+          ctx.drawImage(art.glow, cx - g, cy - g, g * 2, g * 2);
+          ctx.fillStyle = `rgba(200,240,255,${(0.7 * k * k).toFixed(3)})`;
+          ctx.fillRect(cx - R * 0.6 * k * k, cy - 0.8, R * 1.2 * k * k, 1.6);
+          ctx.restore();
+        }
+
+        function galaxy(s, t, k, R, far) {
+          const { ctx, w, h, cx, cy } = s;
+          const leave = smooth(span(t, T.home, T.end));
+          const grow = (1 - Math.exp(-2.1 * k)) * (1 + 1.4 * leave);
+          const size = Math.min(Math.max(w, h * 0.7) * 0.8, h * 0.95, 700) * grow;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(-0.32);
+          ctx.scale(1, 0.5);
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = 0.9;
+          ctx.drawImage(art.glow, -size * 0.95, -size * 0.95, size * 1.9, size * 1.9);
+          const turn = k * 0.42 + 2.2 * (1 - Math.exp(-1.4 * k));
+          ctx.save();
+          ctx.rotate(turn);
+          ctx.globalAlpha = 1;
+          ctx.drawImage(art.spiral, -size * 1.066, -size * 1.066, size * 2.133, size * 2.133);
+          ctx.restore();
+          ctx.globalAlpha = 0.95;
+          s.dust.forEach((list, c) => {
+            ctx.fillStyle = DUST_COLORS[c];
+            ctx.beginPath();
+            for (let i = 0; i < list.length * s.q; i++) {
+              const p = list[i];
+              const a = p.a + turn;
+              ctx.rect(Math.cos(a) * p.r * size, Math.sin(a) * p.r * size, p.z, p.z * 1.9);
+            }
+            ctx.fill();
+          });
+          ctx.restore();
+
+          if (!s.calm) {
+            // Scherven van de knal
+            const out = (x) => 1 - Math.exp(-2.3 * Math.max(0, x));
+            if (k < 2.4) {
+              ctx.save();
+              ctx.globalCompositeOperation = 'lighter';
+              ctx.lineCap = 'round';
+              ctx.globalAlpha = Math.min(1, (2.4 - k) / 1.3);
+              s.shards.forEach((list, c) => {
+                ctx.strokeStyle = BANG_COLORS[c];
+                ctx.lineWidth = 1.6 + (c % 3) * 1.1;
+                ctx.beginPath();
+                for (let i = 0; i < list.length * s.q; i++) {
+                  const p = list[i];
+                  const a = far * 1.25 * p.v * out(k);
+                  const b = far * 1.25 * p.v * out(k - 0.075) - 1;
+                  const dx = Math.cos(p.a); const dy = Math.sin(p.a);
+                  ctx.moveTo(cx + dx * a, cy + dy * a); ctx.lineTo(cx + dx * b, cy + dy * b);
+                }
+                ctx.stroke();
+              });
+              ctx.restore();
+            }
+            // Schokgolven
+            for (let i = 0; i < 4; i++) {
+              const q = span(k, i * 0.15, i * 0.15 + 1.15);
+              if (q <= 0 || q >= 1) continue;
+              ctx.globalAlpha = 1 - q;
+              ctx.strokeStyle = ['#ffffff', '#8ff3ff', '#ff8ae0', '#c3a6ff'][i];
+              ctx.lineWidth = 26 * (1 - q) + 1;
+              ctx.beginPath(); ctx.arc(cx, cy, far * 1.3 * (1 - Math.pow(1 - q, 2.6)), 0, TAU); ctx.stroke();
+            }
+            // Vallende sterren
+            ctx.lineCap = 'round';
+            s.meteors.forEach((m) => {
+              const q = (t - m.at) / 0.65;
+              if (q <= 0 || q >= 1) return;
+              const l = m.l * Math.max(w, h);
+              const x = m.x * w - q * l * 1.6; const y = m.y * h + q * l * 0.9;
+              ctx.strokeStyle = '#eafcff';
+              for (let i = 0; i < 4; i++) {
+                ctx.globalAlpha = (1 - q) * (1 - i * 0.24);
+                ctx.lineWidth = 2.6 - i * 0.5;
+                ctx.beginPath(); ctx.moveTo(x + i * l * 0.08, y - i * l * 0.045); ctx.lineTo(x + (i + 1) * l * 0.08, y - (i + 1) * l * 0.045); ctx.stroke();
+              }
+            });
+            // Eén felle flits die rustig uitdooft
+            const flash = Math.min(1, 1.35 * Math.exp(-k * 3.1));
+            if (flash > 0.01) {
+              ctx.globalAlpha = flash;
+              ctx.fillStyle = '#fff';
+              ctx.fillRect(-40, -40, w + 80, h + 80);
+            }
+          }
+        }
+
+        /* --- Knorrie: vastklampen, erin gezogen worden, en terugkomen --- */
+        function pose(s, t) {
+          const { cx, cy, home } = s;
+          const small = home.w / s.big;
+          let x = home.x; let y = home.y; let size = small; let rot = 0; let pull = 0; let dir = 0;
+          if (t < T.fall) {
+            const k = span(t, 0.45, T.fall);
+            x += Math.sin(t * 57) * 5 * k + (cx - home.x) * 0.08 * k * k;
+            y += Math.sin(t * 47) * 4 * k + (cy - home.y) * 0.08 * k * k;
+            rot = Math.sin(t * 41) * 7 * k;
+            dir = Math.atan2(cy - home.y, cx - home.x); pull = 0.2 * k * k;
+          } else if (t < T.gone) {
+            const k = span(t, T.fall, T.gone);
+            const q = k * k;
+            const dx = (home.x - cx) * 0.92; const dy = (home.y - cy) * 0.92;
+            const a = Math.atan2(dy, dx) + q * Math.PI * 3.4;
+            const d = Math.max(Math.hypot(dx, dy), s.big * 0.35 * Math.min(1, k * 5)) * (1 - q) * (1 + 0.45 * Math.sin(Math.PI * k));
+            x = cx + Math.cos(a) * d; y = cy + Math.sin(a) * d * mix(1, 0.6, k);
+            size = small * Math.pow(1 - q, 0.85);
+            rot = q * 900;
+            dir = Math.atan2(cy - y, cx - x); pull = 0.2 + 0.95 * Math.sin(Math.PI * Math.min(1, k * 1.05));
+          } else if (t < T.bang + 0.12) size = 0;
+          else if (t < T.home) {
+            const k = t - T.bang - 0.12;
+            size = s.calm ? 1 : Math.max(0, 1 - Math.exp(-4.4 * k) * Math.cos(8.5 * k));
+            rot = s.calm ? 0 : -260 * Math.exp(-4 * k) + Math.sin(k * 1.7) * 3;
+            x = cx; y = cy + Math.sin(k * 1.9) * 7;
+          } else {
+            const k = smooth(span(t, T.home, T.end - 0.05));
+            x = mix(cx, home.x, k); y = mix(cy, home.y, k) - Math.sin(Math.PI * k) * 46;
+            size = mix(1, small, k); rot = 360 * k;
+          }
+          s.pig.style.transform = `translate(${(x - cx).toFixed(2)}px, ${(y - s.mid).toFixed(2)}px) rotate(${dir.toFixed(3)}rad) scale(${(1 + pull).toFixed(3)}, ${(1 - pull * 0.34).toFixed(3)}) rotate(${(-dir).toFixed(3)}rad) rotate(${rot.toFixed(2)}deg) scale(${size.toFixed(4)})`;
+        }
+
+        /* --- Geluid: zuigen, stilte, dreun en een fonkelend akkoord --- */
+        function sound() {
+          const none = () => {};
+          if (!state.settings.sound) return none;
+          ensureAudio();
+          const ac = audioCtx;
+          if (!ac || ac.state !== 'running') return none;
+          try {
+            const t0 = ac.currentTime + 0.04;
+            const out = ac.createGain();
+            out.gain.value = 0.6;
+            const press = ac.createDynamicsCompressor();
+            out.connect(press).connect(ac.destination);
+            const noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+            const data = noise.getChannelData(0);
+            for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+            // punten: [tijd, sterkte]
+            const gain = (points) => {
+              const g = ac.createGain();
+              g.gain.setValueAtTime(0.0001, t0);
+              points.forEach(([at, v]) => g.gain.exponentialRampToValueAtTime(Math.max(0.0001, v), t0 + at));
+              g.connect(out);
+              return g;
+            };
+            const osc = (type, from, to, a, b, g) => {
+              const o = ac.createOscillator();
+              o.type = type;
+              o.frequency.setValueAtTime(from, t0 + a);
+              o.frequency.exponentialRampToValueAtTime(to, t0 + b);
+              o.connect(g); o.start(t0 + a); o.stop(t0 + b + 0.1);
+            };
+            const hiss = (type, from, to, a, b, g, q = 0.7) => {
+              const n = ac.createBufferSource(); const f = ac.createBiquadFilter();
+              n.buffer = noise; n.loop = true;
+              f.type = type; f.Q.value = q;
+              f.frequency.setValueAtTime(from, t0 + a);
+              f.frequency.exponentialRampToValueAtTime(to, t0 + b);
+              n.connect(f).connect(g); n.start(t0 + a); n.stop(t0 + b + 0.1);
+            };
+            hiss('bandpass', 160, 3200, 0, T.gone, gain([[0.6, 0.05], [T.gone - 0.05, 0.55], [T.gone + 0.05, 0.0001]]), 1.4);
+            osc('sawtooth', 36, 110, 0, T.gone, gain([[0.8, 0.1], [T.gone - 0.05, 0.2], [T.gone + 0.05, 0.0001]]));
+            osc('sine', 300, 1400, T.fall, T.gone, gain([[T.fall, 0.0001], [T.gone - 0.2, 0.09], [T.gone + 0.03, 0.0001]]));
+            osc('sine', 2093, 2093, T.gone + 0.3, T.bang, gain([[T.gone + 0.3, 0.0001], [T.bang - 0.05, 0.05], [T.bang, 0.0001]]));
+            // Oerknal
+            osc('sine', 170, 26, T.bang, T.bang + 2.2, gain([[T.bang - 0.01, 0.0001], [T.bang + 0.02, 1], [T.bang + 2.2, 0.0001]]));
+            hiss('lowpass', 6000, 70, T.bang, T.bang + 2.6, gain([[T.bang - 0.01, 0.0001], [T.bang + 0.02, 0.85], [T.bang + 2.6, 0.0001]]));
+            // Ruimtekoor en fonkels
+            [130.8, 196, 261.6, 329.6, 392, 493.9, 587.3].forEach((f, i) => {
+              const g = gain([[T.bang + 0.4, 0.0001], [T.bang + 1.7, 0.055], [T.home - 0.6, 0.05], [T.end + 0.8, 0.0001]]);
+              osc(i < 3 ? 'triangle' : 'sine', f * 0.997, f * 1.003, T.bang + 0.4, T.end + 0.8, g);
+            });
+            const notes = [523.3, 659.3, 784, 987.8, 1174.7, 1318.5, 1568, 1975.5, 2349.3, 2637];
+            for (let i = 0; i < 34; i++) {
+              const at = T.bang + 0.75 + i * 0.13;
+              const f = notes[i < 10 ? i : (i * 7) % 10];
+              osc('sine', f, f, at, at + 0.7, gain([[at - 0.005, 0.0001], [at + 0.01, i < 10 ? 0.09 : 0.045], [at + 0.7, 0.0001]]));
+            }
+            [784, 1046.5, 1318.5, 1568].forEach((f, i) => osc('triangle', f, f, T.end - 0.25 + i * 0.07, T.end + 0.8, gain([[T.end - 0.26 + i * 0.07, 0.0001], [T.end - 0.23 + i * 0.07, 0.09], [T.end + 0.8, 0.0001]])));
+            return (fast) => {
+              const now = ac.currentTime;
+              out.gain.cancelScheduledValues(now);
+              out.gain.setValueAtTime(out.gain.value, now);
+              out.gain.linearRampToValueAtTime(0, now + (fast ? 0.25 : 1.2));
+              setTimeout(() => out.disconnect(), 1500);
+            };
+          } catch { return none; }
+        }
+
+        /* --- De app zelf wordt opgeslokt en komt later terug --- */
+        const uiParts = () => [document.querySelector('.app-header'), ...document.querySelectorAll('#screen-home > *'), document.querySelector('.bottom-nav-wrap')]
+          .filter((n) => n && n.getClientRects().length);
+        function swallow(s) {
+          s.ui = uiParts().map((n, i, all) => {
+            const r = n.getBoundingClientRect();
+            const base = getComputedStyle(n).transform.replace('none', '');
+            const dx = s.cx - r.left - r.width / 2;
+            const dy = s.cy - r.top - r.height / 2;
+            const dir = i % 2 ? 1 : -1;
+            const at = (k, turn, size) => `translate(${dx * k}px, ${dy * k}px) rotate(${turn * dir}deg) scale(${size}) ${base}`;
+            return n.animate([
+              { transform: at(0, 0, 1), opacity: 1 },
+              { transform: at(-0.05, -5, 1.03), opacity: 1, offset: 0.2 },
+              { transform: at(0.22, 24, 0.82), opacity: 1, offset: 0.5 },
+              { transform: at(0.62, 110, 0.42), opacity: 1, offset: 0.76 },
+              { transform: at(1, 300, 0), opacity: 1 },
+            ], { duration: 1250, delay: 120 + (all.length - 1 - i) * 110, fill: 'both' });
+          });
+        }
+        function giveBack(s) {
+          (s.ui || []).forEach((a) => a.cancel());
+          s.ui = null;
+          measureHome(s);
+          if (s.calm) return;
+          uiParts().forEach((n, i) => {
+            const base = getComputedStyle(n).transform.replace('none', '');
+            const hero = n.id === 'heroStage';
+            n.animate(hero ? [{ opacity: 0 }, { opacity: 1 }] : [
+              { transform: `translateY(${n.classList.contains('app-header') ? -90 : 160}px) scale(.8) ${base}`, opacity: 0 },
+              { transform: `translateY(0) scale(1) ${base}`, opacity: 1 },
+            ], { duration: 620, delay: 180 + i * 70, easing: 'cubic-bezier(.2,1.3,.4,1)', fill: 'backwards' });
+          });
+        }
+        function measureHome(s) {
+          const r = PigRig.svg.getBoundingClientRect();
+          s.home = { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width };
+        }
+        function size(s) { s.canvas.width = Math.round(s.w * s.dpr); s.canvas.height = Math.round(s.h * s.dpr); }
+        function fit(s) {
+          s.w = window.innerWidth; s.h = window.innerHeight;
+          s.cx = s.w / 2; s.mid = s.h * (s.h > s.w ? 0.47 : 0.5);
+          // Het gat gaat onder Knorrie open, het sterrenstelsel staat in het midden
+          s.hole = s.h > s.w ? Math.max(s.mid, Math.min(s.h * 0.62, s.home.y + s.home.w * 0.95)) : s.mid;
+          s.cy = s.hole;
+          // Zuinig met beeldpunten op grote schermen
+          const px = s.w * s.h;
+          s.dpr = Math.min(window.devicePixelRatio || 1, px > 900000 ? 1 : px > 420000 ? 1.5 : 2);
+          size(s);
+          const flat = s.h < 540 && s.w > s.h;      // liggende telefoon: tekst naast Knorrie
+          s.box.classList.toggle('is-flat', flat);
+          s.big = Math.min(s.w * 0.72, s.h * (flat ? 0.72 : 0.5), 420);
+          Object.assign(s.pig.style, {
+            left: `${s.cx - s.big / 2}px`, top: `${s.mid - (s.big * 220) / 260 / 2}px`, width: `${s.big}px`, height: `${(s.big * 220) / 260}px`,
+          });
+          s.pig.querySelectorAll('.pig-orbit').forEach((n) => { n.style.fontSize = `${s.big / 13}px`; });
+          const above = s.home.y - (s.home.w * 220) / 260 / 2 - 58;
+          s.cry.style.top = `${above > 14 ? above : s.home.y - 20}px`;
+          s.cry.style.left = `${above > 14 ? Math.max(120, Math.min(s.w - 120, s.home.x)) : s.home.x + s.home.w / 2 + 120}px`;
+          // De naam vult de breedte, ook als het varken een lange naam heeft
+          s.title.querySelectorAll('span').forEach((line, i) => {
+            line.style.fontSize = '100px';
+            const room = flat ? s.w * 0.33 - 24 : Math.min(s.w - 36, 760);
+            const wide = [...line.children].reduce((sum, n) => sum + n.offsetWidth, 0) || 1;
+            line.style.fontSize = `${Math.min((room / wide) * 100, s.h * (i ? 0.075 : 0.125) * (flat ? 2 : 1))}px`;
+          });
+        }
+
+        function setPig(s, mood, expr) {
+          s.pig.querySelectorAll('[data-mood]').forEach((n) => { n.dataset.mood = mood; });
+          s.pig.querySelector('.pig-rig').dataset.expr = expr;
+          s.pig.classList.toggle('is-galaxy', mood === 'galaxy');
+        }
+
+        // Het moment van de knal: vanaf hier is alles eronder al Galaxy
+        function reveal(s) {
+          if (s.revealed) return;
+          s.revealed = true;
+          setPig(s, 'galaxy', 'happy');
+          s.onBang();
+        }
+
+        const letters = (text) => [...text].map((ch) => `<b>${ch === ' ' ? '&nbsp;' : ch.replace(/[&<>]/g, (x) => `&#${x.charCodeAt(0)};`)}</b>`).join('');
+
+        function play({ name, lines, onBang, onEnd }) {
+          if (show) return;
+          makeArt();
+          const box = document.createElement('div');
+          box.className = 'galaxy-show';
+          box.setAttribute('aria-hidden', 'true');
+          box.innerHTML = `<canvas></canvas><div class="show-pig">${orbit('back')}${pigMarkup('g_', PigRig.mood(), 'wow')}${orbit('front')}</div>
+            <p class="show-title"><span>${letters('GALAXY')}</span><span>${letters(name.toUpperCase())}</span></p><p class="show-sub"></p><p class="show-skip"></p><p class="show-cry"></p>`;
+          const s = {
+            box, onBang, onEnd, calm: calm(), q: 1, frames: 0,
+            canvas: box.querySelector('canvas'), pig: box.querySelector('.show-pig'), title: box.querySelector('.show-title'),
+          };
+          show = s;
+          s.ctx = s.canvas.getContext('2d');
+          makeParts(s);
+          const sub = box.querySelector('.show-sub');
+          lines.forEach((line, i) => {
+            const n = document.createElement(i ? 'em' : 'div');
+            n.textContent = line;
+            sub.appendChild(n);
+          });
+          box.querySelector('.show-skip').textContent = t('galaxySkip');
+          s.cry = box.querySelector('.show-cry');
+          s.cry.textContent = t('galaxyCry');
+          box.querySelectorAll('.show-title b').forEach((b, i, all) => { b.style.animationDelay = `${(i * Math.min(0.075, 1 / all.length)).toFixed(3)}s`; });
+          // Rechte start: zonder de sprong of blik waar de echte Knorrie misschien middenin zat
+          ['Root', 'Face', 'Eyes', 'Snout', 'EarL', 'EarR', 'Belly', 'PileTilt', 'Slot', 'Crown', 'Gloss', 'Shadow'].forEach((n) => box.querySelector(`#g_pig${n}`).removeAttribute('transform'));
+          box.querySelector('#g_pigArmL').setAttribute('transform', 'rotate(134 58 142)');
+          box.querySelector('#g_pigArmR').setAttribute('transform', 'rotate(-134 202 142)');
+          box.querySelector('#g_pigRig').setAttribute('class', 'pig-rig');
+          measureHome(s);
+          document.body.appendChild(box);
+          fit(s);
+          document.body.classList.add('galaxy-on');
+          document.getElementById('toastWrap').classList.remove('show');
+
+          s.skip = (e) => {
+            if (e && e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+            if (e && e.cancelable) e.preventDefault();
+            if (s.calm) { finish(); return; }
+            const now = (performance.now() - s.start) / 1000;
+            if (now < 0.6 || now >= T.home) return;
+            s.start = performance.now() - T.home * 1000;
+            s.quietDown(true);
+          };
+          s.hide = () => { if (document.hidden) finish(); };
+          s.resize = () => { fit(s); if (s.calm) { measureHome(s); s.cy = s.mid; paint(s, T.bang + 5); } };
+          box.addEventListener('click', s.skip);
+          box.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+          document.addEventListener('keydown', s.skip, true);
+          document.addEventListener('visibilitychange', s.hide);
+          window.addEventListener('resize', s.resize);
+
+          if (s.calm) {
+            // Rustige modus: geen gat, geen flits, alleen een zachte overgang
+            s.quietDown = () => {};
+            box.classList.add('is-calm', 'has-title');
+            reveal(s);
+            s.cy = s.mid;
+            paint(s, T.bang + 5);
+            pose(s, T.bang + 5);
+            s.timer = setTimeout(finish, 6500);
+            return;
+          }
+          s.quietDown = sound();
+          haptic([12, 90, 12, 80, 14, 70, 16, 60, 18, 50, 20, 40, 24, 30, 28, 30, 30, 20, 34, 20, 40, 20, 46]);
+          swallow(s);
+          s.start = performance.now();
+          s.last = s.start;
+          const cues = [
+            [0.35, () => s.cry.classList.add('show')],
+            [T.fall - 0.1, () => { s.cry.textContent = t('galaxyFall'); }],
+            [T.gone - 0.75, () => s.cry.classList.remove('show')],
+            [T.bang, () => { reveal(s); if ((performance.now() - s.start) / 1000 < T.home) haptic([260, 40, 160, 40, 90]); }],
+            [T.title, () => box.classList.add('has-title')],
+            [T.home, () => { box.classList.add('is-leaving'); giveBack(s); }],
+          ];
+          const frame = (now) => {
+            if (show !== s) return;
+            try { step(now); } catch (err) { console.warn(err); finish(); }
+          };
+          const step = (now) => {
+            const at = (now - s.start) / 1000;
+            while (cues.length && at >= cues[0][0]) cues.shift()[1]();
+            // Kan de telefoon het niet bijhouden, dan minder deeltjes en grover tekenen
+            s.frames++;
+            if (now - s.last > 700) {
+              if (s.frames * 1000 < 36 * (now - s.last) && s.q > 0.3) { s.q *= 0.6; s.dpr = Math.max(0.6, s.dpr * 0.66); size(s); }
+              s.frames = 0;
+              s.last = now;
+            }
+            if (at >= T.end) { finish(); return; }
+            s.cy = mix(s.hole, s.mid, smooth(span(at, T.bang, T.bang + 0.9)));
+            paint(s, Math.max(0, at));
+            pose(s, Math.max(0, at));
+            if (at > T.home) s.canvas.style.opacity = (1 - smooth(span(at, T.home + 0.1, T.end - 0.1))).toFixed(3);
+            s.raf = requestAnimationFrame(frame);
+          };
+          s.raf = requestAnimationFrame(frame);
+          s.timer = setTimeout(finish, (T.end + 4) * 1000);   // vangnet: nooit blijven hangen
+        }
+
+        function finish() {
+          const s = show;
+          if (!s) return;
+          show = null;
+          cancelAnimationFrame(s.raf);
+          clearTimeout(s.timer);
+          document.removeEventListener('keydown', s.skip, true);
+          document.removeEventListener('visibilitychange', s.hide);
+          window.removeEventListener('resize', s.resize);
+          (s.ui || []).forEach((a) => a.cancel());
+          reveal(s);
+          s.quietDown(false);
+          document.body.classList.remove('galaxy-on');
+          s.box.remove();
+          s.onEnd();
+        }
+
+        return { play, busy: () => Boolean(show), skip: () => show && show.skip() };
+      })();
+
+      /** Knorrie wordt Galaxy vanaf 1000. Bij het passeren van die grens komt eerst de show. */
+      let galaxyReady = null;      // null: nog niet bekeken sinds het openen
+      let galaxyTimer = 0;
+      let previewTheme = null;     // Galaxy staat aan om te bekijken, tot je kiest
+      let galaxyQuestion = '';
+      function isGalaxy(bal) {
+        if (bal < GALAXY_CENTS) {
+          galaxyReady = false;
+          clearTimeout(galaxyTimer);
+          galaxyTimer = 0;
+          return false;
+        }
+        if (galaxyReady === null) galaxyReady = Boolean(state.settings.galaxyUnlocked);
+        if (!galaxyReady && !galaxyTimer) planGalaxyShow(performance.now() < 3000 ? 3000 : 1700);
+        return galaxyReady;
+      }
+      function planGalaxyShow(ms) {
+        clearTimeout(galaxyTimer);
+        galaxyTimer = setTimeout(tryGalaxyShow, ms);
+      }
+      function tryGalaxyShow() {
+        // Wachten tot Knorrie in beeld staat en er niets anders open is
+        if (document.hidden || !PigRig.visible() || document.querySelector('.modal-overlay.open') || !document.getElementById('helloChoices').hidden) {
+          planGalaxyShow(700);
+          return;
+        }
+        if (window.scrollY > 4) {
+          window.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
+          planGalaxyShow(650);
+          return;
+        }
+        galaxyTimer = 0;
+        if (document.activeElement) document.activeElement.blur();
+        document.getElementById('speechBubble').classList.remove('show');
+        const first = !state.settings.galaxyUnlocked;
+        const name = (state.settings.pigName || '').trim() || 'Knorrie';
+        const lines = [balanceHidden ? t('galaxyRich') : t('galaxySaved', formatWhole(getBalanceCents()))];
+        if (first) lines.push(t('galaxyUnlocked'));
+        GalaxyShow.play({
+          name,
+          lines,
+          onBang() {
+            galaxyReady = true;
+            if (first) {
+              state.settings.galaxyUnlocked = true;
+              saveState();
+              if (state.settings.theme !== 'galaxy') previewTheme = 'galaxy';
+            }
+            renderAll();
+          },
+          onEnd() {
+            PigRig.expr('happy', 3000);
+            PigRig.nudge({ squash: 4, earL: -260, earR: 260, belly: 120, pile: 160 });
+            PigRig.arms(118, 1200);
+            spawnSparkles(['spark'], 22, 1.6);
+            haptic(30);
+            if (previewTheme) {
+              document.getElementById('galaxyChoices').hidden = false;
+              galaxyQuestion = t('galaxyAsk', name);
+              showSpeech(galaxyQuestion, Infinity);
+            } else showSpeech(t('galaxyBack', name), 5200);
+          },
+        });
+      }
+      function answerGalaxy(keep) {
+        const choices = document.getElementById('galaxyChoices');
+        if (choices.hidden) return;
+        choices.hidden = true;
+        previewTheme = null;
+        if (keep) { state.settings.theme = 'galaxy'; saveState(); }
+        applyThemeAndGlass();
+        const bubble = document.getElementById('speechBubble');
+        if (bubble.textContent === galaxyQuestion) bubble.classList.remove('show');
+      }
+
+      const THEMES = ['light', 'dark', 'ocean', 'sunset', 'galaxy'];
       // Het decor loopt door tot de grond waar Knorrie op staat, hoe hoog de kaart ook is
       function placeScene() {
         const stage = document.getElementById('heroStage');
         const arena = stage.querySelector('.pig-arena');
-        if (arena.offsetHeight) stage.style.setProperty('--ground', `${arena.offsetTop + arena.offsetHeight}px`);
+        if (arena.offsetHeight) {
+          stage.style.setProperty('--ground', `${arena.offsetTop + arena.offsetHeight}px`);
+          stage.style.setProperty('--orbit', `${PigRig.svg.getBoundingClientRect().width / 12}px`);   // baan van de planeetjes
+        }
       }
       if (window.ResizeObserver) {
         const sceneSize = new ResizeObserver(placeScene);
@@ -4638,8 +5680,10 @@
       }
 
       function applyThemeAndGlass() {
-        document.documentElement.setAttribute('data-theme', state.settings.theme);
-        document.getElementById('sceneUse').setAttribute('href', `#scene-${THEMES.includes(state.settings.theme) ? state.settings.theme : 'light'}`);
+        const theme = previewTheme || state.settings.theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        document.getElementById('sceneUse').setAttribute('href', `#scene-${THEMES.includes(theme) ? theme : 'light'}`);
+        document.getElementById('galaxySwatch').classList.toggle('is-locked', !state.settings.galaxyUnlocked);
         document.documentElement.style.setProperty('--glass-blur', `${state.settings.blur}px`);
         const press = MOTION_PRESETS[state.settings.motion] || MOTION_PRESETS.normal;
         document.documentElement.setAttribute('data-press', state.settings.motion === 'off' ? 'off' : 'on');
@@ -4649,7 +5693,7 @@
         if (blurLabel) blurLabel.textContent = `${state.settings.blur}px`;
         const blurRange = document.getElementById('blurRange');
         if (blurRange) blurRange.style.setProperty('--fill', `${((state.settings.blur - blurRange.min) / (blurRange.max - blurRange.min)) * 100}%`);
-        document.querySelectorAll('[data-theme-choice]').forEach((b) => b.classList.toggle('active', b.dataset.themeChoice === state.settings.theme));
+        document.querySelectorAll('[data-theme-choice]').forEach((b) => b.classList.toggle('active', b.dataset.themeChoice === theme));
         document.querySelectorAll('[data-motion]').forEach((b) => b.classList.toggle('active', b.dataset.motion === state.settings.motion));
         applyLanguageUI();
       }
@@ -4787,6 +5831,9 @@
             if (motionMap[b.dataset.motion]) b.textContent = motionMap[b.dataset.motion];
           });
         }
+        setTxt('galaxyLockText', t('galaxyFrom', formatWhole(GALAXY_CENTS)));
+        setTxt('galaxyKeepBtn', t('galaxyKeepBtn'));
+        setTxt('galaxyBackBtn', t('galaxyBackBtn'));
         const themeMap = t('themeLabels');
         if (themeMap) {
           document.querySelectorAll('[data-theme-label]').forEach((el) => {
@@ -5010,6 +6057,7 @@
 
       const SCREEN_ORDER = ['home', 'overview', 'settings'];
       function switchScreen(screenId) {
+        if (screenId !== 'home') answerGalaxy(false);   // niet gekozen: eigen thema terug
         const current = document.querySelector('.screen.active');
         const from = current ? SCREEN_ORDER.indexOf(current.id.replace('screen-', '')) : 0;
         const to = SCREEN_ORDER.indexOf(screenId);
@@ -5291,8 +6339,9 @@
         const fill = bal <= 0 ? 0
           : hasGoal ? Math.min(1, bal / state.settings.goalAmountCents)
             : Math.min(1, Math.log10(1 + bal / 100) / Math.log10(201));
+        if (bal < 10000) isGalaxy(bal);
         PigRig.setMood(
-          bal <= 0 ? 'broke' : bal < 500 ? 'low' : bal < 5000 ? 'ok' : bal < 10000 ? 'rich' : 'gold',
+          bal <= 0 ? 'broke' : bal < 500 ? 'low' : bal < 5000 ? 'ok' : bal < 10000 ? 'rich' : isGalaxy(bal) ? 'galaxy' : 'gold',
           fill > 0 ? 0.14 + fill * 0.86 : 0
         );
 
@@ -5828,6 +6877,12 @@
 
       document.querySelectorAll('[data-theme-choice]').forEach((b) => {
         b.addEventListener('click', () => {
+          if (b.dataset.themeChoice === 'galaxy' && !state.settings.galaxyUnlocked) {
+            // Al genoeg gespaard? Dan staat de show klaar bij Knorrie
+            if (galaxyTimer) switchScreen('home');
+            else showToast(t('galaxyLockedToast', formatWhole(GALAXY_CENTS)));
+            return;
+          }
           state.settings.theme = b.dataset.themeChoice;
           saveState();
           applyThemeAndGlass();
@@ -6045,6 +7100,10 @@
       (function setupBackGuard() {
         // Sluit wat er open staat; false als er niets meer te sluiten is
         const stepBack = () => {
+          if (GalaxyShow.busy()) {
+            GalaxyShow.skip();
+            return true;
+          }
           if (document.querySelector('.modal-overlay.open')) {
             closeAllModals();
             return true;
@@ -6332,17 +7391,42 @@
       })();
 
       // Kleine kopieën van Knorrie (voor in de melding), elk met eigen id's
+      function pigMarkup(prefix, mood, expr) {
+        return PigRig.svg.outerHTML
+          .replace(/ id="(\w+)"/g, ` id="${prefix}$1"`)
+          .replace(/url\(#(\w+)\)/g, `url(#${prefix}$1)`)
+          .replace(/data-mood="\w+"/g, `data-mood="${mood}"`)
+          .replace(/data-expr="\w+"/g, `data-expr="${expr}"`);
+      }
       function clonePig(hostId, prefix) {
         const host = document.getElementById(hostId);
         if (!host) return;
-        host.innerHTML = PigRig.svg.outerHTML
-          .replace(/ id="(\w+)"/g, ` id="${prefix}$1"`)
-          .replace(/url\(#(\w+)\)/g, `url(#${prefix}$1)`)
-          .replace(/data-mood="\w+"/g, 'data-mood="ok"')
-          .replace(/data-expr="\w+"/g, 'data-expr="happy"');
+        host.innerHTML = pigMarkup(prefix, 'ok', 'happy');
         host.querySelector('.pig-pile').style.transform = 'translateY(18px)';
       }
       clonePig('toastPig', 't_');
+
+      // Planeetjes om Galaxy-Knorrie: dezelfde drie in een laag achter en een laag voor hem
+      function orbit(side) {
+        return `<div class="pig-orbit ${side}" aria-hidden="true">${'<s><b></b></s>'.repeat(3)}</div>`;
+      }
+      const piggyBtn = document.getElementById('piggyTapBtn');
+      piggyBtn.insertAdjacentHTML('afterbegin', orbit('back'));
+      piggyBtn.insertAdjacentHTML('beforeend', orbit('front'));
+      on('galaxyKeepBtn', 'click', () => {
+        answerGalaxy(true);
+        showSpeech(t('galaxyKept'), 4200);
+        PigRig.expr('love', 2400);
+        PigRig.jump(540, { salto: true });
+        PigRig.arms(120, 1300);
+        spawnSparkles(['spark', 'heart'], 20, 1.6);
+        playSound('super');
+      });
+      on('galaxyBackBtn', 'click', () => {
+        answerGalaxy(false);
+        showSpeech(t('galaxyNotKept'), 4800);
+        PigRig.jump(260);
+      });
 
       // Knorrie ploft bij het opstarten het scherm in
       PigRig.drop();
