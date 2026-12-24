@@ -1,6 +1,6 @@
 /* Spaarvarken service worker
    Verhoog VERSION bij elke release, dan krijgen gebruikers de update-melding. */
-const VERSION = 'v32';
+const VERSION = 'v33';
 const SHELL_CACHE = `spaarvarken-shell-${VERSION}`;
 const FONT_CACHE = 'spaarvarken-fonts-v1';
 
