@@ -2,8 +2,11 @@ package io.github.plonqi.knorrie;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Insets;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
@@ -31,7 +34,7 @@ public final class MainActivity extends Activity {
     private static long lastCrash;
 
     @Override
-    @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"}) // alleen het eigen bestand, geen internetrecht
+    @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"}) // alleen het eigen bestand
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         store = getSharedPreferences("knorrie", MODE_PRIVATE);
@@ -159,6 +162,28 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public void remove(String key) {
             store.edit().remove(key).apply();
+        }
+
+        @JavascriptInterface
+        @SuppressWarnings("deprecation")
+        public int version() {
+            try {
+                return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+            } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+                return Integer.MAX_VALUE; // kan niet: dit is de app zelf
+            }
+        }
+
+        /** Downloadt de nieuwe versie via de browser; het adres staat vast. */
+        @JavascriptInterface
+        public void update() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://plonqi.github.io/Knorrie/Knorrie.apk")));
+                } catch (ActivityNotFoundException e) {
+                    // geen browser op dit toestel
+                }
+            });
         }
 
         @JavascriptInterface

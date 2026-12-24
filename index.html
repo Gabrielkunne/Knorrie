@@ -3136,6 +3136,7 @@
 
       function closeAllModals() {
         document.querySelectorAll('.modal-overlay').forEach((m) => m.classList.remove('open'));
+        stopHelloCheer();
       }
 
       function openConfirm(title, message, onOk, okLabel) {
@@ -3661,6 +3662,7 @@
         let waving = 0;
         let lastActive = performance.now();
         let sleeping = false;
+        let cheerful = false;      // tijdens de kennismaking blijft hij vrolijk, ook met een leeg buikje
         const GRAVITY = 2200;
         const RANK = { broke: 0, low: 1, ok: 2, rich: 3, gold: 4 };
         const BASE_EXPR = { broke: 'sad', low: 'meh', ok: 'idle', rich: 'idle', gold: 'idle' };
@@ -3796,9 +3798,15 @@
 
         function expr(name, ms = 0) {
           clearTimeout(exprTimer);
-          rig.dataset.expr = name === 'base' ? (BASE_EXPR[mood] || 'idle') : name;
+          if (name === 'base') name = cheerful ? 'happy' : (BASE_EXPR[mood] || 'idle');
+          rig.dataset.expr = name;
           rig.classList.toggle('is-excited', name === 'happy' || name === 'love');
           if (ms) exprTimer = setTimeout(() => expr('base'), ms);
+        }
+        function cheer(on) {
+          cheerful = on;
+          if (on) expr('happy');
+          else if (rig.dataset.expr === 'happy') expr('base');
         }
         function arms(angle, ms = 900) {
           S.armL.to = angle; S.armR.to = angle;
@@ -3952,7 +3960,7 @@
         }
 
         return {
-          svg, rig, S, jump, drop, expr, arms, wave, look, lookAt, talk, sniff, nudge, shades, gulp, no,
+          svg, rig, S, jump, drop, expr, cheer, arms, wave, look, lookAt, talk, sniff, nudge, shades, gulp, no,
           setMood, active, wake, center, slotPoint, visible, mood: () => mood,
         };
       })();
@@ -4056,10 +4064,24 @@
 
       /** Knorries eerste vraag is beantwoord: knoppen weg, en de vraag zelf ook als die er nog staat. */
       let helloQuestion = '';
+      let helloCheer = false;
+      let helloCheerTimer = null;
+      /** Knorrie blijft vrolijk tot de kennismaking klaar is. */
+      function startHelloCheer() {
+        clearTimeout(helloCheerTimer);
+        helloCheer = true;
+        PigRig.cheer(true);
+      }
+      function stopHelloCheer(ms = 4400) {
+        if (!helloCheer) return;
+        clearTimeout(helloCheerTimer);
+        helloCheerTimer = setTimeout(() => { helloCheer = false; PigRig.cheer(false); }, ms);
+      }
       function endHello() {
         const choices = document.getElementById('helloChoices');
         if (choices.hidden) return;
         choices.hidden = true;
+        stopHelloCheer();
         const bubble = document.getElementById('speechBubble');
         if (bubble.textContent === helloQuestion) bubble.classList.remove('show');
       }
@@ -5862,6 +5884,74 @@
           showToast(L('Knorrie wordt gedownload. Open daarna het bestand om te installeren.', 'Downloading Knorrie. Then open the file to install it.'));
         });
 
+        function showUpdate(message, action, onAccept, onLater = () => {}) {
+          const old = document.querySelector('.pwa-toast');
+          if (old) old.remove();
+          const el = document.createElement('div');
+          el.className = 'pwa-toast';
+          el.setAttribute('role', 'status');
+
+          const body = document.createElement('div');
+          const title = document.createElement('strong');
+          title.textContent = L('Nieuwe versie beschikbaar', 'New version available');
+          const text = document.createElement('p');
+          text.textContent = message;
+          body.append(title, text);
+
+          const row = document.createElement('div');
+          row.className = 'btn-row';
+          const refreshBtn = document.createElement('button');
+          refreshBtn.type = 'button';
+          refreshBtn.className = 'btn-pill primary';
+          refreshBtn.setAttribute('data-liquid-btn', '');
+          refreshBtn.textContent = action;
+          refreshBtn.addEventListener('click', () => {
+            el.remove();
+            onAccept();
+          });
+          const laterBtn = document.createElement('button');
+          laterBtn.type = 'button';
+          laterBtn.className = 'btn-pill';
+          laterBtn.setAttribute('data-liquid-btn', '');
+          laterBtn.textContent = L('Later', 'Later');
+          laterBtn.addEventListener('click', () => { el.remove(); onLater(); });
+          row.append(refreshBtn, laterBtn);
+
+          el.append(body, row);
+          document.body.appendChild(el);
+        }
+
+        // Android-app: kijkt op de website of er een nieuwere versie is. Er wordt niets verstuurd.
+        const app = window.KnorrieApp;
+        if (app && app.version) {
+          let lastCheck = 0;
+          let skipped = 0;
+          const checkApp = async () => {
+            if (document.hidden || Date.now() - lastCheck < 3600000) return;
+            const before = lastCheck;
+            lastCheck = Date.now();
+            try {
+              const res = await fetch('https://plonqi.github.io/Knorrie/versie.json', { cache: 'no-store' });
+              if (!res.ok) throw new Error(res.status);
+              const latest = await res.json();
+              if (!(latest.versionCode > app.version()) || latest.versionCode === skipped) return;
+              showUpdate(
+                L(`Knorrie ${latest.versionName} staat klaar. Kies na het downloaden "Bijwerken", dan blijft je spaargeld staan.`,
+                  `Knorrie ${latest.versionName} is ready. Choose "Update" after downloading to keep your savings.`),
+                L('Downloaden', 'Download'),
+                () => app.update(),
+                () => { skipped = latest.versionCode; }
+              );
+            } catch {
+              lastCheck = before;   // geen internet: zodra er weer verbinding is opnieuw
+            }
+          };
+          checkApp();
+          window.addEventListener('online', checkApp);
+          document.addEventListener('visibilitychange', checkApp);
+          return;
+        }
+
         // Service worker (alleen via https of localhost)
         const canSW = 'serviceWorker' in navigator &&
           (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
@@ -5876,40 +5966,11 @@
         });
 
         function offerUpdate(worker) {
-          const old = document.querySelector('.pwa-toast');
-          if (old) old.remove();
-          const el = document.createElement('div');
-          el.className = 'pwa-toast';
-          el.setAttribute('role', 'status');
-
-          const body = document.createElement('div');
-          const title = document.createElement('strong');
-          title.textContent = L('Nieuwe versie beschikbaar', 'New version available');
-          const text = document.createElement('p');
-          text.textContent = L('Vernieuw om de laatste verbeteringen te gebruiken.', 'Refresh to get the latest improvements.');
-          body.append(title, text);
-
-          const row = document.createElement('div');
-          row.className = 'btn-row';
-          const refreshBtn = document.createElement('button');
-          refreshBtn.type = 'button';
-          refreshBtn.className = 'btn-pill primary';
-          refreshBtn.setAttribute('data-liquid-btn', '');
-          refreshBtn.textContent = L('Vernieuwen', 'Refresh');
-          refreshBtn.addEventListener('click', () => {
-            el.remove();
-            worker.postMessage({ type: 'SKIP_WAITING' });
-          });
-          const laterBtn = document.createElement('button');
-          laterBtn.type = 'button';
-          laterBtn.className = 'btn-pill';
-          laterBtn.setAttribute('data-liquid-btn', '');
-          laterBtn.textContent = L('Later', 'Later');
-          laterBtn.addEventListener('click', () => el.remove());
-          row.append(refreshBtn, laterBtn);
-
-          el.append(body, row);
-          document.body.appendChild(el);
+          showUpdate(
+            L('Vernieuw om de laatste verbeteringen te gebruiken.', 'Refresh to get the latest improvements.'),
+            L('Vernieuwen', 'Refresh'),
+            () => worker.postMessage({ type: 'SKIP_WAITING' })
+          );
         }
 
         async function registerSW() {
@@ -5927,6 +5988,7 @@
             document.addEventListener('visibilitychange', () => {
               if (!document.hidden) reg.update().catch(() => {});
             });
+            window.addEventListener('online', () => reg.update().catch(() => {}));
           } catch (err) {
             console.warn('Service worker registreren mislukt:', err);
           }
@@ -5959,6 +6021,7 @@
           && state.transactions.length === 0 && !state.settings.goalEnabled;
         if (firstVisit) localStorage.setItem(WELCOME_SEEN_KEY, '1');
       } catch {}
+      if (firstVisit) startHelloCheer();
 
       // Knorrie begroet je elke keer op een vrolijke, wisselende manier bij het opstarten
       setTimeout(() => {
@@ -5994,18 +6057,18 @@
         const name = (state.settings.pigName || '').trim() || 'Knorrie';
         showSpeech(isEn ? `Hi! I'm ${name} 🐷 So nice to meet you!` : `Hoi! Ik ben ${name} 🐷 Leuk dat je er bent!`, 4000);
         spawnSparkles();
-        PigRig.expr('happy', 2400);
+        startHelloCheer();
         PigRig.wave(2200);
         setTimeout(() => {
           // Al zelf begonnen? Dan hoeft Knorrie niets meer te vragen
-          if (state.transactions.length || state.settings.goalEnabled || document.querySelector('.modal-overlay.open')) return;
+          if (state.transactions.length || state.settings.goalEnabled || document.querySelector('.modal-overlay.open')) { stopHelloCheer(); return; }
           document.getElementById('helloGoalBtn').textContent = isEn ? 'Yes, pick a goal' : 'Ja, kies een doel';
           document.getElementById('helloChoices').hidden = false;
           helloQuestion = isEn
             ? 'I\'ll take good care of your coins. Shall we pick something to save for?'
             : 'Ik pas goed op al je centjes. Zullen we iets kiezen om voor te sparen?';
           showSpeech(helloQuestion, Infinity);
-          PigRig.expr('happy', 3500);
+          startHelloCheer();
           PigRig.jump(210);
         }, 3600);
       }
@@ -6014,12 +6077,11 @@
         showSpeech(detectLang() === 'en'
           ? 'No problem! Shall we start with your first coin? 🪙'
           : 'Geen probleem! Beginnen we met je eerste muntje? 🪙', 4400);
-        PigRig.expr('happy', 1600);
         PigRig.jump(260);
       });
       on('helloGoalBtn', 'click', () => {
         endHello();
-        PigRig.expr('happy', 1600);
+        startHelloCheer();   // tot het venster dichtgaat
         openGoalModal();
       });
     })();
