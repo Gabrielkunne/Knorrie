@@ -13,6 +13,10 @@ he begins sad and poor but the more money you put in him the happier he gets. Hi
 
 De app werkt ook zonder internet. Met wifi of mobiel internet zoekt hij naar een nieuwe versie en haalt die op; installeren bevestig je zelf. Je spaargeld staat alleen op je telefoon, behalve als je zelf synchroniseren aanzet.
 
+## Widgets
+
+Zet je potje op je startscherm: kies in de app **Instellingen → Widget**, of houd je startscherm ingedrukt en kies **Widgets → Knorrie**. Er is een kleine en een grote. Staat je saldo verborgen, dan verbergt de widget het ook.
+
 ## Synchroniseren
 
 Tik bij **Instellingen → Persoonlijke code** op **Synchroniseer**. Knorrie maakt dan een code van 5 letters. Vul die in op je andere toestel en tik daar ook op **Synchroniseer**. Daarna gaat het vanzelf. Deel de code met niemand: wie hem kent, kan bij je spaargeld.

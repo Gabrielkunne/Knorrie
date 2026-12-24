@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Doorschijnend, zodat de achtergrond van de telefoon erdoorheen schemert -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="0" android:startColor="#C02E0D5A" android:endColor="#C0332C6E" />
+    <corners android:radius="60dp" />
+</shape>

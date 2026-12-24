@@ -171,6 +171,18 @@ public final class MainActivity extends Activity {
             store.edit().remove(key).apply();
         }
 
+        /** Wat er op de widgets moet staan; de pagina stuurt dit bij elke verandering. */
+        @JavascriptInterface
+        public void widget(String data) {
+            PotWidget.show(MainActivity.this, data);
+        }
+
+        /** Vraagt Android om een widget op het startscherm te zetten; false als dat hier niet kan. */
+        @JavascriptInterface
+        public boolean addWidget(boolean large) {
+            return PotWidget.pin(MainActivity.this, large);
+        }
+
         @JavascriptInterface
         @SuppressWarnings("deprecation")
         public int version() {

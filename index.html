@@ -3221,6 +3221,18 @@
           </div>
         </div>
       </div>
+      <!-- Alleen in de Android-app -->
+      <div class="settings-group" id="widgetGroup" hidden>
+        <div class="group-title" id="groupWidgetTitle">Widget</div>
+        <div class="glass-card" style="padding:12px 14px;">
+          <span class="field-label" id="widgetLabel" style="display:block;margin-bottom:6px;font-size:0.75rem;">Zet je potje op je startscherm</span>
+          <div class="btn-row" style="gap:6px;">
+            <button type="button" class="btn-pill primary" id="widgetSmallBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Kleine widget</button>
+            <button type="button" class="btn-pill primary" id="widgetLargeBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Grote widget</button>
+          </div>
+        </div>
+      </div>
+
       <div class="app-version" id="appVersionBox" hidden>
         <span id="appVersion"></span>
         <button type="button" class="btn-pill" id="checkUpdateBtn" data-liquid-btn>Zoek naar update</button>
@@ -4538,6 +4550,7 @@
           [svg, rig, arena].forEach((node) => { node.dataset.mood = next; });
           if (wasBase) expr('base');
           wake();
+          updateWidget();
           if (up && next !== 'galaxy') {      // Galaxy heeft zijn eigen show
             setTimeout(() => {
               if (!visible() || calm()) return;
@@ -5793,6 +5806,13 @@
           document.getElementById('appVersionBox').hidden = false;
         }
 
+        if (window.KnorrieApp && window.KnorrieApp.addWidget) {
+          setTxt('widgetLabel', isEn ? 'Put your piggy bank on your home screen' : 'Zet je potje op je startscherm');
+          setTxt('widgetSmallBtn', isEn ? 'Small widget' : 'Kleine widget');
+          setTxt('widgetLargeBtn', isEn ? 'Large widget' : 'Grote widget');
+          document.getElementById('widgetGroup').hidden = false;
+        }
+
         const quickTitle = document.querySelector('.quick-title');
         if (quickTitle) quickTitle.textContent = t('quickTap');
         const navHome = document.querySelector('[data-nav="home"] span');
@@ -6243,7 +6263,47 @@
         `;
       }
 
+      // Wat er op de widget van de Android-app staat; de app tekent hem
+      let widgetSent = '';
+      function updateWidget() {
+        if (!window.KnorrieApp || !window.KnorrieApp.widget) return;
+        try {
+          const en = detectLang() === 'en';
+          const s = state.settings;
+          const bal = getBalanceCents();
+          const hide = balanceHidden || s.hideDefault;
+          const mood = document.getElementById('pigRig').dataset.mood;
+          const last = state.transactions[0];
+          const goal = Boolean(s.goalEnabled && s.goalAmountCents > 0);
+          const goalName = (s.goalName || '').trim() || (en ? 'your goal' : 'je doel');
+          const left = s.goalAmountCents - bal;
+          const pig = (s.pigName || '').trim() || 'Knorrie';
+          let text = en ? 'This is in your piggy bank.' : 'Dit zit er in je potje.';
+          if (goal && left <= 0) text = en ? `You reached ${goalName}!` : `Gelukt: ${goalName}!`;
+          else if (goal) text = hide ? (en ? `On the way to ${goalName}` : `Op weg naar ${goalName}`)
+            : (en ? `${formatCents(left)} to go for ${goalName}` : `Nog ${formatCents(left)} voor ${goalName}`);
+          else if (bal <= 0) text = en ? `${pig} would love a coin.` : `${pig} lust wel een muntje.`;
+          const words = en
+            ? { broke: 'Hungry', low: 'Good start', ok: 'Doing well', rich: 'Rich', gold: 'Golden', galaxy: 'Galaxy' }
+            : { broke: 'Honger', low: 'Goed begin', ok: 'Goed bezig', rich: 'Rijk', gold: 'Goud', galaxy: 'Galaxy' };
+          const data = JSON.stringify({
+            mood,
+            name: pig,
+            amount: hide ? '••••' : formatCents(bal),
+            label: en ? 'Piggy bank' : 'In je potje',
+            change: hide || !last ? '' : `${last.type === 'in' ? '▲' : '▼'} ${formatCents(last.amountCents)}`,
+            word: words[mood] || words.ok,
+            text,
+            goal: goal ? Math.max(0, Math.min(100, Math.floor((bal / s.goalAmountCents) * 100))) : -1,
+          });
+          if (data === widgetSent) return;
+          widgetSent = data;
+          window.KnorrieApp.widget(data);
+        } catch {}
+      }
+
       function renderGoalCard(bal) {
+        updateWidget();
         const goalBtn = document.getElementById('goalCardBtn');
         if (!goalBtn) return;
         const enabled = Boolean(state.settings.goalEnabled && state.settings.goalAmountCents > 0);
@@ -6921,6 +6981,14 @@
           showToast(detectLang() === 'en' ? `Currency set to ${detectCurrency()}` : `Valuta ingesteld op ${detectCurrency()}`);
         });
       });
+      const addWidget = (large) => {
+        updateWidget();
+        if (!window.KnorrieApp.addWidget(large)) {
+          showToast(detectLang() === 'en' ? 'Hold your home screen, tap Widgets and choose Knorrie' : 'Houd je startscherm ingedrukt, tik op Widgets en kies Knorrie');
+        }
+      };
+      on('widgetSmallBtn', 'click', () => addWidget(false));
+      on('widgetLargeBtn', 'click', () => addWidget(true));
       on('resetAppBtn', 'click', () => {
         openConfirm(t('confirmResetTitle'), t('confirmResetMsg') + (codeSync.linked() ? (detectLang() === 'en' ? ' Syncing stops on this device; your code still works.' : ' Synchroniseren stopt op dit toestel; je code blijft werken.') : ''), () => {
           codeSync.stop();

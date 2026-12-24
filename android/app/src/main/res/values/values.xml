@@ -1,11 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Knorrie</string>
+    <string name="widget_small">Potje, klein</string>
+    <string name="widget_large">Potje, groot</string>
+    <string name="widget_about">Zie op je startscherm hoeveel er in je potje zit.</string>
+    <string name="widget_label">In je potje</string>
+    <string name="widget_amount">€ 45,00</string>
+    <string name="widget_change">▲ € 5,00</string>
+    <string name="widget_word">Goed bezig</string>
+    <string name="widget_text">Nog € 155,00 voor Nieuwe fiets</string>
+    <string name="widget_open">Tik om je potje te zien</string>
     <color name="ground">#EEF8F7</color>
     <style name="App" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/ground</item>
         <item name="android:colorAccent">#10B981</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="WidgetText">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:shadowColor">#59000000</item>
+        <item name="android:shadowRadius">4</item>
+        <item name="android:shadowDy">1</item>
     </style>
 </resources>

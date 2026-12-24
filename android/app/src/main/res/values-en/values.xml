@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small">Piggy bank, small</string>
+    <string name="widget_large">Piggy bank, large</string>
+    <string name="widget_about">See how much is in your piggy bank on your home screen.</string>
+    <string name="widget_label">Piggy bank</string>
+    <string name="widget_amount">€45.00</string>
+    <string name="widget_change">▲ €5.00</string>
+    <string name="widget_word">Doing well</string>
+    <string name="widget_text">€155.00 to go for New bike</string>
+    <string name="widget_open">Tap to see your piggy bank</string>
+</resources>

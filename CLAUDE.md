@@ -22,3 +22,8 @@ Praat Nederlands met de eigenaar en leg dingen eenvoudig uit.
 
 - `sync/worker.js` draait bij Cloudflare als `knorrie-sync` (D1-database `knorrie-sync`, limiet `LIMIET` 60 per minuut). Wijzig je het bestand, zet het daar dan ook neer; GitHub doet dat niet vanzelf.
 - Test met een lokale opslagplek of een eigen testcode en ruim die daarna op. Raak bewaarde gegevens van anderen niet aan.
+
+## Widgets
+
+- `updateWidget()` in `index.html` stuurt kant-en-klare teksten naar `PotWidget.java`, dat ze tekent. In de layouts mogen alleen onderdelen die `RemoteViews` kent (dus geen `Space` of `View`).
+- Verandert Knorries uiterlijk, vernieuw dan ook `res/drawable-nodpi/pig_*.webp`.
