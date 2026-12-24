@@ -1479,6 +1479,16 @@
       border-color: var(--accent-border) !important;
       color: var(--accent-text) !important;
     }
+    .goal-plan { margin-top: 4px; font-size: 0.76rem; font-weight: 700; color: var(--text-primary); text-align: left; }
+    .goal-more { margin-left: 6px; font-size: 0.72rem; font-weight: 800; opacity: 0.75; }
+    .goal-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; max-height: 52vh; overflow-y: auto; }
+    .goal-list .goal-box { display: block; width: 100%; margin: 0; flex-shrink: 0; }
+    .goal-extra { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .goal-extra:empty { display: none; }
+    .pig-santa { display: none; }
+    .pig-rig.is-xmas .pig-santa { display: block; }
+    .pig-rig.is-xmas .pig-crown, .show-pig .is-xmas .pig-crown { display: none; }
+    .fireworks { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
     .inline-error {
       color: var(--danger-text);
       font-size: 0.82rem;
@@ -2430,6 +2440,7 @@
     .app-version { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
     .app-version[hidden] { display: none; }
     .field-pair { display: flex; flex-direction: column; gap: 12px; }
+    .settings-group[hidden], .field-pair[hidden] { display: none; }   /* anders wint display: flex */
 
     /* =========================================================
        Telefoon staand: het hele hoofdscherm past boven de menubalk
@@ -2959,6 +2970,13 @@
                   <g id="pigArmL"><rect x="45" y="130" width="25" height="40" rx="12.5" fill="url(#pgLimb)" stroke="#fff" stroke-opacity=".4" stroke-width="1.2"/><path class="pg-hoof" d="M45.5 158H69.500C69 166 64 170 57.5 170S46 166 45.5 158Z"/></g>
                   <g id="pigArmR"><rect x="190" y="130" width="25" height="40" rx="12.5" fill="url(#pgLimb)" stroke="#fff" stroke-opacity=".4" stroke-width="1.2"/><path class="pg-hoof" d="M190.5 158H214.500C214 166 209 170 202.5 170S191 166 190.5 158Z"/></g>
 
+                  <!-- Kerstmuts, in december -->
+                  <g class="pig-santa">
+                    <path d="M150 48C152 20 172 6 192 10C210 14 218 28 220 46C208 36 200 34 196 46Q174 56 150 48Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M148 46Q173 58 200 44" stroke="#f8fafc" stroke-width="11" stroke-linecap="round" fill="none"/>
+                    <circle cx="220" cy="49" r="8.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+                  </g>
+
                   <!-- Kroon -->
                   <g id="pigCrown"><g class="pig-crown" stroke="#b45309" stroke-linejoin="round"><path d="M160 47L153 20L167 32L176 11L187 31L202 19L196 47Q178 54 160 47Z" fill="url(#pgCrown)" stroke-width="1.6"/><path d="M160 41Q178 48 197 41" stroke-width="1.5" fill="none"/><g stroke="none"><circle cx="153" cy="19" r="3" fill="#fde68a"/><circle cx="176" cy="10" r="3.6" fill="#f472b6"/><circle cx="202" cy="18" r="3" fill="#fde68a"/><circle cx="178" cy="38" r="3.4" fill="#38bdf8"/></g></g></g>
                 </g></g>
@@ -2999,6 +3017,7 @@
             <span id="goalCurrentText">€ 0,00 gespaard</span>
             <span id="goalRemainText">Nog € 0,00 te gaan</span>
           </div>
+          <div class="goal-plan" id="goalPlanText" hidden></div>
         </button>
       </div>
 
@@ -3190,6 +3209,29 @@
         </div>
       </div>
 
+      <div class="settings-group" id="reminderGroup" hidden>
+        <div class="group-title" id="reminderTitle">Herinnering</div>
+        <div class="glass-card" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="setting-row">
+            <div class="setting-info">
+              <h3 id="remindToggleTitle">Melding op zakgelddag</h3>
+              <p id="remindToggleDesc">Knorrie herinnert je elke week even aan sparen.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="remindToggle" /><span class="switch-track"></span></label>
+          </div>
+          <div class="field-pair" id="remindFields" hidden>
+            <div class="field-stack">
+              <label class="field-label" for="remindDay" id="remindDayLabel">Dag</label>
+              <select class="text-input" id="remindDay"></select>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="remindTime" id="remindTimeLabel">Tijd</label>
+              <input type="time" class="text-input" id="remindTime" />
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="settings-group">
         <div class="group-title" id="groupDataTitle">Gegevens</div>
         <div class="glass-card" style="display:flex;flex-direction:column;gap:8px;padding:12px 14px;">
@@ -3351,6 +3393,19 @@
     </div>
   </div>
 
+  <!-- Alle spaardoelen -->
+  <div class="modal-overlay" id="goalsModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="goalsModalTitle">Mijn spaardoelen</h2>
+        <button type="button" class="icon-btn" id="closeGoalsModalBtn" data-liquid-btn aria-label="Sluit">✕</button>
+      </div>
+      <p id="goalsModalHint" style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">Je geld vult eerst het bovenste doel, de rest gaat naar het volgende.</p>
+      <div class="goal-list" id="goalList"></div>
+      <button type="button" class="cta-btn cta-in" id="goalsAddBtn" data-liquid-btn style="width:100%;">+ Nieuw doel</button>
+    </div>
+  </div>
+
   <!-- Set / Edit Savings Goal Modal -->
   <div class="modal-overlay" id="goalModal" role="dialog" aria-modal="true">
     <div class="modal-sheet" id="goalModalSheet">
@@ -3366,7 +3421,12 @@
         <label class="field-label" for="goalModalAmountInput" id="goalModalAmountLabel">Doelbedrag (€)</label>
         <input type="text" inputmode="decimal" class="text-input" id="goalModalAmountInput" placeholder="Bijv. 100,00" />
       </div>
+      <div class="field-stack" style="margin-bottom:8px;">
+        <label class="field-label" for="goalModalDateInput" id="goalModalDateLabel">Wanneer wil je het hebben? (mag leeg)</label>
+        <input type="date" class="text-input" id="goalModalDateInput" />
+      </div>
       <div class="inline-error" id="goalModalError"></div>
+      <div class="goal-extra"><button type="button" class="btn-pill" id="goalModalFirstBtn" data-liquid-btn hidden>Eerst hiervoor sparen</button><button type="button" class="btn-pill" id="goalModalMoreBtn" data-liquid-btn hidden>+ Nog een doel</button></div>
       <div style="display:flex;gap:10px;">
         <button type="button" class="btn-pill danger" id="goalModalRemoveBtn" data-liquid-btn style="display:none;align-items:center;justify-content:center;flex-shrink:0;">Verwijderen</button>
         <button type="button" class="cta-btn cta-in" id="goalModalSaveBtn" data-liquid-btn style="flex:1;">Opslaan</button>
@@ -3410,6 +3470,11 @@
           goalEnabled: false,
           goalName: 'Spaardoel',
           goalAmountCents: 10000,
+          goalDate: '',
+          moreGoals: [],
+          remindOn: false,
+          remindDay: 6,
+          remindTime: '10:00',
           quickAmountsCents: [5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000],
         },
         lastSyncedAt: null,
@@ -4994,12 +5059,18 @@
           else if (oldPct < 50 && newPct >= 50) milestone = 50;
         }
 
+        const reached = type === 'in' ? goalsNow(bal).filter((g) => g.id !== 'main' && g.need === 0 && g.have > 0 && goalsNow(oldBal).some((o) => o.id === g.id && o.need > 0)) : [];
+
         newTxId = tx.id;
         renderAll();
         newTxId = null;
         floatDelta(type, amountCents);
         triggerPigReaction(type, amountCents, milestone);
         if (galaxyTimer && milestone === 100) planGalaxyShow(4600);   // eerst je spaardoel vieren
+        if (reached.length) {
+          setTimeout(() => showSpeech(detectLang() === 'en'
+            ? `You have enough for ${reached[0].name} too! 🎉` : `Je hebt nu ook genoeg voor ${reached[0].name}! 🎉`, 4400), milestone ? 4600 : 900);
+        }
         showToast(type === 'in' ? t('toastAdded', formatCents(amountCents)) : t('toastRemoved', formatCents(amountCents)), tx.id);
         return true;
       }
@@ -5744,6 +5815,15 @@
         const activePigName = (state && state.settings && state.settings.pigName ? state.settings.pigName.trim() : '') || 'Knorrie';
         setTxt('headerTitle', activePigName);
         setTxt('heroGoalBtnLabel', lang === 'en' ? 'Goal' : 'Spaardoel');
+        const say = (nl, en) => (lang === 'en' ? en : nl);
+        setTxt('goalsModalTitle', say('Mijn spaardoelen', 'My goals'));
+        setTxt('goalsModalHint', say('Je geld vult eerst het bovenste doel, de rest gaat naar het volgende.', 'Your money fills the top goal first, the rest goes to the next.'));
+        setTxt('goalsAddBtn', say('+ Nieuw doel', '+ New goal'));
+        setTxt('reminderTitle', say('Herinnering', 'Reminder'));
+        setTxt('remindToggleTitle', say('Melding op zakgelddag', 'Pocket money reminder'));
+        setTxt('remindToggleDesc', say('Knorrie herinnert je elke week even aan sparen.', 'Knorrie reminds you to save every week.'));
+        setTxt('remindDayLabel', say('Dag', 'Day'));
+        setTxt('remindTimeLabel', say('Tijd', 'Time'));
         const heroGoalBtnEl = document.getElementById('heroGoalBtn');
         if (heroGoalBtnEl) {
           heroGoalBtnEl.setAttribute('aria-label', lang === 'en' ? 'Set savings goal' : 'Spaardoel instellen');
@@ -6263,6 +6343,125 @@
         `;
       }
 
+      /* ============================
+         Spaardoelen en weekplan
+         Het eerste doel staat in goalName/goalAmountCents/goalDate, de rest in moreGoals.
+         Het saldo vult de doelen op volgorde, zodat hetzelfde geld niet twee keer telt.
+         ============================ */
+      const isDay = (v) => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v);
+      function extraGoals() {
+        const list = Array.isArray(state.settings.moreGoals) ? state.settings.moreGoals : [];
+        return list.filter((g) => g && typeof g.id === 'string' && Number.isFinite(g.cents) && g.cents > 0)
+          .map((g) => ({ id: g.id, name: String(g.name || '').slice(0, 32), cents: g.cents, date: isDay(g.date) ? g.date : '' }));
+      }
+      function goalsNow(bal) {
+        const s = state.settings;
+        if (!s.goalEnabled || !(s.goalAmountCents > 0)) return [];
+        let rest = Math.max(0, bal);
+        let upTo = 0;
+        return [{ id: 'main', name: (s.goalName || 'Spaardoel').trim(), cents: s.goalAmountCents, date: isDay(s.goalDate) ? s.goalDate : '' }]
+          .concat(extraGoals()).map((g) => {
+            const have = Math.min(rest, g.cents);
+            rest -= have;
+            upTo += g.cents;
+            return { ...g, have, need: Math.max(0, upTo - bal), pct: Math.min(100, Math.floor((have / g.cents) * 100)) };
+          });
+      }
+      function planText(goal) {
+        if (!goal.date || goal.need <= 0) return '';
+        const en = detectLang() === 'en';
+        const [y, m, d] = goal.date.split('-').map(Number);
+        const today = new Date();
+        const days = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
+        if (days < 0) return en ? 'That date has passed, pick a new one' : 'Die datum is voorbij, kies een nieuwe';
+        const money = (c) => (balanceHidden ? '€ ••••' : formatCents(c));
+        const when = new Date(y, m - 1, d).toLocaleDateString(en ? 'en-GB' : 'nl-NL',
+          y === today.getFullYear() ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long', year: 'numeric' });
+        if (days === 0) return en ? `Today is the day: ${money(goal.need)} to go` : `Vandaag is de dag: nog ${money(goal.need)}`;
+        if (days <= 7) return en ? `${money(goal.need)} to go before ${when}` : `Nog ${money(goal.need)} vóór ${when}`;
+        const per = money(Math.ceil(goal.need / Math.ceil(days / 7)));
+        return en ? `${per} a week and you have it by ${when}` : `${per} per week, dan heb je het op ${when}`;
+      }
+
+      let editingGoal = 'main';   // 'main', 'new' of het id van een extra doel
+      function renderGoalList() {
+        const list = document.getElementById('goalList');
+        if (!list || !document.getElementById('goalsModal').classList.contains('open')) return;
+        const en = detectLang() === 'en';
+        list.innerHTML = '';
+        goalsNow(getBalanceCents()).forEach((g) => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'goal-box';
+          row.innerHTML = '<div class="goal-head"><span></span><span class="goal-pct"></span></div><div class="goal-track"><div class="goal-fill"></div></div><div class="goal-foot"><span></span><span></span></div><div class="goal-plan"></div>';
+          const [name, pct] = row.querySelectorAll('.goal-head span');
+          const [have, left] = row.querySelectorAll('.goal-foot span');
+          name.textContent = `🎯 ${g.name}`;
+          pct.textContent = `${g.pct}%`;
+          row.querySelector('.goal-fill').style.width = `${g.pct}%`;
+          have.textContent = balanceHidden ? '€ ••••' : (en ? `${formatCents(g.have)} of ${formatCents(g.cents)}` : `${formatCents(g.have)} van ${formatCents(g.cents)}`);
+          left.textContent = g.have >= g.cents ? t('goalReached') : '';
+          const plan = row.querySelector('.goal-plan');
+          plan.textContent = planText(g);
+          plan.hidden = !plan.textContent;
+          row.addEventListener('click', () => { closeAllModals(); openGoalModal(g.id); });
+          list.appendChild(row);
+        });
+      }
+      function openGoalsModal() {
+        closeAllModals();
+        document.getElementById('goalsModal').classList.add('open');
+        renderGoalList();
+      }
+
+      /* ============================
+         Herinnering op zakgelddag (alleen in de app: een website kan niets inplannen)
+         ============================ */
+      let reminderSent = '';
+      function updateReminder(ask) {
+        if (!window.KnorrieApp || !window.KnorrieApp.reminder) return;
+        const s = state.settings;
+        const en = detectLang() === 'en';
+        const pig = (s.pigName || '').trim() || 'Knorrie';
+        const [hour, minute] = String(s.remindTime || '10:00').split(':').map(Number);
+        const data = JSON.stringify({
+          on: Boolean(s.remindOn), day: Number(s.remindDay) || 0, hour: hour || 0, minute: minute || 0,
+          title: en ? 'Pocket money day! 🐷' : 'Het is zakgelddag! 🐷',
+          text: en ? `Drop something in ${pig}.` : `Stop je iets in ${pig}?`,
+        });
+        if (data === reminderSent && !ask) return;
+        reminderSent = data;
+        try { window.KnorrieApp.reminder(data, Boolean(ask)); } catch {}
+      }
+      function renderReminder() {
+        const group = document.getElementById('reminderGroup');
+        if (!group || !window.KnorrieApp || !window.KnorrieApp.reminder) return;
+        group.hidden = false;
+        const en = detectLang() === 'en';
+        const s = state.settings;
+        const day = document.getElementById('remindDay');
+        if (day.dataset.lang !== String(en)) {
+          day.dataset.lang = String(en);
+          const names = en ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+            : ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'];
+          day.innerHTML = [1, 2, 3, 4, 5, 6, 0].map((i) => `<option value="${i}">${names[i]}</option>`).join('');
+        }
+        day.value = String(s.remindDay);
+        document.getElementById('remindToggle').checked = Boolean(s.remindOn);
+        document.getElementById('remindFields').hidden = !s.remindOn;
+        const time = document.getElementById('remindTime');
+        if (document.activeElement !== time) time.value = s.remindTime;
+        updateReminder(false);
+      }
+      // Android 13 en nieuwer vraagt eerst of meldingen mogen; dit is het antwoord
+      window.knorrieReminder = (allowed) => {
+        if (allowed || !state.settings.remindOn) return;
+        state.settings.remindOn = false;
+        saveState();
+        renderAll();
+        showToast(detectLang() === 'en' ? 'Allow notifications for Knorrie in your phone settings' : 'Zet meldingen voor Knorrie aan in je telefooninstellingen');
+      };
+
       // Wat er op de widget van de Android-app staat; de app tekent hem
       let widgetSent = '';
       function updateWidget() {
@@ -6306,6 +6505,7 @@
         updateWidget();
         const goalBtn = document.getElementById('goalCardBtn');
         if (!goalBtn) return;
+        renderGoalList();
         const enabled = Boolean(state.settings.goalEnabled && state.settings.goalAmountCents > 0);
         goalBtn.style.display = enabled ? 'block' : 'none';
         if (!enabled) return;
@@ -6320,7 +6520,21 @@
         const fillEl = document.getElementById('goalFill');
         const curEl = document.getElementById('goalCurrentText');
         const remEl = document.getElementById('goalRemainText');
-        if (nameEl) nameEl.textContent = `🎯 ${goalName}`;
+        if (nameEl) {
+          nameEl.textContent = `🎯 ${goalName}`;
+          const extra = extraGoals().length;
+          if (extra) {
+            const tag = document.createElement('span');
+            tag.className = 'goal-more';
+            tag.textContent = `+${extra} ›`;
+            nameEl.appendChild(tag);
+          }
+        }
+        const planEl = document.getElementById('goalPlanText');
+        if (planEl) {
+          planEl.textContent = planText(goalsNow(bal)[0]);
+          planEl.hidden = !planEl.textContent;
+        }
         if (pctEl) pctEl.textContent = `${pct}%`;
         if (fillEl) fillEl.style.width = `${pct}%`;
         if (curEl) curEl.textContent = balanceHidden ? '€ ••••' : t('savedText', formatCents(bal));
@@ -6392,6 +6606,7 @@
         }
         if (eyeBtn) eyeBtn.setAttribute('aria-pressed', String(balanceHidden));
         renderGoalCard(bal);
+        renderReminder();
         const heroGoalBtnEl = document.getElementById('heroGoalBtn');
         if (heroGoalBtnEl) {
           heroGoalBtnEl.classList.toggle('is-active', Boolean(state.settings.goalEnabled && state.settings.goalAmountCents > 0));
@@ -6534,9 +6749,14 @@
 
       on('headerSettingsBtn', 'click', () => switchScreen('settings'));
       on('goOverviewBtn', 'click', () => switchScreen('overview'));
-      on('goalCardBtn', 'click', openGoalModal);   // meteen aan te passen, zonder omweg via Instellingen
+      // Met één doel meteen aanpassen, met meer doelen eerst de lijst
+      on('goalCardBtn', 'click', () => (extraGoals().length ? openGoalsModal() : openGoalModal('main')));
 
-      function openGoalModal() {
+      function openGoalModal(which) {
+        const s = state.settings;
+        editingGoal = typeof which === 'string' ? which : 'main';
+        let extra = extraGoals().find((g) => g.id === editingGoal);
+        if (!extra && editingGoal !== 'new') editingGoal = 'main';
         const isEn = detectLang() === 'en';
         const curSym = getCurrencySymbol();
         const curCode = detectCurrency();
@@ -6550,31 +6770,42 @@
         const removeBtn = document.getElementById('goalModalRemoveBtn');
         const saveBtn = document.getElementById('goalModalSaveBtn');
 
-        if (titleEl) titleEl.textContent = isEn ? 'Set savings goal' : 'Spaardoel instellen';
+        if (titleEl) titleEl.textContent = editingGoal === 'new' ? (isEn ? 'New goal' : 'Nieuw doel') : (isEn ? 'Set savings goal' : 'Spaardoel instellen');
         if (nameLbl) nameLbl.textContent = isEn ? 'What are you saving for?' : 'Waar spaar je voor?';
+        const savedName = (s.goalName || '').trim();
+        const goal = editingGoal === 'new' ? { name: '', cents: 0, date: '' }
+          : extra || {
+            name: s.goalEnabled || (savedName !== 'Spaardoel' && savedName !== 'Savings goal') ? savedName : '',
+            cents: s.goalAmountCents, date: isDay(s.goalDate) ? s.goalDate : '',
+          };
         if (nameInp) {
           nameInp.placeholder = isEn ? 'e.g. New bike' : 'Bijv. Nieuwe fiets';
-          const savedName = (state.settings.goalName || '').trim();
-          nameInp.value = state.settings.goalEnabled
-            ? savedName
-            : (savedName && savedName !== 'Spaardoel' && savedName !== 'Savings goal' ? savedName : '');
+          nameInp.value = goal.name;
         }
         if (amtLbl) amtLbl.textContent = isEn ? `Target amount (${curCode})` : `Doelbedrag (${curSym})`;
         if (amtInp) {
           amtInp.placeholder = isEn ? 'e.g. 100.00' : 'Bijv. 100,00';
-          amtInp.value = state.settings.goalAmountCents > 0
-            ? (state.settings.goalAmountCents / 100).toFixed(2).replace('.', ',')
-            : '';
+          amtInp.value = goal.cents > 0 ? (goal.cents / 100).toFixed(2).replace('.', ',') : '';
         }
+        document.getElementById('goalModalDateLabel').textContent = isEn ? 'When do you want it? (optional)' : 'Wanneer wil je het hebben? (mag leeg)';
+        document.getElementById('goalModalDateInput').value = goal.date;
         if (errEl) errEl.textContent = '';
+        const exists = editingGoal !== 'new' && Boolean(s.goalEnabled);
         if (removeBtn) {
           removeBtn.textContent = isEn ? 'Remove' : 'Verwijderen';
-          removeBtn.style.display = state.settings.goalEnabled ? 'inline-flex' : 'none';
+          removeBtn.style.display = exists ? 'inline-flex' : 'none';
         }
+        const first = document.getElementById('goalModalFirstBtn');
+        first.textContent = isEn ? 'Save for this first' : 'Eerst hiervoor sparen';
+        first.hidden = !(exists && extra);
+        const more = document.getElementById('goalModalMoreBtn');
+        more.textContent = isEn ? '+ Another goal' : '+ Nog een doel';
+        more.hidden = !exists;
         if (saveBtn) saveBtn.textContent = isEn ? 'Save' : 'Opslaan';
 
         if (modal) modal.classList.add('open');
-        if (nameInp) setTimeout(() => nameInp.focus(), 120);
+        if (nameInp && editingGoal !== 'main') setTimeout(() => nameInp.focus(), 120);
+        else if (nameInp && !exists) setTimeout(() => nameInp.focus(), 120);
       }
 
       function saveGoalFromModal() {
@@ -6602,28 +6833,80 @@
         const rawName = (nameInp ? nameInp.value : '').trim();
         const goalName = rawName || (isEn ? 'Savings goal' : 'Spaardoel');
 
-        state.settings.goalName = goalName;
-        state.settings.goalAmountCents = cents;
-        state.settings.goalEnabled = true;
+        const dateValue = document.getElementById('goalModalDateInput').value;
+        const date = isDay(dateValue) ? dateValue : '';
+        if (editingGoal === 'main' || !state.settings.goalEnabled) {
+          state.settings.goalName = goalName;
+          state.settings.goalAmountCents = cents;
+          state.settings.goalDate = date;
+          state.settings.goalEnabled = true;
+        } else {
+          const list = extraGoals();
+          const at = list.findIndex((g) => g.id === editingGoal);
+          const goal = { id: at < 0 ? `g${Date.now()}` : editingGoal, name: goalName, cents, date };
+          if (at < 0) list.push(goal); else list[at] = goal;
+          state.settings.moreGoals = list;
+        }
         saveState();
         renderAll();
         closeAllModals();
 
         showToast(isEn ? `Goal "${goalName}" saved!` : `Spaardoel "${goalName}" opgeslagen!`);
+        const mine = goalsNow(getBalanceCents()).filter((g) => g.name === goalName && g.cents === cents).pop();
+        const plan = mine ? planText(mine) : '';
         showSpeech(
-          isEn
+          plan || (isEn
             ? `Goal set: "${goalName}" (${formatCents(cents)}). Let's save!`
-            : `Spaardoel ingesteld: "${goalName}" (${formatCents(cents)}). Succes met sparen!`,
-          4200
+            : `Spaardoel ingesteld: "${goalName}" (${formatCents(cents)}). Succes met sparen!`),
+          plan ? 5200 : 4200
         );
       }
 
-      on('heroGoalBtn', 'click', openGoalModal);
+      on('heroGoalBtn', 'click', () => openGoalModal('main'));
+      on('closeGoalsModalBtn', 'click', closeAllModals);
+      on('goalsAddBtn', 'click', () => { closeAllModals(); openGoalModal('new'); });
+      on('goalModalMoreBtn', 'click', () => { closeAllModals(); openGoalModal('new'); });
+      // Dit doel naar voren: het oude eerste doel schuift erachter
+      on('goalModalFirstBtn', 'click', () => {
+        const s = state.settings;
+        const list = extraGoals();
+        const at = list.findIndex((g) => g.id === editingGoal);
+        if (at < 0) return;
+        const [goal] = list.splice(at, 1);
+        list.unshift({ id: `g${Date.now()}`, name: s.goalName, cents: s.goalAmountCents, date: s.goalDate });
+        Object.assign(s, { goalName: goal.name, goalAmountCents: goal.cents, goalDate: goal.date, moreGoals: list });
+        saveState();
+        renderAll();
+        openGoalsModal();
+      });
+      on('remindToggle', 'change', (e) => {
+        state.settings.remindOn = e.target.checked;
+        saveState();
+        renderAll();
+        updateReminder(e.target.checked);
+      });
+      on('remindDay', 'change', (e) => {
+        state.settings.remindDay = Number(e.target.value);
+        saveState();
+        updateReminder(false);
+      });
+      on('remindTime', 'change', (e) => {
+        if (!e.target.value) return;
+        state.settings.remindTime = e.target.value;
+        saveState();
+        updateReminder(false);
+      });
       on('closeGoalModalBtn', 'click', closeAllModals);
       on('goalModalSaveBtn', 'click', saveGoalFromModal);
       on('goalModalRemoveBtn', 'click', () => {
         const isEn = detectLang() === 'en';
-        state.settings.goalEnabled = false;
+        const s = state.settings;
+        const list = extraGoals();
+        if (editingGoal !== 'main') s.moreGoals = list.filter((g) => g.id !== editingGoal);
+        else if (list.length) {
+          const [next] = list.splice(0, 1);
+          Object.assign(s, { goalName: next.name, goalAmountCents: next.cents, goalDate: next.date, moreGoals: list });
+        } else Object.assign(s, { goalEnabled: false, goalDate: '' });
         saveState();
         renderAll();
         closeAllModals();
@@ -7061,7 +7344,7 @@
         const SERVER = 'https://knorrie-sync.plonqi.workers.dev/v1/';
         const LINK_KEY = 'spaarvarken_sync_v1';
         // Thema, geluid en andere voorkeuren blijven per toestel
-        const SHARED = ['pigName', 'userName', 'goalEnabled', 'goalName', 'goalAmountCents', 'currency', 'quickAmountsCents', 'galaxyUnlocked'];
+        const SHARED = ['pigName', 'userName', 'goalEnabled', 'goalName', 'goalAmountCents', 'goalDate', 'moreGoals', 'currency', 'quickAmountsCents', 'galaxyUnlocked'];
         const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
         const say = (nl, en) => (detectLang() === 'en' ? en : nl);
         let link = null;       // { code, id, key, base, at }; base is de stand van de vorige keer
@@ -7159,7 +7442,8 @@
           tx.sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0));
           const set = {};
           SHARED.forEach((k) => {
-            const known = base ? base.set[k] : DEFAULT_STATE.settings[k];
+            // Kende het toestel dit gegeven de vorige keer nog niet, dan telt de beginwaarde
+            const known = base && base.set[k] !== undefined ? base.set[k] : DEFAULT_STATE.settings[k];
             const changedHere = base ? !same(here.set[k], known) : same(there.set[k], known);
             set[k] = changedHere || there.set[k] === undefined ? here.set[k] : there.set[k];
           });
@@ -7759,6 +8043,68 @@
         PigRig.jump(260);
       });
 
+      // Feestdagen: een kerstmuts in december, vuurwerk op oudejaarsdag en nieuwjaarsdag
+      const season = () => {
+        const d = new Date();
+        const m = d.getMonth();
+        const day = d.getDate();
+        if ((m === 11 && day === 31) || (m === 0 && day === 1)) return 'newyear';
+        return m === 11 ? 'xmas' : '';
+      };
+      const dress = () => PigRig.rig.classList.toggle('is-xmas', season() === 'xmas');
+      dress();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) { dress(); fireworks(); } });
+
+      let sky = null;
+      function fireworks() {
+        if (sky || season() !== 'newyear' || calm()) return;
+        sky = document.createElement('canvas');
+        sky.className = 'fireworks';
+        sky.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(sky);
+        const g = sky.getContext('2d');
+        const colors = ['#f472b6', '#fbbf24', '#38bdf8', '#4ade80', '#c084fc', '#fb7185'];
+        let bits = [];
+        let next = 0;
+        let last = performance.now();
+        const frame = (now) => {
+          if (season() !== 'newyear') { sky.remove(); sky = null; return; }
+          const step = Math.min(0.05, (now - last) / 1000);
+          last = now;
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          if (sky.width !== w || sky.height !== h) { sky.width = w; sky.height = h; }
+          g.clearRect(0, 0, w, h);
+          const home = document.getElementById('screen-home');
+          const quiet = document.querySelector('.modal-overlay.open') || (home && !home.classList.contains('active'));
+          if (now > next && !quiet) {
+            next = now + 700 + Math.random() * 900;
+            const x = w * (0.12 + Math.random() * 0.76);
+            const y = h * (0.08 + Math.random() * 0.32);
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 34; i++) {
+              const a = (i / 34) * Math.PI * 2;
+              const v = 60 + Math.random() * 90;
+              bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, color });
+            }
+          }
+          bits = bits.filter((b) => (b.age += step) < 1.4);
+          bits.forEach((b) => {
+            b.vy += 70 * step;
+            b.x += b.vx * step;
+            b.y += b.vy * step;
+            g.globalAlpha = 1 - b.age / 1.4;
+            g.fillStyle = b.color;
+            g.beginPath();
+            g.arc(b.x, b.y, 2.6, 0, Math.PI * 2);
+            g.fill();
+          });
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      }
+      fireworks();
+
       // Knorrie ploft bij het opstarten het scherm in
       PigRig.drop();
 
@@ -7794,7 +8140,13 @@
           `Hé, daar ben je${namePart}! 🐽 Tijd om je spaarpot te laten groeien!`,
           `Een dikke knor voor jou${namePart}! 🎉 Fijn dat je weer langskomt!`
         ];
-        const greeting = greetings[Math.floor(Math.random() * greetings.length)];
+        const today = new Date();
+        const holiday = season() === 'newyear'
+          ? (today.getMonth() === 0 ? (isEn ? `Happy new year${namePart}! 🎆` : `Gelukkig nieuwjaar${namePart}! 🎆`)
+            : (isEn ? `Happy New Year's Eve${namePart}! 🎆` : `Fijne oudjaarsdag${namePart}! 🎆`))
+          : today.getMonth() === 11 && today.getDate() >= 24 && today.getDate() <= 26
+            ? (isEn ? `Merry Christmas${namePart}! 🎄` : `Fijne kerstdagen${namePart}! 🎄`) : '';
+        const greeting = holiday || greetings[Math.floor(Math.random() * greetings.length)];
         showSpeech(greeting, 4400);
         spawnSparkles();
         PigRig.expr('happy', 1900);
@@ -7831,7 +8183,7 @@
       on('helloGoalBtn', 'click', () => {
         endHello();
         startHelloCheer();   // tot het venster dichtgaat
-        openGoalModal();
+        openGoalModal('main');
       });
     })();
 

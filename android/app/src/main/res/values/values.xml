@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Knorrie</string>
+    <string name="reminder_channel">Zakgelddag</string>
     <string name="widget_small">Potje, klein</string>
     <string name="widget_large">Potje, groot</string>
     <string name="widget_about">Zie op je startscherm hoeveel er in je potje zit.</string>

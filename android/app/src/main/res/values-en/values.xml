@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="reminder_channel">Pocket money day</string>
     <string name="widget_small">Piggy bank, small</string>
     <string name="widget_large">Piggy bank, large</string>
     <string name="widget_about">See how much is in your piggy bank on your home screen.</string>

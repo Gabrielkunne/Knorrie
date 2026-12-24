@@ -28,3 +28,9 @@ Praat Nederlands met de eigenaar en leg dingen eenvoudig uit.
 - `updateWidget()` in `index.html` stuurt kant-en-klare teksten naar `PotWidget.java`, dat ze tekent. In de layouts mogen alleen onderdelen die `RemoteViews` kent (dus geen `Space` of `View`).
 - Verandert Knorries uiterlijk, vernieuw dan ook `res/drawable-nodpi/pig_*.webp`.
 - Wazig is een ongedocumenteerde Samsung-truc: `widgetStyle` en `widgetSize` in `res/xml/widget_*.xml`, en een effen half doorzichtige kleur op `@android:id/background` (geen ronde vorm, One UI rondt zelf af). Kleuren staan in `values/` en `values-night/widget_colors.xml`.
+
+## Spaardoelen, herinnering, feestdagen
+
+- Het eerste doel staat in `goalName`, `goalAmountCents`, `goalDate`; de rest in `moreGoals`. Nieuwe gedeelde instellingen ook in `SHARED` (synchroniseren) zetten.
+- De melding staat in `Reminder.java` (exacte wekker, anders schuift Android hem dagen; per toestel, alleen in de app).
+- De kerstmuts staat in `index.html` (`.pig-santa`) en voor de widgets in `drawable-nodpi/santa.webp`.

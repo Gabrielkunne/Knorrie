@@ -13,6 +13,14 @@ he begins sad and poor but the more money you put in him the happier he gets. Hi
 
 De app werkt ook zonder internet. Met wifi of mobiel internet zoekt hij naar een nieuwe versie en haalt die op; installeren bevestig je zelf. Je spaargeld staat alleen op je telefoon, behalve als je zelf synchroniseren aanzet.
 
+## Spaardoelen
+
+Je kunt meer doelen tegelijk hebben. Je saldo vult eerst het bovenste doel, de rest gaat naar het volgende. Geef je een datum op, dan zegt Knorrie hoeveel je per week moet sparen.
+
+## Herinnering en feestdagen
+
+In de app kun je een wekelijkse melding aanzetten op je zakgelddag. In december draagt Knorrie een kerstmuts, en op oudejaarsdag en nieuwjaarsdag is er vuurwerk.
+
 ## Widgets
 
 Zet je potje op je startscherm: kies in de app **Instellingen → Widget**, of houd je startscherm ingedrukt en kies **Widgets → Knorrie**. Er is een kleine en een grote. Ze volgen de lichte of donkere stand van je telefoon en zijn op Samsung wazig; op andere telefoons schemert de achtergrond erdoorheen. Staat je saldo verborgen, dan verbergt de widget het ook.

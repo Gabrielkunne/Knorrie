@@ -8,10 +8,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
 import android.graphics.Typeface;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -21,6 +25,8 @@ import android.widget.RemoteViews;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import java.util.Calendar;
 
 /** Het potje op het startscherm. De teksten komen kant-en-klaar van de pagina (updateWidget in index.html). */
 public abstract class PotWidget extends AppWidgetProvider {
@@ -86,7 +92,8 @@ public abstract class PotWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.amount, amount);
         if (large) {
             String change = d.optString("change");
-            v.setImageViewResource(R.id.pig, pig);
+            if (december()) v.setImageViewBitmap(R.id.pig, hatted(c, pig));
+            else v.setImageViewResource(R.id.pig, pig);
             v.setTextViewText(R.id.change, change);
             // Naast het varken en de randen blijft dit over; liever geen pijltje dan een klein bedrag
             float room = (width > 0 ? width : 320) - 124;
@@ -110,6 +117,29 @@ public abstract class PotWidget extends AppWidgetProvider {
                 new Intent(c, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         m.updateAppWidget(id, v);
+    }
+
+    /** In december (tot oudjaarsdag) draagt Knorrie een kerstmuts, net als in de app. */
+    private static boolean december() {
+        Calendar now = Calendar.getInstance();
+        return now.get(Calendar.MONTH) == Calendar.DECEMBER && now.get(Calendar.DAY_OF_MONTH) < 31;
+    }
+
+    private static Bitmap hatted(Context c, int pig) {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inMutable = true;
+        o.inScaled = false;
+        Bitmap b = BitmapFactory.decodeResource(c.getResources(), pig, o);
+        Canvas canvas = new Canvas(b);
+        float x = b.getWidth() / 234f; // de tekening is 234 bij 210
+        float y = b.getHeight() / 210f;
+        Paint wipe = new Paint();
+        wipe.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        canvas.drawRect(122 * x, 0, 182 * x, 13 * y, wipe); // de punten van de kroon, boven de muts uit
+        Drawable hat = c.getDrawable(R.drawable.santa);
+        hat.setBounds(0, 0, b.getWidth(), b.getHeight());
+        hat.draw(canvas);
+        return b;
     }
 
     /** Breedte van een tekst in dp, met wat speling voor andere lettertypes. */
@@ -138,7 +168,7 @@ public abstract class PotWidget extends AppWidgetProvider {
         float half = size / 2f;
         float w = size * (goal < 0 ? .96f : .62f); // de tekening is 234 bij 210
         float h = w * 210 / 234;
-        Drawable d = c.getDrawable(pig);
+        Drawable d = december() ? new BitmapDrawable(c.getResources(), hatted(c, pig)) : c.getDrawable(pig);
         d.setBounds(Math.round(half - w / 2), Math.round(half - h / 2), Math.round(half + w / 2), Math.round(half + h / 2));
         d.draw(canvas);
         if (goal >= 0) {

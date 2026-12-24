@@ -1,10 +1,13 @@
 package io.github.plonqi.knorrie;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.NotificationManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
@@ -146,6 +149,25 @@ public final class MainActivity extends Activity {
         super.onDestroy();
     }
 
+    private void askNotifications() {
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+        } else {
+            sendNotifications(getSystemService(NotificationManager.class).areNotificationsEnabled());
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        // Leeg betekent dat de vraag is afgebroken; dan verandert er niets
+        if (request == 1 && results.length > 0) sendNotifications(results[0] == PackageManager.PERMISSION_GRANTED);
+    }
+
+    private void sendNotifications(boolean allowed) {
+        web.evaluateJavascript("window.knorrieReminder&&knorrieReminder(" + allowed + ")", null);
+    }
+
     /** De pagina beslist: venster sluiten, terug naar Knorrie of vragen of je weg wilt. */
     @Override
     @SuppressWarnings("deprecation")
@@ -181,6 +203,13 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public boolean addWidget(boolean large) {
             return PotWidget.pin(MainActivity.this, large);
+        }
+
+        /** De herinnering op zakgelddag. ask: de gebruiker zet hem nu aan, dus zo nodig toestemming vragen. */
+        @JavascriptInterface
+        public void reminder(String data, boolean ask) {
+            boolean on = Reminder.set(MainActivity.this, data);
+            if (on && ask) runOnUiThread(MainActivity.this::askNotifications);
         }
 
         @JavascriptInterface
