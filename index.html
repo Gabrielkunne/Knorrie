@@ -2230,6 +2230,76 @@
     @media (pointer: coarse) {
       body:has(input:is([type="text"], [type="search"]):focus) .bottom-nav-wrap { display: none; }
     }
+
+    .field-pair { display: flex; flex-direction: column; gap: 12px; }
+
+    /* =========================================================
+       Telefoon staand: het hele hoofdscherm past boven de menubalk
+       ========================================================= */
+    @media (max-width: 599px) and (min-height: 521px) {
+      .app-shell { gap: 12px; padding-top: calc(env(safe-area-inset-top, 0px) + 10px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); }
+      .screen { gap: 12px; }
+      :root .brand-dot { width: 40px; height: 40px; }
+      .brand-dot svg { width: 100%; height: 100%; }
+      .glass-card { padding: 14px; }
+
+      /* Knorrie groeit mee met de hoogte van het scherm */
+      .hero-stage { padding: 60px 14px 14px; }
+      .hero-stage:has(.hero-goal-btn.is-active) { padding-top: 14px; }
+      .hero-goal-btn.is-active { display: none; }   /* de doelbalk zelf opent het doel al */
+      .pig-arena { height: clamp(184px, 25dvh, 310px); padding-top: 0; margin-bottom: 4px; }
+      .piggy-btn { width: auto; height: clamp(146px, calc(25dvh - 38px), 266px); aspect-ratio: 252 / 213; }
+      .balance-hint.has-tx { display: none; }
+      .goal-box { margin-top: 10px; padding: 10px 14px; }
+      .goal-head { margin-bottom: 6px; }
+
+      .action-grid { gap: 10px; }
+      .cta-btn { padding: 13px 12px; border-radius: 20px; }
+      .quick-header { margin-bottom: 10px; }
+      .chips-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px 8px; }
+      .amount-chip { padding: 10px 2px; min-height: 44px; border-radius: 15px; font-size: clamp(0.78rem, 3.7vw, 0.9rem); letter-spacing: -0.02em; white-space: nowrap; }
+      .quick-calc-slot { min-width: 0; padding: 4px 6px; border-radius: 15px; }
+
+      /* Lijsten: meer regels in beeld */
+      .tx-list { gap: 6px; }
+      .tx-item { padding: 7px 10px; gap: 10px; border-radius: 15px; }
+      .tx-icon { width: 34px; height: 34px; border-radius: 11px; font-size: 1rem; }
+      .tx-sub { margin-top: 0; }
+
+      /* Overzicht */
+      .stats-grid { gap: 8px; }
+      .stat-card { padding: 9px 14px; border-radius: 17px; }
+      .stat-label { margin-bottom: 1px; }
+      .chart-wrap { height: 146px; }
+
+      /* Instellingen: korte velden naast elkaar, knoppen over de volle breedte */
+      .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+      #goalFieldsWrap { flex-direction: row !important; align-items: flex-end; }
+      #goalFieldsWrap > * { flex: 1; min-width: 0; }
+      .text-input, .search-input { padding: 10px 12px; }
+      .motion-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      #screen-settings .btn-row > .btn-pill { flex: 1 1 auto; justify-content: center; text-align: center; }
+      #screen-settings .btn-row > #installAppBtn { flex: none; }
+    }
+
+    /* Telefoon liggend (alleen de website): Knorrie links, knoppen rechts */
+    @media (orientation: landscape) and (max-height: 520px) and (min-width: 600px) {
+      .app-shell { max-width: 1080px; }
+      #screen-home.active { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; align-items: start; }
+      #screen-home > .hero-stage { grid-column: 1; grid-row: 1 / span 3; padding: 12px 14px; }
+      #screen-home > :not(.hero-stage) { grid-column: 2; }
+      .hero-goal-btn.is-active, .balance-hint.has-tx { display: none; }
+      .pig-arena { height: 158px; padding-top: 0; margin-bottom: 2px; }
+      .piggy-btn { width: auto; height: 132px; aspect-ratio: 252 / 213; }
+      .goal-box { margin-top: 6px; padding: 8px 12px; }
+      .glass-card { padding: 12px 14px; }
+      .cta-btn { padding: 11px 12px; }
+      .quick-header { margin-bottom: 8px; }
+      .chips-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .amount-chip { padding: 9px 2px; min-height: 44px; font-size: 0.86rem; white-space: nowrap; }
+      .quick-calc-slot { min-width: 0; padding: 4px 6px; }
+      #screen-overview .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -2506,6 +2576,7 @@
       <div class="settings-group">
         <div class="group-title" id="groupPigTitle">Spaarvarken &amp; Spaardoel</div>
         <div class="glass-card" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="field-pair">
           <div class="field-stack">
             <label class="field-label" for="pigNameInput" id="pigNameFieldLabel">Naam van je spaarvarken</label>
             <input type="text" class="text-input" id="pigNameInput" maxlength="24" placeholder="Knorrie" />
@@ -2513,6 +2584,7 @@
           <div class="field-stack">
             <label class="field-label" for="userNameInput" id="userNameFieldLabel">Jouw naam (optioneel)</label>
             <input type="text" class="text-input" id="userNameInput" maxlength="24" placeholder="Bijv. Sam" />
+          </div>
           </div>
           <div class="setting-row">
             <div class="setting-info">
@@ -4982,6 +5054,7 @@
           hintEl.textContent = state.transactions.length
             ? t('movementsSaved', state.transactions.length)
             : t('firstCoinHint', pigName);
+          hintEl.classList.toggle('has-tx', state.transactions.length > 0);
         }
         if (eyeBtn) eyeBtn.setAttribute('aria-pressed', String(balanceHidden));
         renderGoalCard(bal);
@@ -5126,7 +5199,7 @@
 
       on('headerSettingsBtn', 'click', () => switchScreen('settings'));
       on('goOverviewBtn', 'click', () => switchScreen('overview'));
-      on('goalCardBtn', 'click', () => switchScreen('settings'));
+      on('goalCardBtn', 'click', openGoalModal);   // meteen aan te passen, zonder omweg via Instellingen
 
       function openGoalModal() {
         const isEn = detectLang() === 'en';
