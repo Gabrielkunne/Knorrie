@@ -30,6 +30,7 @@ import java.util.Locale;
 public final class MainActivity extends Activity {
     private WebView web;
     private SharedPreferences store;
+    private Updater updater;
     private int top, bottom;
     private static long lastCrash;
 
@@ -38,6 +39,10 @@ public final class MainActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         store = getSharedPreferences("knorrie", MODE_PRIVATE);
+
+        updater = new Updater(this, state -> runOnUiThread(() -> {
+            if (!isDestroyed()) web.evaluateJavascript("window.knorrieUpdate&&knorrieUpdate('" + state + "')", null);
+        }));
 
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.ground));
@@ -124,6 +129,7 @@ public final class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        updater.onResume();
     }
 
     @Override
@@ -134,6 +140,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        updater.close();
         ((FrameLayout) web.getParent()).removeView(web);
         web.destroy();
         super.onDestroy();
@@ -184,7 +191,23 @@ public final class MainActivity extends Activity {
             }
         }
 
-        /** Downloadt de nieuwe versie via de browser; het adres staat vast. */
+        /** Haalt de nieuwe versie op; de pagina krijgt antwoord via knorrieUpdate. */
+        @JavascriptInterface
+        public void download(int versionCode) {
+            runOnUiThread(() -> updater.download(versionCode));
+        }
+
+        @JavascriptInterface
+        public boolean canInstall() {
+            return updater.allowed();
+        }
+
+        @JavascriptInterface
+        public void install() {
+            runOnUiThread(() -> updater.install());
+        }
+
+        /** Reserve als het ophalen in de app niet lukt: via de browser; het adres staat vast. */
         @JavascriptInterface
         public void update() {
             runOnUiThread(() -> {

@@ -11,7 +11,7 @@ he begins sad and poor but the more money you put in him the happier he gets. Hi
 1. Open [`Knorrie.apk`](https://plonqi.github.io/Knorrie/Knorrie.apk) op je telefoon (Android 8 of nieuwer).
 2. Tik op het gedownloade bestand en sta installeren uit deze bron toe.
 
-De app werkt ook zonder internet. Met wifi of mobiel internet kijkt hij alleen of er een nieuwe versie is. Je spaargeld staat alleen op je telefoon.
+De app werkt ook zonder internet. Met wifi of mobiel internet zoekt hij alleen naar een nieuwe versie en haalt die op; installeren bevestig je zelf. Je spaargeld staat alleen op je telefoon.
 
 Gebruikte je Knorrie al op de website? Kies daar **Instellingen → Kopieer sync-code** en in de app **Instellingen → Plak sync-code**.
 

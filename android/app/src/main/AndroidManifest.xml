@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Alleen om te kijken of er een nieuwe versie is; het spaargeld blijft op de telefoon -->
+    <!-- Alleen om nieuwe versies te zoeken en op te halen; het spaargeld blijft op de telefoon -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Eigen updates installeren; Android vraagt de gebruiker altijd om bevestiging -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <application

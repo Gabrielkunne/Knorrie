@@ -6013,7 +6013,40 @@
         if (app && app.version) {
           let lastCheck = 0;
           let skipped = 0;
-          let shown = 0;
+          let ready = 0;       // versie die is opgehaald en klaarstaat
+          let found = null;    // nieuwste versie volgens de website
+          const offer = () => showUpdate(
+            L(`Knorrie ${found.versionName} is opgehaald. Je spaargeld blijft staan. Knorrie sluit na het bijwerken; open hem daarna weer.`,
+              `Knorrie ${found.versionName} has been downloaded. Your savings stay safe. Knorrie closes after updating; just open it again.`) +
+              (app.canInstall() ? '' : L(' De eerste keer vraagt Android om toestemming: zet het schuifje bij Knorrie aan.',
+                ' The first time, Android asks for permission: turn on the switch for Knorrie.')),
+            L('Installeren', 'Install'),
+            () => app.install(),
+            () => { skipped = found.versionCode; }
+          );
+          // Antwoorden van Updater.java
+          window.knorrieUpdate = (state) => {
+            if (!found) return;
+            if (state === 'ready') {
+              ready = found.versionCode;
+              offer();
+            } else if (state === 'failed') {
+              showUpdate(
+                L(`Knorrie ${found.versionName} staat klaar, maar ophalen of installeren lukte niet. Probeer het via de browser en kies "Bijwerken".`,
+                  `Knorrie ${found.versionName} is available, but updating did not work. Try it in the browser and choose "Update".`),
+                L('Downloaden', 'Download'),
+                () => app.update(),
+                () => { skipped = found.versionCode; }
+              );
+            } else if (state === 'denied') {
+              showToast(L('Zonder toestemming kan Knorrie niet bijwerken.', 'Knorrie cannot update without permission.'));
+              offer();
+            } else if (state === 'cancelled') {
+              document.querySelector('.pwa-toast')?.remove();
+              skipped = found.versionCode;   // niet blijven vragen; de knop bij Instellingen werkt nog
+              showToast(L('Bijwerken kan later via Instellingen.', 'You can update later in Settings.'));
+            }
+          };
           // Kijkt bij het openen, bij elke terugkeer in de app en elk kwartier. "asked" is een tik op de knop bij Instellingen.
           const checkApp = async (asked) => {
             if (!asked && Date.now() - lastCheck < 30000) return;
@@ -6027,16 +6060,11 @@
                 if (asked) showToast(L('Je hebt de nieuwste versie.', 'You have the latest version.'));
                 return;
               }
-              const open = shown === latest.versionCode && document.querySelector('.pwa-toast');
-              if (open || (!asked && latest.versionCode === skipped)) return;
-              shown = latest.versionCode;
-              showUpdate(
-                L(`Knorrie ${latest.versionName} staat klaar. Kies na het downloaden "Bijwerken", dan blijft je spaargeld staan.`,
-                  `Knorrie ${latest.versionName} is ready. Choose "Update" after downloading to keep your savings.`),
-                L('Downloaden', 'Download'),
-                () => app.update(),
-                () => { skipped = latest.versionCode; }
-              );
+              if (!asked && latest.versionCode === skipped) return;
+              if (document.querySelector('.pwa-toast') && ready === latest.versionCode) return;
+              found = latest;
+              if (asked) showToast(L('Nieuwe versie gevonden. Even ophalen…', 'New version found. Downloading…'));
+              app.download(latest.versionCode);   // antwoord komt binnen bij knorrieUpdate
             } catch {
               lastCheck = before;   // geen internet: zodra er weer verbinding is opnieuw
               if (asked) showToast(L('Zoeken lukt niet. Heb je internet?', 'Could not check. Are you online?'));
