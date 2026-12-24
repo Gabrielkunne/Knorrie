@@ -13,6 +13,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.View;
@@ -70,9 +71,11 @@ public abstract class PotWidget extends AppWidgetProvider {
         int width = size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
 
         RemoteViews v = new RemoteViews(c.getPackageName(), large ? R.layout.widget_large : R.layout.widget_small);
-        // Net als de widgets van Samsung: niet hoger dan nodig, met lucht erboven en eronder
-        int air = Math.max(0, Math.round((height - (large ? 210 : 84)) / 2f * dp));
-        v.setViewPadding(R.id.root, 0, air, 0, air);
+        // Samsung maakt alleen wazig achter een effen kleur en rondt de hoeken dan zelf af. De kleur
+        // gaat als verwijzing mee, zodat het startscherm zelf licht of donker kiest.
+        if (Build.VERSION.SDK_INT >= 35 && "samsung".equalsIgnoreCase(Build.MANUFACTURER)) { // One UI 7 en nieuwer
+            v.setInt(android.R.id.background, "setBackgroundResource", R.color.widget_ground);
+        }
 
         String label = d.optString("label", c.getString(R.string.widget_label));
         String amount = d.optString("amount", "🐷");
@@ -102,8 +105,8 @@ public abstract class PotWidget extends AppWidgetProvider {
             v.setImageViewBitmap(R.id.pig, ring(c, pig, goal, Math.round(62 * dp)));
             v.setViewVisibility(R.id.pig, width > 0 && width < 130 ? View.GONE : View.VISIBLE);
         }
-        v.setContentDescription(R.id.root, d.optString("name", c.getString(R.string.app_name)) + ". " + label + ": " + amount + ". " + text);
-        v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(c, 0,
+        v.setContentDescription(android.R.id.background, d.optString("name", c.getString(R.string.app_name)) + ". " + label + ": " + amount + ". " + text);
+        v.setOnClickPendingIntent(android.R.id.background, PendingIntent.getActivity(c, 0,
                 new Intent(c, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         m.updateAppWidget(id, v);
@@ -144,7 +147,7 @@ public abstract class PotWidget extends AppWidgetProvider {
             Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(line);
-            p.setColor(0x4DFFFFFF);
+            p.setColor(0x66808898); // grijs: goed op licht en op donker
             canvas.drawOval(r, p);
             p.setStrokeCap(Paint.Cap.ROUND);
             p.setColor(goal >= 100 ? 0xFF4ADE80 : 0xFF3B82FF);

@@ -15,7 +15,7 @@ De app werkt ook zonder internet. Met wifi of mobiel internet zoekt hij naar een
 
 ## Widgets
 
-Zet je potje op je startscherm: kies in de app **Instellingen → Widget**, of houd je startscherm ingedrukt en kies **Widgets → Knorrie**. Er is een kleine en een grote. Staat je saldo verborgen, dan verbergt de widget het ook.
+Zet je potje op je startscherm: kies in de app **Instellingen → Widget**, of houd je startscherm ingedrukt en kies **Widgets → Knorrie**. Er is een kleine en een grote. Ze volgen de lichte of donkere stand van je telefoon en zijn op Samsung wazig; op andere telefoons schemert de achtergrond erdoorheen. Staat je saldo verborgen, dan verbergt de widget het ook.
 
 ## Synchroniseren
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Doorschijnend, zodat de achtergrond van de telefoon erdoorheen schemert -->
+<!-- Half doorzichtig: Samsung maakt wat erachter zit wazig, andere startschermen laten het doorschemeren -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient android:angle="0" android:startColor="#C02E0D5A" android:endColor="#C0332C6E" />
+    <solid android:color="@color/widget_ground" />
     <corners android:radius="60dp" />
 </shape>

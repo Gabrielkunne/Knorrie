@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Half doorzichtig: Samsung maakt wat erachter zit wazig, andere startschermen laten het doorschemeren -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient android:angle="315" android:startColor="#C8180A5C" android:centerColor="#C04B2C96" android:endColor="#C81560BE" />
+    <solid android:color="@color/widget_ground" />
     <corners android:radius="28dp" />
 </shape>

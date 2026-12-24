@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lichte stand; values-night heeft de donkere. Android kiest zelf, ook als je later wisselt. -->
+<resources>
+    <color name="widget_ground">#80FFFFFF</color>
+    <color name="widget_text">#E6000000</color>
+    <color name="widget_shadow">#00000000</color>
+</resources>
