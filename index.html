@@ -3196,7 +3196,7 @@
           <div class="field-stack" style="gap:4px;">
             <label class="field-label" for="personalCodeInput" id="personalCodeLabel" style="font-size:0.75rem;">Persoonlijke code om te synchroniseren</label>
             <div style="display:flex;gap:6px;align-items:center;">
-              <input type="text" class="text-input" id="personalCodeInput" maxlength="64" placeholder="Minstens 10 tekens" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1;min-width:0;padding:8px 12px;font-size:0.84rem;border-radius:12px;" />
+              <input type="text" class="text-input" id="personalCodeInput" maxlength="64" placeholder="Minstens 5 tekens" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1;min-width:0;padding:8px 12px;font-size:0.84rem;border-radius:12px;" />
               <button type="button" class="btn-pill primary" id="syncNowBtn" data-liquid-btn style="padding:8px 12px;font-size:0.78rem;flex-shrink:0;margin-left:6px;">Synchroniseer</button>
             </div>
             <p id="syncStatus" role="status" style="margin:4px 0 0;font-size:0.74rem;line-height:1.4;color:var(--text-secondary);"></p>
@@ -7182,12 +7182,12 @@
             const old = localStorage.getItem(PERSONAL_VAULT_PREFIX + code);
             if (old && !state.transactions.length) applyLoadedState(JSON.parse(old));
           } catch {}
-          if (code.length < 10) {
-            showToast(say('Kies een code van minstens 10 tekens', 'Choose a code of at least 10 characters'));
+          if (code.length < 5) {
+            showToast(say('Kies een code van minstens 5 tekens', 'Choose a code of at least 5 characters'));
             return;
           }
           // Eén bekend woord met cijfers, alleen cijfers of steeds dezelfde tekens raadt iedereen
-          if (/^[\d\s.-]+$/.test(code) || new Set(code).size < 5 || /^(knorrie|spaarvarken|piggy ?bank|wachtwoord|password|welkom|welcome|qwerty\w*)[\d\s!.?-]*$/.test(code)) {
+          if (/^[\d\s.-]+$/.test(code) || new Set(code).size < 3 || /^(knorrie|spaarvarken|piggy ?bank|wachtwoord|password|welkom|welcome|qwerty\w*)[\d\s!.?-]*$/.test(code)) {
             showToast(say('Die code is te makkelijk te raden', 'That code is too easy to guess'));
             return;
           }
@@ -7234,7 +7234,7 @@
           const btn = document.getElementById('syncNowBtn');
           const busyNow = running || connecting;
           document.getElementById('personalCodeLabel').textContent = say('Persoonlijke code om te synchroniseren', 'Personal code for syncing');
-          input.placeholder = say('Minstens 10 tekens', 'At least 10 characters');
+          input.placeholder = say('Minstens 5 tekens', 'At least 5 characters');
           input.readOnly = Boolean(link) || connecting;
           if (link) input.value = link.code;
           btn.textContent = busyNow ? say('Bezig...', 'Syncing...') : say('Synchroniseer', 'Sync');
