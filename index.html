@@ -6085,6 +6085,15 @@
         openGoalModal();
       });
     })();
+
+    // Bezoekersstatistieken (Cloudflare Web Analytics), alleen op de website zelf en dus niet in de app.
+    // Telt bezoeken en laadtijden; namen, bedragen en spaardoelen gaan niet mee. De token is openbaar.
+    if (location.protocol === 'https:' && location.hostname === 'plonqi.github.io') {
+      const stats = document.createElement('script');
+      stats.type = 'module';
+      stats.src = 'https://static.cloudflareinsights.com/beacon.min.js?token=31cd40e26e5341d38c9eed9b45a03762';
+      document.head.appendChild(stats);
+    }
   </script>
 </body>
 </html>

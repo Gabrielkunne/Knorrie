@@ -15,6 +15,8 @@ De app werkt ook zonder internet. Met wifi of mobiel internet kijkt hij alleen o
 
 Gebruikte je Knorrie al op de website? Kies daar **Instellingen → Kopieer sync-code** en in de app **Instellingen → Plak sync-code**.
 
+De website telt bezoeken met Cloudflare Web Analytics. De app doet dat niet, en je spaargeld gaat nooit mee.
+
 ## De app bouwen
 
 De app staat in [`android/`](android) en gebruikt dezelfde `index.html` als de website. Verhoog bij elke nieuwe versie `versionCode` en `versionName` in `versie.json`, en daarna:
