@@ -21,6 +21,10 @@ Je kunt meer doelen tegelijk hebben. Je saldo vult eerst het bovenste doel, de r
 
 In de app kun je een wekelijkse melding aanzetten op je zakgelddag. In december draagt Knorrie een kerstmuts, en op oudejaarsdag en nieuwjaarsdag is er vuurwerk.
 
+## De app installeren
+
+Open je de site op een telefoon of tablet, dan vraagt een venster of je de app wilt. Kies je "Nee, later", dan komt de vraag terug als je de site opnieuw opent. Na "Ja, installeren" niet meer.
+
 ## Widgets
 
 Zet je potje op je startscherm: kies in de app **Instellingen → Widget**, of houd je startscherm ingedrukt en kies **Widgets → Knorrie**. Er is een kleine en een grote. Ze volgen de lichte of donkere stand van je telefoon en zijn op Samsung wazig; op andere telefoons schemert de achtergrond erdoorheen. Staat je saldo verborgen, dan verbergt de widget het ook.

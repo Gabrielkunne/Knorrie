@@ -3394,6 +3394,22 @@
     </div>
   </div>
 
+  <!-- Op de website: wil je de app? -->
+  <div class="modal-overlay" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="installModalTitle">Wil je de app installeren?</h2>
+        <button type="button" class="icon-btn" id="closeInstallModalBtn" data-liquid-btn aria-label="Sluit">✕</button>
+      </div>
+      <p id="installModalText" style="font-size:0.9rem;margin-bottom:8px;"></p>
+      <p id="installModalNote" style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;" hidden></p>
+      <div style="display:flex;gap:10px;margin-top:6px;">
+        <button type="button" class="btn-pill" id="installModalNoBtn" data-liquid-btn style="flex-shrink:0;">Nee, later</button>
+        <button type="button" class="cta-btn cta-in" id="installModalYesBtn" data-liquid-btn style="flex:1;">Ja, installeren</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Alle spaardoelen -->
   <div class="modal-overlay" id="goalsModal" role="dialog" aria-modal="true">
     <div class="modal-sheet">
@@ -7840,7 +7856,7 @@
         // De browser niet zelf de webversie laten aanbieden: de knop geeft de echte app
         window.addEventListener('beforeinstallprompt', (e) => e.preventDefault());
 
-        on('installAppBtn', 'click', () => {
+        const install = () => {
           if (isIOS) {
             showToast(L('Tik op Deel → Zet op beginscherm.', 'Tap Share → Add to Home Screen.'));
             return;
@@ -7852,7 +7868,39 @@
           a.click();
           a.remove();
           showToast(L('Knorrie wordt gedownload. Open daarna het bestand om te installeren.', 'Downloading Knorrie. Then open the file to install it.'));
-        });
+        };
+        on('installAppBtn', 'click', install);
+
+        // Bij het openen van de site vraagt een venster of je de app wilt. Alleen op een telefoon of tablet,
+        // niet in de app zelf. "Nee" geldt tot je de site weer opnieuw opent; na "Ja" vragen we niet meer.
+        const ASKED_KEY = 'spaarvarken_install_asked_v1';
+        let asked = false;
+        try { asked = Boolean(localStorage.getItem(ASKED_KEY) || sessionStorage.getItem(ASKED_KEY)); } catch {}
+        if (!window.KnorrieApp && !isStandalone() && !asked && (isIOS || /Android/i.test(navigator.userAgent))) {
+          const set = (id, text) => { document.getElementById(id).textContent = text; };
+          set('installModalTitle', L('Wil je de app installeren?', 'Do you want to install the app?'));
+          set('installModalText', isIOS
+            ? L('Zet Knorrie op je startscherm: tik op Deel en dan op "Zet op beginscherm".', 'Put Knorrie on your home screen: tap Share, then "Add to Home Screen".')
+            : L('Dan staat Knorrie op je telefoon, met widgets en een herinnering op zakgelddag.', 'Then Knorrie is on your phone, with widgets and a pocket money reminder.'));
+          // Wat in de browser gespaard is, staat niet vanzelf in de app
+          const note = document.getElementById('installModalNote');
+          note.hidden = isIOS || !state.transactions.length;
+          note.textContent = L('Je spaargeld uit de browser gaat niet vanzelf mee. Neem het mee met "Synchroniseer" bij Instellingen.',
+            'Your savings in the browser do not move by themselves. Take them along with "Sync" in Settings.');
+          set('installModalNoBtn', L('Nee, later', 'Not now'));
+          set('installModalYesBtn', isIOS ? L('Oké', 'OK') : L('Ja, installeren', 'Yes, install'));
+          document.getElementById('installModalNoBtn').hidden = isIOS;
+          try { sessionStorage.setItem(ASKED_KEY, '1'); } catch {}
+          on('closeInstallModalBtn', 'click', closeAllModals);
+          on('installModalNoBtn', 'click', closeAllModals);
+          on('installModalYesBtn', 'click', () => {
+            closeAllModals();
+            if (isIOS) return;
+            try { localStorage.setItem(ASKED_KEY, '1'); } catch {}
+            install();
+          });
+          document.getElementById('installModal').classList.add('open');
+        }
 
         function showUpdate(message, action, onAccept, onLater = () => {}, tip) {
           const old = document.querySelector('.pwa-toast');
@@ -8128,10 +8176,8 @@
           && state.transactions.length === 0 && !state.settings.goalEnabled;
         if (firstVisit) localStorage.setItem(WELCOME_SEEN_KEY, '1');
       } catch {}
-      if (firstVisit) startHelloCheer();
-
       // Knorrie begroet je elke keer op een vrolijke, wisselende manier bij het opstarten
-      setTimeout(() => {
+      const greet = () => {
         if (firstVisit) {
           introduceKnorrie();
           return;
@@ -8163,7 +8209,19 @@
         spawnSparkles();
         PigRig.expr('happy', 1900);
         PigRig.wave(1700);
-      }, 650);
+      };
+      const installAsk = document.getElementById('installModal');
+      if (installAsk.classList.contains('open')) {
+        const closed = new MutationObserver(() => {
+          if (installAsk.classList.contains('open')) return;
+          closed.disconnect();
+          setTimeout(greet, 350);
+        });
+        closed.observe(installAsk, { attributes: true, attributeFilter: ['class'] });
+      } else {
+        if (firstVisit) startHelloCheer();
+        setTimeout(greet, 650);
+      }
 
       function introduceKnorrie() {
         const isEn = detectLang() === 'en';
