@@ -2171,7 +2171,10 @@
     .toast-pig.gulp { animation: toastGulp 0.55s var(--spring); }
     @keyframes toastGulp { 25% { transform: translateY(3px) scale(1.2, 0.78); } 60% { transform: translateY(-5px) scale(0.92, 1.12); } }
     .toast #toastText { flex: 1; }
-    .welcome-pig { width: 190px; height: 160px; margin: 0 auto 10px; }
+    /* Antwoorden op Knorries kennismaking: onder hem, zodat niets hem bedekt */
+    .hello-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 4px 0 14px; animation: helloIn 0.45s var(--spring) backwards; }
+    .hello-choices[hidden] { display: none; }
+    @keyframes helloIn { from { opacity: 0; transform: translateY(12px) scale(0.9); } }
     @media (prefers-reduced-motion: reduce) {
       .goal-fill::after, .chart-halo, .pig-sheen { display: none; }
     }
@@ -2395,6 +2398,12 @@
               </g>
             </svg>
           </button>
+        </div>
+
+        <!-- Eerste bezoek: antwoorden op wat Knorrie vraagt -->
+        <div class="hello-choices" id="helloChoices" hidden>
+          <button type="button" class="btn-pill" id="helloLaterBtn" data-liquid-btn>Later</button>
+          <button type="button" class="btn-pill primary" id="helloGoalBtn" data-liquid-btn>Ja, kies een doel</button>
         </div>
 
         <div class="balance-label" id="pigNameLabel">Knorrie's saldo</div>
@@ -2763,44 +2772,6 @@
       <div style="display:flex;gap:10px;">
         <button type="button" class="btn-pill danger" id="goalModalRemoveBtn" data-liquid-btn style="display:none;align-items:center;justify-content:center;flex-shrink:0;">Verwijderen</button>
         <button type="button" class="cta-btn cta-in" id="goalModalSaveBtn" data-liquid-btn style="flex:1;">Opslaan</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Welcome / Goal Prompt Modal -->
-  <div class="modal-overlay" id="welcomeGoalModal" role="dialog" aria-modal="true">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <h2 id="welcomeModalTitle">Hoi! Ik ben Knorrie 🐷</h2>
-        <button type="button" class="icon-btn" id="closeWelcomeGoalBtn" data-liquid-btn aria-label="Sluit">✕</button>
-      </div>
-
-      <!-- Stap 1: Knorrie stelt zich eerst voor -->
-      <div id="welcomeStepIntro" style="text-align:center;">
-        <div class="welcome-pig" id="welcomePig" aria-hidden="true"></div>
-        <p id="welcomeModalDesc" style="font-size:0.95rem;color:var(--text-secondary);margin-bottom:18px;line-height:1.5;">
-          Leuk dat je er bent! Ik pas goed op al je centjes. Zullen we samen kijken waar jij voor wilt sparen?
-        </p>
-        <div class="action-grid">
-          <button type="button" class="btn-pill" id="skipWelcomeGoalBtn" data-liquid-btn>Later</button>
-          <button type="button" class="cta-btn cta-in" id="nextWelcomeStepBtn" data-liquid-btn>Volgende →</button>
-        </div>
-      </div>
-
-      <!-- Stap 2: Invullen waar je voor spaart -->
-      <div id="welcomeStepGoal" style="display:none;">
-        <div class="field-stack" style="margin-bottom:10px;">
-          <label class="field-label" for="welcomeGoalNameInput" id="welcomeGoalNameLabel">Waar spaar je voor?</label>
-          <input type="text" class="text-input" id="welcomeGoalNameInput" maxlength="32" placeholder="Bijv. Nieuwe fiets" />
-        </div>
-        <div class="field-stack" style="margin-bottom:14px;">
-          <label class="field-label" for="welcomeGoalAmountInput" id="welcomeGoalAmountLabel">Doelbedrag (€, optioneel)</label>
-          <input type="text" inputmode="decimal" class="text-input" id="welcomeGoalAmountInput" placeholder="Bijv. 100,00" />
-        </div>
-        <div class="action-grid">
-          <button type="button" class="btn-pill" id="backWelcomeStepBtn" data-liquid-btn>← Terug</button>
-          <button type="button" class="cta-btn cta-in" id="saveWelcomeGoalBtn" data-liquid-btn>Opslaan</button>
-        </div>
       </div>
     </div>
   </div>
@@ -4077,7 +4048,18 @@
         bubble.classList.add('show');
         PigRig.talk(text);
         clearTimeout(speechTimer);
-        speechTimer = setTimeout(() => bubble.classList.remove('show'), duration);
+        // Infinity: de ballon blijft staan tot Knorrie iets anders zegt
+        if (duration !== Infinity) speechTimer = setTimeout(() => bubble.classList.remove('show'), duration);
+      }
+
+      /** Knorries eerste vraag is beantwoord: knoppen weg, en de vraag zelf ook als die er nog staat. */
+      let helloQuestion = '';
+      function endHello() {
+        const choices = document.getElementById('helloChoices');
+        if (choices.hidden) return;
+        choices.hidden = true;
+        const bubble = document.getElementById('speechBubble');
+        if (bubble.textContent === helloQuestion) bubble.classList.remove('show');
       }
 
       function spawnSparkles(kinds = ['spark', 'heart'], count = 10, power = 1) {
@@ -4963,6 +4945,8 @@
 
         const bal = getBalanceCents();
         const pigName = (state.settings.pigName || 'Knorrie').trim() || 'Knorrie';
+        // Begonnen met sparen of een doel gekozen: Knorries eerste vraag is beantwoord
+        if (state.transactions.length || state.settings.goalEnabled) endHello();
 
         const pigLabelEl = document.getElementById('pigNameLabel');
         const balEl = document.getElementById('balanceDisplay');
@@ -5949,7 +5933,7 @@
         else window.addEventListener('load', registerSW);
       })();
 
-      // Kleine kopieën van Knorrie (welkomstvenster en melding), elk met eigen id's
+      // Kleine kopieën van Knorrie (voor in de melding), elk met eigen id's
       function clonePig(hostId, prefix) {
         const host = document.getElementById(hostId);
         if (!host) return;
@@ -5960,13 +5944,12 @@
           .replace(/data-expr="\w+"/g, 'data-expr="happy"');
         host.querySelector('.pig-pile').style.transform = 'translateY(18px)';
       }
-      clonePig('welcomePig', 'w_');
       clonePig('toastPig', 't_');
 
       // Knorrie ploft bij het opstarten het scherm in
       PigRig.drop();
 
-      // Eerste bezoek: het welkomstvenster openen in plaats van de gewone begroeting
+      // Eerste bezoek: Knorrie stelt zich zelf voor in plaats van de gewone begroeting
       const WELCOME_SEEN_KEY = 'spaarvarken_welcome_seen_v1';
       let firstVisit = false;
       try {
@@ -5978,10 +5961,7 @@
       // Knorrie begroet je elke keer op een vrolijke, wisselende manier bij het opstarten
       setTimeout(() => {
         if (firstVisit) {
-          const welcome = document.getElementById('welcomeGoalModal');
-          if (welcome) welcome.classList.add('open');
-          PigRig.expr('happy', 1600);
-          PigRig.wave(1400);
+          introduceKnorrie();
           return;
         }
         const isEn = detectLang() === 'en';
@@ -6007,44 +5987,38 @@
         PigRig.wave(1700);
       }, 650);
 
-      on('closeWelcomeGoalBtn', 'click', closeAllModals);
-      on('skipWelcomeGoalBtn', 'click', closeAllModals);
-      on('nextWelcomeStepBtn', 'click', () => {
-        const stepIntro = document.getElementById('welcomeStepIntro');
-        const stepGoal = document.getElementById('welcomeStepGoal');
-        const welcomeNameInp = document.getElementById('welcomeGoalNameInput');
-        if (stepIntro) stepIntro.style.display = 'none';
-        if (stepGoal) stepGoal.style.display = 'block';
-        if (welcomeNameInp) setTimeout(() => welcomeNameInp.focus(), 120);
-      });
-      on('backWelcomeStepBtn', 'click', () => {
-        const stepIntro = document.getElementById('welcomeStepIntro');
-        const stepGoal = document.getElementById('welcomeStepGoal');
-        if (stepGoal) stepGoal.style.display = 'none';
-        if (stepIntro) stepIntro.style.display = 'block';
-      });
-      on('saveWelcomeGoalBtn', 'click', () => {
+      function introduceKnorrie() {
         const isEn = detectLang() === 'en';
-        const goalName = (document.getElementById('welcomeGoalNameInput')?.value || '').trim();
-        const rawAmt = (document.getElementById('welcomeGoalAmountInput')?.value || '').trim();
-        const parsedCents = parseEuroToCents(rawAmt);
-        if (goalName) {
-          state.settings.goalName = goalName;
-          state.settings.goalEnabled = true;
-          if (!Number.isNaN(parsedCents)) {
-            state.settings.goalAmountCents = parsedCents;
-          }
-          saveState();
-          renderAll();
-          triggerPigReaction('pet', 0);
-          showSpeech(
-            isEn
-              ? `Awesome goal: "${goalName}"! Let's start saving! 🎯✨`
-              : `Gaaf doel: "${goalName}"! Laten we beginnen met sparen! 🎯✨`,
-            4200
-          );
-        }
-        closeAllModals();
+        const name = (state.settings.pigName || '').trim() || 'Knorrie';
+        showSpeech(isEn ? `Hi! I'm ${name} 🐷 So nice to meet you!` : `Hoi! Ik ben ${name} 🐷 Leuk dat je er bent!`, 4000);
+        spawnSparkles();
+        PigRig.expr('happy', 2400);
+        PigRig.wave(2200);
+        setTimeout(() => {
+          // Al zelf begonnen? Dan hoeft Knorrie niets meer te vragen
+          if (state.transactions.length || state.settings.goalEnabled || document.querySelector('.modal-overlay.open')) return;
+          document.getElementById('helloGoalBtn').textContent = isEn ? 'Yes, pick a goal' : 'Ja, kies een doel';
+          document.getElementById('helloChoices').hidden = false;
+          helloQuestion = isEn
+            ? 'I\'ll take good care of your coins. Shall we pick something to save for?'
+            : 'Ik pas goed op al je centjes. Zullen we iets kiezen om voor te sparen?';
+          showSpeech(helloQuestion, Infinity);
+          PigRig.expr('happy', 3500);
+          PigRig.jump(210);
+        }, 3600);
+      }
+      on('helloLaterBtn', 'click', () => {
+        endHello();
+        showSpeech(detectLang() === 'en'
+          ? 'No problem! Shall we start with your first coin? 🪙'
+          : 'Geen probleem! Beginnen we met je eerste muntje? 🪙', 4400);
+        PigRig.expr('happy', 1600);
+        PigRig.jump(260);
+      });
+      on('helloGoalBtn', 'click', () => {
+        endHello();
+        PigRig.expr('happy', 1600);
+        openGoalModal();
       });
     })();
   </script>
