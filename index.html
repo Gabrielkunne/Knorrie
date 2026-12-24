@@ -3661,7 +3661,7 @@
         let waving = 0;
         let lastActive = performance.now();
         let sleeping = false;
-        const GRAVITY = 1500;
+        const GRAVITY = 2200;
         const RANK = { broke: 0, low: 1, ok: 2, rich: 3, gold: 4 };
         const BASE_EXPR = { broke: 'sad', low: 'meh', ok: 'idle', rich: 'idle', gold: 'idle' };
         const EAR_DROOP = { broke: 34, low: 15, ok: 0, rich: -3, gold: -5 };
@@ -3755,7 +3755,8 @@
         }
 
         function loop(now) {
-          let dt = Math.min(0.05, (now - last) / 1000);
+          // Trage telefoon: de verstreken tijd inhalen, anders blijft Knorrie in slow motion in de lucht hangen
+          let dt = Math.min(0.25, (now - last) / 1000);
           last = now;
           let moving = false;
           while (dt > 0) { moving = step(Math.min(dt, 1 / 120)) || moving; dt -= 1 / 120; }
@@ -3779,6 +3780,7 @@
             Object.assign(jumpState, { air: false, queued: 0, y: 0, v: 0 });
             flip = 0;
           } else if (jumpState.air || jumpState.queued) return;
+          power *= 1.2;                       // even hoog als voorheen, maar vlotter weer op de grond
           S.squash.to = 0.14;                 // eerst even inzakken
           jumpState.queued = power;
           jumpState.at = performance.now() + 95;
@@ -3788,7 +3790,7 @@
         }
         function drop() {
           if (calm()) return;
-          jumpState.y = -150; jumpState.v = 0; jumpState.air = true;
+          jumpState.y = -150; jumpState.v = 200; jumpState.air = true;
           wake();
         }
 
