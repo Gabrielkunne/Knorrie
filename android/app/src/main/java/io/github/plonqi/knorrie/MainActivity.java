@@ -174,6 +174,16 @@ public final class MainActivity extends Activity {
             }
         }
 
+        /** Versie zoals de gebruiker hem ziet, bijvoorbeeld "1.8". */
+        @JavascriptInterface
+        public String versionName() {
+            try {
+                return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+                return ""; // kan niet: dit is de app zelf
+            }
+        }
+
         /** Downloadt de nieuwe versie via de browser; het adres staat vast. */
         @JavascriptInterface
         public void update() {

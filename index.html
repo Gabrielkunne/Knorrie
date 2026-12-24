@@ -2231,6 +2231,8 @@
       body:has(input:is([type="text"], [type="search"]):focus) .bottom-nav-wrap { display: none; }
     }
 
+    .app-version { text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .app-version[hidden] { display: none; }
     .field-pair { display: flex; flex-direction: column; gap: 12px; }
 
     /* =========================================================
@@ -2711,6 +2713,7 @@
           </div>
         </div>
       </div>
+      <p class="app-version" id="appVersion" hidden></p>
     </section>
   </main>
 
@@ -4522,6 +4525,13 @@
         setTxt('applySyncCodeBtn', isEn ? 'Restore data' : 'Gegevens herstellen');
         setTxt('clearTxBtn', isEn ? 'Clear all transactions' : 'Alle transacties wissen');
         setTxt('resetAppBtn', isEn ? 'Reset app' : 'App resetten');
+
+        // Alleen in de Android-app: de geïnstalleerde versie, onderaan Instellingen
+        const versionEl = document.getElementById('appVersion');
+        if (versionEl && window.KnorrieApp && window.KnorrieApp.versionName) {
+          versionEl.textContent = `Knorrie ${isEn ? 'version' : 'versie'} ${window.KnorrieApp.versionName()}`;
+          versionEl.hidden = false;
+        }
 
         const quickTitle = document.querySelector('.quick-title');
         if (quickTitle) quickTitle.textContent = t('quickTap');
