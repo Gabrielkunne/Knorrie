@@ -2625,7 +2625,7 @@
             <button type="button" class="btn-pill" id="resetAppBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">App resetten</button>
           </div>
           <div class="btn-row" style="gap:6px;padding-top:6px;border-top:1px solid var(--glass-border-subtle);align-items:center;justify-content:space-between;">
-            <span style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);" id="installAppLabel">Zet op je startscherm als app</span>
+            <span style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);" id="installAppLabel">Download de Android-app</span>
             <button type="button" class="btn-pill primary" id="installAppBtn" data-liquid-btn style="padding:7px 12px;font-size:0.76rem;">Installeer app</button>
           </div>
         </div>
@@ -5842,10 +5842,14 @@
         const installBtn = document.getElementById('installAppBtn');
         const installLabel = document.getElementById('installAppLabel');
         const installRow = installBtn ? installBtn.parentElement : null;
-        let deferredPrompt = null;
+        // Een APK werkt niet op iPhone en iPad (die laatste doet zich voor als Mac): daar blijft het beginscherm over
+        const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+          (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
         function refreshInstallUI() {
-          if (installLabel) installLabel.textContent = L('Zet op je startscherm als app', 'Add to your home screen as an app');
+          if (installLabel) installLabel.textContent = isIOS
+            ? L('Zet op je startscherm als app', 'Add to your home screen as an app')
+            : L('Download de Android-app', 'Download the Android app');
           if (installBtn) installBtn.textContent = L('Installeer app', 'Install app');
           if (installRow) installRow.style.display = isStandalone() ? 'none' : '';
         }
@@ -5855,28 +5859,21 @@
           attributeFilter: ['lang'],
         });
 
-        window.addEventListener('beforeinstallprompt', (e) => {
-          e.preventDefault();
-          deferredPrompt = e;
-        });
-        window.addEventListener('appinstalled', () => {
-          deferredPrompt = null;
-          if (installRow) installRow.style.display = 'none';
-          showToast(L('Spaarvarken is geïnstalleerd! 🎉', 'Spaarvarken is installed! 🎉'));
-        });
+        // De browser niet zelf de webversie laten aanbieden: de knop geeft de echte app
+        window.addEventListener('beforeinstallprompt', (e) => e.preventDefault());
 
-        on('installAppBtn', 'click', async () => {
-          if (deferredPrompt) {
-            const promptEvent = deferredPrompt;
-            deferredPrompt = null;
-            promptEvent.prompt();
-            await promptEvent.userChoice;
-          } else {
-            showToast(L(
-              'Op iPhone: tik op Deel → Zet op beginscherm. Op Android: menu → App installeren.',
-              'On iPhone: tap Share → Add to Home Screen. On Android: menu → Install app.'
-            ));
+        on('installAppBtn', 'click', () => {
+          if (isIOS) {
+            showToast(L('Tik op Deel → Zet op beginscherm.', 'Tap Share → Add to Home Screen.'));
+            return;
           }
+          const a = document.createElement('a');
+          a.href = 'Knorrie.apk';
+          a.download = 'Knorrie.apk';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast(L('Knorrie wordt gedownload. Open daarna het bestand om te installeren.', 'Downloading Knorrie. Then open the file to install it.'));
         });
 
         // Service worker (alleen via https of localhost)

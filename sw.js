@@ -1,6 +1,6 @@
 /* Spaarvarken service worker
    Verhoog VERSION bij elke release, dan krijgen gebruikers de update-melding. */
-const VERSION = 'v23';
+const VERSION = 'v24';
 const SHELL_CACHE = `spaarvarken-shell-${VERSION}`;
 const FONT_CACHE = 'spaarvarken-fonts-v1';
 
@@ -92,6 +92,9 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+
+  // De Android-app altijd vers downloaden, nooit een bewaarde oude versie
+  if (url.pathname.endsWith('.apk')) return;
 
   // Pagina's: eerst netwerk, offline terugvallen op de opgeslagen app
   if (request.mode === 'navigate') {
