@@ -2231,7 +2231,7 @@
       body:has(input:is([type="text"], [type="search"]):focus) .bottom-nav-wrap { display: none; }
     }
 
-    .app-version { text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .app-version { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
     .app-version[hidden] { display: none; }
     .field-pair { display: flex; flex-direction: column; gap: 12px; }
 
@@ -2713,7 +2713,10 @@
           </div>
         </div>
       </div>
-      <p class="app-version" id="appVersion" hidden></p>
+      <div class="app-version" id="appVersionBox" hidden>
+        <span id="appVersion"></span>
+        <button type="button" class="btn-pill" id="checkUpdateBtn" data-liquid-btn>Zoek naar update</button>
+      </div>
     </section>
   </main>
 
@@ -4530,7 +4533,8 @@
         const versionEl = document.getElementById('appVersion');
         if (versionEl && window.KnorrieApp && window.KnorrieApp.versionName) {
           versionEl.textContent = `Knorrie ${isEn ? 'version' : 'versie'} ${window.KnorrieApp.versionName()}`;
-          versionEl.hidden = false;
+          setTxt('checkUpdateBtn', isEn ? 'Check for update' : 'Zoek naar update');
+          document.getElementById('appVersionBox').hidden = false;
         }
 
         const quickTitle = document.querySelector('.quick-title');
@@ -6009,15 +6013,23 @@
         if (app && app.version) {
           let lastCheck = 0;
           let skipped = 0;
-          const checkApp = async () => {
-            if (document.hidden || Date.now() - lastCheck < 3600000) return;
+          let shown = 0;
+          // Kijkt bij het openen, bij elke terugkeer in de app en elk kwartier. "asked" is een tik op de knop bij Instellingen.
+          const checkApp = async (asked) => {
+            if (!asked && Date.now() - lastCheck < 30000) return;
             const before = lastCheck;
             lastCheck = Date.now();
             try {
-              const res = await fetch('https://plonqi.github.io/Knorrie/versie.json', { cache: 'no-store' });
+              const res = await fetch(`https://plonqi.github.io/Knorrie/versie.json?${lastCheck}`, { cache: 'no-store' });
               if (!res.ok) throw new Error(res.status);
               const latest = await res.json();
-              if (!(latest.versionCode > app.version()) || latest.versionCode === skipped) return;
+              if (!(latest.versionCode > app.version())) {
+                if (asked) showToast(L('Je hebt de nieuwste versie.', 'You have the latest version.'));
+                return;
+              }
+              const open = shown === latest.versionCode && document.querySelector('.pwa-toast');
+              if (open || (!asked && latest.versionCode === skipped)) return;
+              shown = latest.versionCode;
               showUpdate(
                 L(`Knorrie ${latest.versionName} staat klaar. Kies na het downloaden "Bijwerken", dan blijft je spaargeld staan.`,
                   `Knorrie ${latest.versionName} is ready. Choose "Update" after downloading to keep your savings.`),
@@ -6027,11 +6039,14 @@
               );
             } catch {
               lastCheck = before;   // geen internet: zodra er weer verbinding is opnieuw
+              if (asked) showToast(L('Zoeken lukt niet. Heb je internet?', 'Could not check. Are you online?'));
             }
           };
+          on('checkUpdateBtn', 'click', () => checkApp(true));
           checkApp();
-          window.addEventListener('online', checkApp);
-          document.addEventListener('visibilitychange', checkApp);
+          window.addEventListener('online', () => checkApp());
+          document.addEventListener('visibilitychange', () => { if (!document.hidden) checkApp(); });
+          setInterval(() => { if (!document.hidden) checkApp(); }, 900000);
           return;
         }
 
