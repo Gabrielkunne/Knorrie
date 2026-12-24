@@ -5,7 +5,7 @@ Praat Nederlands met de eigenaar en leg dingen eenvoudig uit.
 ## Werkwijze
 
 1. Maak en test de wijziging eerst lokaal. Zet nooit iets live waarvan een test mislukt.
-2. Zet de wijziging daarna zonder te vragen in `main`. Alles in `main` staat meteen live op de website. De eigenaar heeft hier toestemming voor gegeven; dit geldt alleen voor wat de eigenaar heeft gevraagd.
+2. Zet de wijziging daarna altijd gelijk in `main`, zonder eerst te vragen, ook als er een voorbeeld bij hoort (dat geef je erbij). Alles in `main` staat meteen live op de website. De eigenaar heeft hier toestemming voor gegeven; dit geldt alleen voor wat de eigenaar heeft gevraagd.
 3. Controleer na het pushen of de website, `versie.json` en `Knorrie.apk` live gelijk zijn aan de repository, en vertel kort wat er is veranderd. Geef bij zichtbare wijzigingen ook een artefact om de wijziging uit te proberen; wacht daarvoor niet met live zetten. Het voorbeeld mag geen echt spaargeld raken.
 4. Werk direct in `main` en maak geen nieuwe branches op GitHub.
 
