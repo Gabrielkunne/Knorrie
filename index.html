@@ -1489,6 +1489,7 @@
     .pig-rig.is-xmas .pig-santa { display: block; }
     .pig-rig.is-xmas .pig-crown, .show-pig .is-xmas .pig-crown { display: none; }
     .fireworks { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+    .pwa-toast .update-tip { margin-top: 6px; font-weight: 700; }
     .inline-error {
       color: var(--danger-text);
       font-size: 0.82rem;
@@ -7853,7 +7854,7 @@
           showToast(L('Knorrie wordt gedownload. Open daarna het bestand om te installeren.', 'Downloading Knorrie. Then open the file to install it.'));
         });
 
-        function showUpdate(message, action, onAccept, onLater = () => {}) {
+        function showUpdate(message, action, onAccept, onLater = () => {}, tip) {
           const old = document.querySelector('.pwa-toast');
           if (old) old.remove();
           const el = document.createElement('div');
@@ -7866,6 +7867,12 @@
           const text = document.createElement('p');
           text.textContent = message;
           body.append(title, text);
+          if (tip) {
+            const hint = document.createElement('p');
+            hint.className = 'update-tip';
+            hint.textContent = tip;
+            body.append(hint);
+          }
 
           const row = document.createElement('div');
           row.className = 'btn-row';
@@ -7897,6 +7904,9 @@
           let skipped = 0;
           let ready = 0;       // versie die is opgehaald en klaarstaat
           let found = null;    // nieuwste versie volgens de website
+          // Samsung houdt met "Automatische blokkering" apps van buiten de winkel tegen
+          const blockTip = () => L('💡 Samsung? Zet eerst "Automatische blokkering" uit (Instellingen → Beveiliging en privacy). Zet hem na het bijwerken weer aan.',
+            '💡 Samsung? First turn off "Auto Blocker" (Settings → Security and privacy). Turn it on again after updating.');
           const offer = () => showUpdate(
             L(`Knorrie ${found.versionName} is opgehaald. Je spaargeld blijft staan. Knorrie sluit na het bijwerken; open hem daarna weer.`,
               `Knorrie ${found.versionName} has been downloaded. Your savings stay safe. Knorrie closes after updating; just open it again.`) +
@@ -7904,7 +7914,8 @@
                 ' The first time, Android asks for permission: turn on the switch for Knorrie.')),
             L('Installeren', 'Install'),
             () => app.install(),
-            () => { skipped = found.versionCode; }
+            () => { skipped = found.versionCode; },
+            blockTip()
           );
           // Antwoorden van Updater.java
           window.knorrieUpdate = (state) => {
@@ -7918,7 +7929,8 @@
                   `Knorrie ${found.versionName} is available, but updating did not work. Try it in the browser and choose "Update".`),
                 L('Downloaden', 'Download'),
                 () => app.update(),
-                () => { skipped = found.versionCode; }
+                () => { skipped = found.versionCode; },
+                blockTip()
               );
             } else if (state === 'denied') {
               showToast(L('Zonder toestemming kan Knorrie niet bijwerken.', 'Knorrie cannot update without permission.'));
