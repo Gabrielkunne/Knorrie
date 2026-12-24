@@ -3196,7 +3196,7 @@
           <div class="field-stack" style="gap:4px;">
             <label class="field-label" for="personalCodeInput" id="personalCodeLabel" style="font-size:0.75rem;">Persoonlijke code om te synchroniseren</label>
             <div style="display:flex;gap:6px;align-items:center;">
-              <input type="text" class="text-input" id="personalCodeInput" maxlength="64" placeholder="Minstens 5 tekens" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1;min-width:0;padding:8px 12px;font-size:0.84rem;border-radius:12px;" />
+              <input type="text" class="text-input" id="personalCodeInput" maxlength="64" placeholder="Code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1;min-width:0;padding:8px 12px;font-size:0.84rem;border-radius:12px;" />
               <button type="button" class="btn-pill primary" id="syncNowBtn" data-liquid-btn style="padding:8px 12px;font-size:0.78rem;flex-shrink:0;margin-left:6px;">Synchroniseer</button>
             </div>
             <p id="syncStatus" role="status" style="margin:4px 0 0;font-size:0.74rem;line-height:1.4;color:var(--text-secondary);"></p>
@@ -7175,22 +7175,17 @@
           store();
           run(true);
         }
+        // Vijf willekeurige letters; minstens drie verschillende, zodat het niet "aaaaa" wordt
+        function newCode() {
+          const abc = 'abcdefghijklmnopqrstuvwxyz';
+          for (;;) {
+            const r = crypto.getRandomValues(new Uint8Array(5));
+            const c = Array.from(r, (b) => abc[b % 26]).join('');
+            if (new Set(c).size >= 3) return c;
+          }
+        }
         async function connect(raw) {
           const code = raw.trim().toLowerCase().replace(/\s+/g, ' ');
-          // Vroeger bewaarde een code alles alleen op dit toestel: die oude stand gaat niet verloren
-          try {
-            const old = localStorage.getItem(PERSONAL_VAULT_PREFIX + code);
-            if (old && !state.transactions.length) applyLoadedState(JSON.parse(old));
-          } catch {}
-          if (code.length < 5) {
-            showToast(say('Kies een code van minstens 5 tekens', 'Choose a code of at least 5 characters'));
-            return;
-          }
-          // Eén bekend woord met cijfers, alleen cijfers of steeds dezelfde tekens raadt iedereen
-          if (/^[\d\s.-]+$/.test(code) || new Set(code).size < 3 || /^(knorrie|spaarvarken|piggy ?bank|wachtwoord|password|welkom|welcome|qwerty\w*)[\d\s!.?-]*$/.test(code)) {
-            showToast(say('Die code is te makkelijk te raden', 'That code is too easy to guess'));
-            return;
-          }
           if (!window.crypto || !crypto.subtle) {
             showToast(say('Synchroniseren kan niet in deze browser', 'Syncing is not possible in this browser'));
             return;
@@ -7200,9 +7195,23 @@
           show();
           try {
             await new Promise((r) => setTimeout(r, 60));   // eerst "Bezig" laten zien
-            const to = await derive(code);
-            const { data } = await read(to);
+            let to = null;
+            let data = null;
+            if (code) {
+              to = await derive(code);
+              data = (await read(to)).data;
+              if (!data) {
+                // Vroeger bewaarde een code alles alleen op dit toestel: die oude stand gaat niet verloren
+                const old = localStorage.getItem(PERSONAL_VAULT_PREFIX + code);
+                if (!old || state.transactions.length || !applyLoadedState(JSON.parse(old))) {
+                  showToast(say('Deze code bestaat niet. Kijk hem nog eens na.', 'This code does not exist. Please check it.'));
+                  return;
+                }
+              }
+            }
             if (!data) {
+              // Nieuwe code, en nooit een die al van iemand anders is
+              do { to = await derive(newCode()); } while ((await read(to)).data);
               begin(to);
               return;
             }
@@ -7234,7 +7243,7 @@
           const btn = document.getElementById('syncNowBtn');
           const busyNow = running || connecting;
           document.getElementById('personalCodeLabel').textContent = say('Persoonlijke code om te synchroniseren', 'Personal code for syncing');
-          input.placeholder = say('Minstens 5 tekens', 'At least 5 characters');
+          input.placeholder = 'Code';
           input.readOnly = Boolean(link) || connecting;
           if (link) input.value = link.code;
           btn.textContent = busyNow ? say('Bezig...', 'Syncing...') : say('Synchroniseer', 'Sync');
@@ -7242,13 +7251,13 @@
           const off = document.getElementById('stopSyncBtn');
           off.hidden = !link;
           off.textContent = say('Stop met synchroniseren', 'Stop syncing');
-          let text = say('Vul op elk toestel dezelfde code in. Kies iets wat niemand raadt: wie de code kent, kan bij je spaargeld.',
-            'Enter the same code on each device. Pick something nobody can guess: anyone with the code can open your savings.');
+          let text = say('Nog geen code? Tik op Synchroniseer, dan maakt Knorrie er een. Vul die in op je andere toestel.',
+            'No code yet? Tap Sync and Knorrie makes one. Enter it on your other device.');
           if (link) {
             const day = new Date(link.at);
             const when = link.at ? day.toLocaleString(detectLang() === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
             text = failed || (when
-              ? say(`Laatst gesynchroniseerd: ${when}. Dit gaat vanzelf.`, `Last synced: ${when}. This happens automatically.`)
+              ? say(`Vul deze code in op je andere toestel en deel hem met niemand. Laatst gesynchroniseerd: ${when}.`, `Enter this code on your other device and share it with nobody else. Last synced: ${when}.`)
               : say('Nog niet gesynchroniseerd.', 'Not synced yet.'));
           }
           document.getElementById('syncStatus').textContent = text;
