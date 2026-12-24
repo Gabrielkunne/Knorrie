@@ -13,7 +13,7 @@ Praat Nederlands met de eigenaar en leg dingen eenvoudig uit.
 
 - De website en de Android-app gebruiken allebei `index.html`. `styles.css` en `app.js` worden niet door `index.html` geladen.
 - Verhoog `VERSION` in `sw.js`, anders krijgen gebruikers de update niet.
-- Verandert er iets in de app? Verhoog `versionCode` en `versionName` in `android/app/build.gradle`, bouw de app (zie `README.md`) en vervang `Knorrie.apk`.
+- `Knorrie.apk` is altijd up-to-date. Verandert `index.html` of iets in `android/`? Verhoog `versionCode` en `versionName` in `android/app/build.gradle`, bouw de app (zie `README.md`) en zet de nieuwe `Knorrie.apk` in dezelfde commit. Zet de website dus nooit live zonder bijpassende APK.
 - De nieuwe APK moet dezelfde handtekening hebben als de vorige, anders kan niemand bijwerken. Vraag de eigenaar om de sleutel als die er niet is.
 - Zet de sleutel (`knorrie-sleutel.p12`, `keystore.properties`) nooit op GitHub en toon de wachtwoorden niet.
 - Teksten zijn er in het Nederlands en het Engels.
