@@ -17,3 +17,8 @@ Praat Nederlands met de eigenaar en leg dingen eenvoudig uit.
 - De nieuwe APK moet dezelfde handtekening hebben als de vorige, anders kan niemand bijwerken. Vraag de eigenaar om de sleutel als die er niet is.
 - Zet de sleutel (`knorrie-sleutel.p12`, `keystore.properties`) nooit op GitHub en toon de wachtwoorden niet.
 - Teksten zijn er in het Nederlands en het Engels.
+
+## Synchroniseren
+
+- `sync/worker.js` draait bij Cloudflare als `knorrie-sync` (D1-database `knorrie-sync`, limiet `LIMIET` 60 per minuut). Wijzig je het bestand, zet het daar dan ook neer; GitHub doet dat niet vanzelf.
+- Test met een lokale opslagplek of een eigen testcode en ruim die daarna op. Raak bewaarde gegevens van anderen niet aan.

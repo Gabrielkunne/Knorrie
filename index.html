@@ -2383,6 +2383,7 @@
     [data-theme="dark"] .brand-dot { --logo-fg: #0b141a; }
     .header-actions { display: flex; gap: 10px; }
     .icon-btn[hidden] { display: none; }
+    .btn-pill[hidden] { display: none; }
     #fullscreenBtn .fs-exit, #fullscreenBtn.is-full .fs-enter { display: none; }
     #fullscreenBtn.is-full .fs-exit { display: block; }
 
@@ -3193,18 +3194,18 @@
         <div class="group-title" id="groupDataTitle">Gegevens</div>
         <div class="glass-card" style="display:flex;flex-direction:column;gap:8px;padding:12px 14px;">
           <div class="field-stack" style="gap:4px;">
-            <label class="field-label" for="personalCodeInput" id="personalCodeLabel" style="font-size:0.75rem;">Persoonlijke code (opslaan &amp; ophalen)</label>
+            <label class="field-label" for="personalCodeInput" id="personalCodeLabel" style="font-size:0.75rem;">Persoonlijke code om te synchroniseren</label>
             <div style="display:flex;gap:6px;align-items:center;">
-              <input type="text" class="text-input" id="personalCodeInput" maxlength="32" placeholder="Bijv. knorrie123" autocomplete="off" style="flex:1;min-width:0;padding:8px 12px;font-size:0.84rem;border-radius:12px;" />
-              <button type="button" class="btn-pill primary" id="confirmPersonalCodeBtn" data-liquid-btn style="padding:8px 12px;font-size:0.78rem;flex-shrink:0;">Bevestig</button>
+              <input type="text" class="text-input" id="personalCodeInput" maxlength="64" placeholder="Minstens 10 tekens" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1;min-width:0;padding:8px 12px;font-size:0.84rem;border-radius:12px;" />
+              <button type="button" class="btn-pill primary" id="syncNowBtn" data-liquid-btn style="padding:8px 12px;font-size:0.78rem;flex-shrink:0;margin-left:6px;">Synchroniseer</button>
             </div>
+            <p id="syncStatus" role="status" style="margin:4px 0 0;font-size:0.74rem;line-height:1.4;color:var(--text-secondary);"></p>
             <div class="btn-row" style="gap:6px;margin-top:2px;">
-              <button type="button" class="btn-pill primary" id="saveToCodeBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Opslaan op code</button>
-              <button type="button" class="btn-pill" id="loadFromCodeBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Ophalen met code</button>
+              <button type="button" class="btn-pill" id="stopSyncBtn" data-liquid-btn hidden style="padding:7px 11px;font-size:0.76rem;">Stop met synchroniseren</button>
             </div>
           </div>
           <div class="field-stack" style="gap:4px;padding-top:6px;border-top:1px solid var(--glass-border-subtle);">
-            <span class="field-label" id="syncCodeLabel" style="font-size:0.75rem;">Overzetten naar de app of een ander apparaat</span>
+            <span class="field-label" id="syncCodeLabel" style="font-size:0.75rem;">Overzetten zonder internet</span>
             <div class="btn-row" style="gap:6px;">
               <button type="button" class="btn-pill" id="copySyncCodeBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Kopieer sync-code</button>
               <button type="button" class="btn-pill" id="openSyncCodeModalBtn" data-liquid-btn style="padding:7px 11px;font-size:0.76rem;">Plak sync-code</button>
@@ -3982,6 +3983,7 @@
         }
       }
 
+      let syncReady = false;   // pas synchroniseren als alles geladen is
       state = loadState();
       balanceHidden = Boolean(state.settings.hideDefault);
 
@@ -5771,7 +5773,8 @@
         setTxt('hapticToggleDesc', isEn ? 'Short tap when pressing buttons.' : 'Korte tik bij het indrukken van knoppen.');
         setTxt('hideDefTitle', isEn ? 'Hide balance by default' : 'Saldo standaard verbergen');
         setTxt('hideDefDesc', isEn ? 'Start with •••• for extra privacy.' : 'Start met •••• voor extra privacy.');
-        setTxt('syncCodeLabel', isEn ? 'Move to the app or another device' : 'Overzetten naar de app of een ander apparaat');
+        setTxt('syncCodeLabel', isEn ? 'Move without internet' : 'Overzetten zonder internet');
+        if (syncReady) codeSync.show();
         setTxt('copySyncCodeBtn', isEn ? 'Copy sync code' : 'Kopieer sync-code');
         setTxt('openSyncCodeModalBtn', isEn ? 'Paste sync code' : 'Plak sync-code');
         setTxt('syncCodeTitle', isEn ? 'Restore with sync code' : 'Herstel met sync-code');
@@ -5849,7 +5852,7 @@
       }
 
       function updateSyncUI() {
-        // Sync-functie is verwijderd; geen UI-update nodig.
+        if (syncReady) codeSync.changed();
       }
 
       // Veilige rekenmachine-parser zonder eval/Function (ondersteunt +, -, *, /, haakjes en komma's)
@@ -6919,7 +6922,9 @@
         });
       });
       on('resetAppBtn', 'click', () => {
-        openConfirm(t('confirmResetTitle'), t('confirmResetMsg'), () => {
+        openConfirm(t('confirmResetTitle'), t('confirmResetMsg') + (codeSync.linked() ? (detectLang() === 'en' ? ' Syncing stops on this device; your code still works.' : ' Synchroniseren stopt op dit toestel; je code blijft werken.') : ''), () => {
+          codeSync.stop();
+          document.getElementById('personalCodeInput').value = '';
           state = cloneDefaultState();
           balanceHidden = false;
           saveState();
@@ -6930,7 +6935,7 @@
       });
 
       on('clearTxBtn', 'click', () => {
-        openConfirm(t('confirmClearTitle'), t('confirmClearMsg'), () => {
+        openConfirm(t('confirmClearTitle'), t('confirmClearMsg') + (codeSync.linked() ? (detectLang() === 'en' ? ' This also clears them on your other devices.' : ' Ook op je andere toestellen.') : ''), () => {
           state.transactions = [];
           saveState();
           renderAll();
@@ -6979,54 +6984,302 @@
         return true;
       }
 
-      // Opslaan op code & Ophalen met code kiezen alleen de actie; pas Bevestig voert het uit.
-      let personalCodeAction = 'save';
+      /* ============================
+         Synchroniseren met een persoonlijke code
+         De code maakt op dit toestel een adres en een sleutel. Alleen versleutelde tekst gaat naar
+         de opslagplek (sync/worker.js); de code zelf en de sleutel verlaten het toestel nooit.
+         ============================ */
+      const codeSync = (() => {
+        const SERVER = 'https://knorrie-sync.plonqi.workers.dev/v1/';
+        const LINK_KEY = 'spaarvarken_sync_v1';
+        // Thema, geluid en andere voorkeuren blijven per toestel
+        const SHARED = ['pigName', 'userName', 'goalEnabled', 'goalName', 'goalAmountCents', 'currency', 'quickAmountsCents', 'galaxyUnlocked'];
+        const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        const say = (nl, en) => (detectLang() === 'en' ? en : nl);
+        let link = null;       // { code, id, key, base, at }; base is de stand van de vorige keer
+        let running = false;
+        let connecting = false;
+        let applying = false;
+        let again = false;
+        let failed = '';
+        let timer = 0;
 
-      function updatePersonalCodeActionUI() {
-        const saveBtn = document.getElementById('saveToCodeBtn');
-        const loadBtn = document.getElementById('loadFromCodeBtn');
-        if (saveBtn) saveBtn.classList.toggle('primary', personalCodeAction === 'save');
-        if (loadBtn) loadBtn.classList.toggle('primary', personalCodeAction === 'load');
-      }
-
-      on('saveToCodeBtn', 'click', () => {
-        personalCodeAction = 'save';
-        updatePersonalCodeActionUI();
-      });
-
-      on('loadFromCodeBtn', 'click', () => {
-        personalCodeAction = 'load';
-        updatePersonalCodeActionUI();
-      });
-
-      on('confirmPersonalCodeBtn', 'click', () => {
-        const code = (document.getElementById('personalCodeInput')?.value || '').trim().toLowerCase();
-        const isEn = detectLang() === 'en';
-        if (!code) {
-          showToast(isEn ? 'Enter a personal code first' : 'Vul eerst een persoonlijke code in');
-          return;
-        }
+        try { link = JSON.parse(localStorage.getItem(LINK_KEY)); } catch {}
+        if (!link || !link.id || !link.key) link = null;
+        // Is het spaargeld op dit toestel kwijt of stuk? Dan niet denken dat alles is gewist
         try {
-          if (personalCodeAction === 'save') {
-            localStorage.setItem(PERSONAL_VAULT_PREFIX + code, JSON.stringify(state));
-            showToast(isEn ? `Saved to code "${code}"!` : `Opgeslagen op code "${code}"!`);
-          } else {
-            const existing = localStorage.getItem(PERSONAL_VAULT_PREFIX + code);
-            if (!existing) {
-              showToast(isEn ? `No data found for "${code}"` : `Geen gegevens gevonden voor "${code}"`);
+          if (link && !Array.isArray(JSON.parse(localStorage.getItem(STORAGE_KEY)).transactions)) link.base = null;
+        } catch { if (link) link.base = null; }
+
+        const store = () => {
+          try {
+            if (link) localStorage.setItem(LINK_KEY, JSON.stringify(link));
+            else localStorage.removeItem(LINK_KEY);
+          } catch {}
+        };
+
+        /* --- Versleutelen --- */
+        const toB64 = (bytes) => {
+          let s = '';
+          for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+          return btoa(s);
+        };
+        const fromB64 = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+        async function derive(code) {
+          const enc = new TextEncoder();
+          const raw = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveBits']);
+          const bits = new Uint8Array(await crypto.subtle.deriveBits(
+            { name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('knorrie-sync-v1'), iterations: 600000 }, raw, 512));
+          return {
+            code,
+            id: Array.from(bits.subarray(0, 32), (b) => b.toString(16).padStart(2, '0')).join(''),
+            key: toB64(bits.subarray(32)),
+            base: null,
+            at: 0,
+          };
+        }
+        const aes = (to, use) => crypto.subtle.importKey('raw', fromB64(to.key), 'AES-GCM', false, [use]);
+        async function lock(to, data) {
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const text = new TextEncoder().encode(JSON.stringify(data));
+          const secret = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await aes(to, 'encrypt'), text));
+          const all = new Uint8Array(12 + secret.length);
+          all.set(iv); all.set(secret, 12);
+          return toB64(all);
+        }
+        async function unlock(to, text) {
+          const all = fromB64(text);
+          const open = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.subarray(0, 12) }, await aes(to, 'decrypt'), all.subarray(12));
+          const data = JSON.parse(new TextDecoder().decode(open));
+          if (!Array.isArray(data.tx) || !data.set) throw new Error('data');
+          data.tx = data.tx.filter((x) => x && (x.type === 'in' || x.type === 'out') && Number.isFinite(x.amountCents));
+          return data;
+        }
+
+        /* --- Opslagplek --- */
+        async function call(to, options = {}) {
+          const stop = new AbortController();
+          const late = setTimeout(() => stop.abort(), 15000);
+          try {
+            const res = await fetch(SERVER + to.id, { cache: 'no-store', ...options, signal: stop.signal });
+            return { status: res.status, body: await res.json() };
+          } finally { clearTimeout(late); }
+        }
+        async function read(to) {
+          const { status, body } = await call(to);
+          if (status === 404 && body.error === 'empty') return { rev: 0, data: null };
+          if (status !== 200) throw new Error(`status ${status}`);
+          return { rev: body.rev, data: await unlock(to, body.data) };
+        }
+
+        /* --- Samenvoegen: wat hier is veranderd plus wat elders is veranderd --- */
+        const keyOf = (x) => String(x.id != null ? x.id : JSON.stringify(x));
+        const local = () => {
+          const set = {};
+          SHARED.forEach((k) => { set[k] = state.settings[k]; });
+          return { tx: state.transactions.slice(), set };
+        };
+        const baseOf = (data) => ({ tx: data.tx.map(keyOf), set: data.set });
+        function merge(here, there, base) {
+          if (!there) return here;
+          const mine = new Set(here.tx.map(keyOf));
+          const theirs = new Set(there.tx.map(keyOf));
+          const before = new Set(base ? base.tx : []);
+          // Stond het er de vorige keer bij en nu aan één kant niet meer, dan is het daar verwijderd
+          const tx = here.tx.filter((x) => theirs.has(keyOf(x)) || !before.has(keyOf(x)))
+            .concat(there.tx.filter((x) => !mine.has(keyOf(x)) && !before.has(keyOf(x))));
+          tx.sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0));
+          const set = {};
+          SHARED.forEach((k) => {
+            const known = base ? base.set[k] : DEFAULT_STATE.settings[k];
+            const changedHere = base ? !same(here.set[k], known) : same(there.set[k], known);
+            set[k] = changedHere || there.set[k] === undefined ? here.set[k] : there.set[k];
+          });
+          set.galaxyUnlocked = Boolean(here.set.galaxyUnlocked || there.set.galaxyUnlocked);
+          return { tx, set };
+        }
+        const equal = (a, b) => Boolean(a && b) && same(a.set, b.set) && same(a.tx.map(keyOf).sort(), b.tx.map(keyOf).sort());
+        function apply(data) {
+          if (equal(data, local())) return;
+          applying = true;
+          state.transactions = data.tx;
+          Object.assign(state.settings, data.set);
+          saveState();
+          renderAll();
+          updateNavIndicator();
+          applying = false;
+        }
+
+        // Bezig met een venster of de Galaxy-show? Dan verandert er even niets onder je handen
+        const busy = () => GalaxyShow.busy() || Boolean(document.querySelector('.modal-overlay.open'));
+        const why = (err) => {
+          const m = String(err && err.message);
+          if (m === 'status 429') return say('Even te vaak geprobeerd. Wacht een minuutje.', 'Too many tries. Wait a minute.');
+          if (m === 'status 413') return say('Er zijn te veel transacties om te synchroniseren.', 'Too many transactions to sync.');
+          if (/^status/.test(m) || navigator.onLine) return say('Synchroniseren lukte niet. Probeer het straks opnieuw.', 'Syncing failed. Please try again later.');
+          return say('Geen internet. Je spaargeld staat veilig op dit toestel.', 'No internet. Your savings are safe on this device.');
+        };
+
+        async function run(byHand) {
+          if (!link) return;
+          if (running) { again = true; return; }
+          clearTimeout(timer);
+          if (!byHand && busy()) { later(3000); return; }
+          const to = link;
+          running = true;
+          again = false;
+          show();
+          try {
+            for (let turn = 0; ; turn++) {
+              const { rev, data } = await read(to);
+              if (link !== to) return;
+              const sent = merge(local(), data, to.base);
+              if (!equal(sent, data)) {
+                const { status } = await call(to, {
+                  method: 'PUT',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ rev, data: await lock(to, sent) }),
+                });
+                if (link !== to) return;
+                if (status === 409 && turn < 5) continue;   // ander toestel was net eerder: opnieuw samenvoegen
+                if (status !== 200) throw new Error(`status ${status}`);
+              }
+              // Intussen hier nog iets gespaard? Dat blijft staan en gaat de volgende ronde mee
+              const next = merge(local(), sent, to.base);
+              apply(next);
+              if (!equal(next, sent)) again = true;
+              to.base = baseOf(sent);
+              to.at = Date.now();
+              store();
+              break;
+            }
+            failed = '';
+            if (byHand) showToast(say('Gesynchroniseerd! 🐷', 'Synced! 🐷'));
+          } catch (err) {
+            failed = why(err);
+            if (byHand) showToast(failed);
+          } finally {
+            running = false;
+            show();
+            if (again) later(400);
+          }
+        }
+        function later(ms) {
+          clearTimeout(timer);
+          timer = setTimeout(() => { timer = 0; run(false); }, ms);
+        }
+
+        function begin(to) {
+          link = to;
+          failed = '';
+          store();
+          run(true);
+        }
+        async function connect(raw) {
+          const code = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+          // Vroeger bewaarde een code alles alleen op dit toestel: die oude stand gaat niet verloren
+          try {
+            const old = localStorage.getItem(PERSONAL_VAULT_PREFIX + code);
+            if (old && !state.transactions.length) applyLoadedState(JSON.parse(old));
+          } catch {}
+          if (code.length < 10) {
+            showToast(say('Kies een code van minstens 10 tekens', 'Choose a code of at least 10 characters'));
+            return;
+          }
+          // Eén bekend woord met cijfers, alleen cijfers of steeds dezelfde tekens raadt iedereen
+          if (/^[\d\s.-]+$/.test(code) || new Set(code).size < 5 || /^(knorrie|spaarvarken|piggy ?bank|wachtwoord|password|welkom|welcome|qwerty\w*)[\d\s!.?-]*$/.test(code)) {
+            showToast(say('Die code is te makkelijk te raden', 'That code is too easy to guess'));
+            return;
+          }
+          if (!window.crypto || !crypto.subtle) {
+            showToast(say('Synchroniseren kan niet in deze browser', 'Syncing is not possible in this browser'));
+            return;
+          }
+          if (connecting) return;
+          connecting = true;
+          show();
+          try {
+            await new Promise((r) => setTimeout(r, 60));   // eerst "Bezig" laten zien
+            const to = await derive(code);
+            const { data } = await read(to);
+            if (!data) {
+              begin(to);
               return;
             }
-            const parsed = JSON.parse(existing);
-            if (applyLoadedState(parsed)) {
-              showToast(isEn ? `Loaded data for "${code}"!` : `Gegevens voor "${code}" opgehaald!`);
-            } else {
-              showToast(t('errReadCode'));
-            }
+            const cents = data.tx.reduce((sum, x) => sum + (x.type === 'in' ? x.amountCents : -x.amountCents), 0);
+            const pig = String(data.set.pigName || 'Knorrie');
+            openConfirm(
+              say('Deze code bestaat al', 'This code already exists'),
+              say(`Op deze code staat ${pig} met ${formatCents(cents)}. Is dat jouw spaarvarken? Dan voegen we het samen met dit toestel. Ken je het niet? Kies dan een andere code.`,
+                `This code holds ${pig} with ${formatCents(cents)}. Is that your piggy bank? Then we merge it with this device. Don't recognise it? Choose another code.`),
+              () => begin(to),
+              say('Samenvoegen', 'Merge'));
+          } catch (err) {
+            showToast(why(err));
+          } finally {
+            connecting = false;
+            show();
           }
-        } catch {
-          showToast(t('errReadCode'));
         }
+        function stop() {
+          link = null;
+          failed = '';
+          clearTimeout(timer);
+          store();
+          show();
+        }
+
+        function show() {
+          const input = document.getElementById('personalCodeInput');
+          const btn = document.getElementById('syncNowBtn');
+          const busyNow = running || connecting;
+          document.getElementById('personalCodeLabel').textContent = say('Persoonlijke code om te synchroniseren', 'Personal code for syncing');
+          input.placeholder = say('Minstens 10 tekens', 'At least 10 characters');
+          input.readOnly = Boolean(link) || connecting;
+          if (link) input.value = link.code;
+          btn.textContent = busyNow ? say('Bezig...', 'Syncing...') : say('Synchroniseer', 'Sync');
+          btn.disabled = busyNow;
+          const off = document.getElementById('stopSyncBtn');
+          off.hidden = !link;
+          off.textContent = say('Stop met synchroniseren', 'Stop syncing');
+          let text = say('Vul op elk toestel dezelfde code in. Kies iets wat niemand raadt: wie de code kent, kan bij je spaargeld.',
+            'Enter the same code on each device. Pick something nobody can guess: anyone with the code can open your savings.');
+          if (link) {
+            const day = new Date(link.at);
+            const when = link.at ? day.toLocaleString(detectLang() === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+            text = failed || (when
+              ? say(`Laatst gesynchroniseerd: ${when}. Dit gaat vanzelf.`, `Last synced: ${when}. This happens automatically.`)
+              : say('Nog niet gesynchroniseerd.', 'Not synced yet.'));
+          }
+          document.getElementById('syncStatus').textContent = text;
+        }
+
+        return {
+          button() {
+            if (link) run(true);
+            else connect(document.getElementById('personalCodeInput').value);
+          },
+          changed() { if (link && !applying) { if (running) again = true; else later(1500); } },
+          soon() { if (link) later(300); },
+          flush() { if (link && timer) run(false); },
+          replaced() { if (link) { link.base = null; store(); } },   // hele stand ingeladen: samenvoegen, niets wissen
+          linked: () => Boolean(link),
+          stop,
+          show,
+        };
+      })();
+      on('syncNowBtn', 'click', codeSync.button);
+      on('personalCodeInput', 'keydown', (e) => { if (e.key === 'Enter') { e.target.blur(); codeSync.button(); } });
+      on('stopSyncBtn', 'click', () => {
+        const en = detectLang() === 'en';
+        openConfirm(en ? 'Stop syncing?' : 'Stoppen met synchroniseren?',
+          en ? 'Your savings stay on this device. With the same code you can always continue.' : 'Je spaargeld blijft op dit toestel staan. Met dezelfde code kun je altijd weer verder.',
+          codeSync.stop, en ? 'Stop' : 'Stoppen');
       });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) codeSync.flush(); else codeSync.soon(); });
+      window.addEventListener('online', codeSync.soon);
+      syncReady = true;
+      codeSync.soon();
 
       on('copySyncCodeBtn', 'click', () => {
         try {
@@ -7065,6 +7318,7 @@
         }
         try {
           const parsed = decodeSyncCode(raw);
+          codeSync.replaced();
           if (!applyLoadedState(parsed)) {
             if (err) err.textContent = t('errReadCode');
             return;

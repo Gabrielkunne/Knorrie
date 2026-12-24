@@ -11,11 +11,17 @@ he begins sad and poor but the more money you put in him the happier he gets. Hi
 1. Open [`Knorrie.apk`](https://plonqi.github.io/Knorrie/Knorrie.apk) op je telefoon (Android 8 of nieuwer).
 2. Tik op het gedownloade bestand en sta installeren uit deze bron toe.
 
-De app werkt ook zonder internet. Met wifi of mobiel internet zoekt hij alleen naar een nieuwe versie en haalt die op; installeren bevestig je zelf. Je spaargeld staat alleen op je telefoon.
+De app werkt ook zonder internet. Met wifi of mobiel internet zoekt hij naar een nieuwe versie en haalt die op; installeren bevestig je zelf. Je spaargeld staat alleen op je telefoon, behalve als je zelf synchroniseren aanzet.
 
-Gebruikte je Knorrie al op de website? Kies daar **Instellingen → Kopieer sync-code** en in de app **Instellingen → Plak sync-code**.
+## Synchroniseren
 
-De website telt bezoeken met Cloudflare Web Analytics. De app doet dat niet, en je spaargeld gaat nooit mee.
+Vul op elk toestel bij **Instellingen → Persoonlijke code** dezelfde code in en tik op **Synchroniseer**. Daarna gaat het vanzelf. Kies een code die niemand raadt: wie de code kent, kan bij je spaargeld.
+
+Je gegevens worden op je toestel versleuteld voordat ze naar de opslagplek gaan ([`sync/worker.js`](sync/worker.js), een Cloudflare Worker met een database in Europa). Je code wordt nooit verstuurd.
+
+Liever zonder internet? Kies op het ene toestel **Instellingen → Kopieer sync-code** en op het andere **Instellingen → Plak sync-code**.
+
+De website telt bezoeken met Cloudflare Web Analytics. De app doet dat niet, en je spaargeld gaat daar nooit in mee.
 
 ## De app bouwen
 
