@@ -6091,7 +6091,9 @@
     if (location.protocol === 'https:' && location.hostname === 'plonqi.github.io') {
       const stats = document.createElement('script');
       stats.type = 'module';
-      stats.src = 'https://static.cloudflareinsights.com/beacon.min.js?token=31cd40e26e5341d38c9eed9b45a03762';
+      // De token moet in dit kenmerk staan; alleen in het adres werkt bij een module niet
+      stats.dataset.cfBeacon = '{"token": "31cd40e26e5341d38c9eed9b45a03762"}';
+      stats.src = 'https://static.cloudflareinsights.com/beacon.min.js';
       document.head.appendChild(stats);
     }
   </script>
