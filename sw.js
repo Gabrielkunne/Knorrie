@@ -1,6 +1,6 @@
-/* Spaarvarken service worker
+/* Knorrie service worker
    Verhoog VERSION bij elke release, dan krijgen gebruikers de update-melding. */
-const VERSION = 'v44';
+const VERSION = 'v45';
 const SHELL_CACHE = `spaarvarken-shell-${VERSION}`;
 const FONT_CACHE = 'spaarvarken-fonts-v1';
 
