@@ -6,6 +6,10 @@ it makes tracking your money fun and knorrie motivates you to put some money in 
 he begins sad and poor but the more money you put in him the happier he gets. His appearance changes to
 
 
+## Gebruik
+
+Knorrie is van de maker en is niet open source. Je mag de app gebruiken, maar niet kopiëren, aanpassen of verspreiden zonder toestemming. Zie [`LICENSE`](LICENSE).
+
 ## Installeren op Android
 
 1. Open [`Knorrie.apk`](https://plonqi.github.io/Knorrie/Knorrie.apk) op je telefoon (Android 8 of nieuwer).
