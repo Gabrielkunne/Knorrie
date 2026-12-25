@@ -38,3 +38,8 @@ Praat Nederlands met de eigenaar en leg dingen eenvoudig uit.
 ## Vensters
 
 - Een venster is `.modal-head`, `.modal-body` (alleen dit scrolt) en `.modal-foot` met de knoppen, die altijd in beeld blijven. Een nieuw venster krijgt dezelfde opbouw.
+
+## Snelheid en zuinige stand
+
+- `renderOverview` tekent grafiek en geschiedenis alleen als Overzicht openstaat, 50 regels tegelijk. Zet daar niet weer alle transacties in `renderAll`.
+- Zuinige stand (`settings.eco`, per toestel, niet in `SHARED`): een nieuwe eindeloze animatie komt ook in de lijst `html[data-eco="on"]` onderaan de stijlen.

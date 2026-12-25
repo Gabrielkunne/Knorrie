@@ -2696,6 +2696,33 @@
     .galaxy-show.is-calm .show-title b { opacity: 1; animation: none; }
     @keyframes showFade { from { opacity: 0; } }
     body.galaxy-on .piggy-btn, body.galaxy-on .pig-arena .pig-orbit, body.galaxy-on .speech-bubble, body.galaxy-on .toast-wrap { visibility: hidden; }
+
+    /* --- Zuinige stand: wat eindeloos beweegt staat stil, en geen glasvervaging ---
+       Een nieuwe eindeloze animatie hoort ook in deze lijst. */
+    html[data-eco="on"] .blob,
+    html[data-eco="on"] .bg-mesh::before,
+    html[data-eco="on"] .scene i,
+    html[data-eco="on"] .scene i::before,
+    html[data-eco="on"] .scene i::after,
+    html[data-eco="on"] .pig-aura,
+    html[data-eco="on"] .pig-aura::before,
+    html[data-eco="on"] .pig-breathe,
+    html[data-eco="on"] .pig-tail,
+    html[data-eco="on"] .pig-sheen,
+    html[data-eco="on"] .pig-tear,
+    html[data-eco="on"] .pig-star,
+    html[data-eco="on"] .pig-orbit s,
+    html[data-eco="on"] .pig-orbit b,
+    html[data-eco="on"] .goal-fill::after,
+    html[data-eco="on"] .chart-halo { animation-play-state: paused !important; }
+    html[data-eco="on"] *,
+    html[data-eco="on"] *::before,
+    html[data-eco="on"] *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    /* Zonder vervaging zou je door vensters en balken heen lezen: dan een dichte ondergrond */
+    html[data-eco="on"] .modal-sheet,
+    html[data-eco="on"] .toast,
+    html[data-eco="on"] .pwa-toast { background: linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)), var(--bg-base); }
+    html[data-eco="on"] .bottom-nav { background: linear-gradient(var(--nav-tint), var(--nav-tint)), var(--bg-base); }
   </style>
 </head>
 <body>
@@ -3213,6 +3240,13 @@
             </div>
             <label class="switch"><input type="checkbox" id="hapticToggle" /><span class="switch-track"></span></label>
           </div>
+          <div class="setting-row" style="padding-top:6px;border-top:1px solid var(--glass-border-subtle);">
+            <div class="setting-info">
+              <h3 id="ecoToggleTitle">Zuinige stand</h3>
+              <p id="ecoToggleDesc">Minder beweging en geen glasvervaging. Spaart je batterij.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="ecoToggle" /><span class="switch-track"></span></label>
+          </div>
         </div>
       </div>
 
@@ -3514,6 +3548,7 @@
           sound: true,
           haptic: true,
           hideDefault: false,
+          eco: false,
           galaxyUnlocked: false,
           autoSync: true,
           pigName: 'Knorrie',
@@ -3872,11 +3907,30 @@
       function getBalanceCents() {
         return state.transactions.reduce((acc, tx) => acc + (tx.type === 'in' ? tx.amountCents : -tx.amountCents), 0);
       }
+      // Een Intl-opmaker maken is duur; één keer per taal en munt is genoeg
+      const formatters = new Map();
+      function money(locale, currency, whole) {
+        const key = `${locale} ${currency} ${whole ? 1 : 0}`;
+        let f = formatters.get(key);
+        if (!f) {
+          f = new Intl.NumberFormat(locale, whole
+            ? { style: 'currency', currency, minimumFractionDigits: 0, maximumFractionDigits: 0 }
+            : { style: 'currency', currency });
+          formatters.set(key, f);
+        }
+        return f;
+      }
+      const dates = {};
+      function formatMoment(d) {
+        const locale = detectLang() === 'en' ? 'en-GB' : 'nl-NL';
+        if (!dates[locale]) dates[locale] = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        return dates[locale].format(d);
+      }
       function formatCents(c) {
         const currency = detectCurrency();
         const locale = detectLang() === 'en' ? 'en-US' : 'nl-NL';
         try {
-          return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(c / 100);
+          return money(locale, currency).format(c / 100);
         } catch {
           return `${getCurrencySymbol()} ${(c / 100).toFixed(2)}`;
         }
@@ -3884,7 +3938,7 @@
       function formatWhole(c) {
         const locale = detectLang() === 'en' ? 'en-US' : 'nl-NL';
         try {
-          return new Intl.NumberFormat(locale, { style: 'currency', currency: detectCurrency(), minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(Math.floor(c / 100));
+          return money(locale, detectCurrency(), true).format(Math.floor(c / 100));
         } catch {
           return `${getCurrencySymbol()} ${Math.floor(c / 100)}`;
         }
@@ -4684,13 +4738,13 @@
         }
         (function blinkLoop() {
           setTimeout(() => {
-            if (visible() && !document.hidden) { blink(); if (Math.random() < 0.25) setTimeout(blink, 260); }
+            if (visible() && !document.hidden && !state.settings.eco) { blink(); if (Math.random() < 0.25) setTimeout(blink, 260); }
             blinkLoop();
           }, rand(2400, 5200));
         })();
         (function idleLoop() {
           setTimeout(() => {
-            if (visible() && !document.hidden && !calm()) {
+            if (visible() && !document.hidden && !calm() && !state.settings.eco) {
               const quiet = performance.now() - lastActive;
               const isBase = rig.dataset.expr === BASE_EXPR[mood];
               if (sleeping) {
@@ -5826,6 +5880,7 @@
         document.documentElement.setAttribute('data-press', state.settings.motion === 'off' ? 'off' : 'on');
         document.documentElement.style.setProperty('--press-y', `${press.y}px`);
         document.documentElement.style.setProperty('--press-scale', String(press.scale));
+        document.documentElement.setAttribute('data-eco', state.settings.eco ? 'on' : 'off');
         const blurLabel = document.getElementById('blurValLabel');
         if (blurLabel) blurLabel.textContent = `${state.settings.blur}px`;
         const blurRange = document.getElementById('blurRange');
@@ -5915,6 +5970,8 @@
         setTxt('soundToggleDesc', isEn ? 'Hear a coin drop into the piggy bank when saving.' : 'Hoor een muntje in het spaarvarken vallen als je spaart.');
         setTxt('hapticToggleTitle', isEn ? 'Haptic feedback' : 'Trilfeedback');
         setTxt('hapticToggleDesc', isEn ? 'Short tap when pressing buttons.' : 'Korte tik bij het indrukken van knoppen.');
+        setTxt('ecoToggleTitle', isEn ? 'Battery saver' : 'Zuinige stand');
+        setTxt('ecoToggleDesc', isEn ? 'Less motion and no glass blur. Saves your battery.' : 'Minder beweging en geen glasvervaging. Spaart je batterij.');
         setTxt('hideDefTitle', isEn ? 'Hide balance by default' : 'Saldo standaard verbergen');
         setTxt('hideDefDesc', isEn ? 'Start with •••• for extra privacy.' : 'Start met •••• voor extra privacy.');
         setTxt('syncCodeLabel', isEn ? 'Move without internet' : 'Overzetten zonder internet');
@@ -6233,7 +6290,8 @@
             chart.classList.add('chart-draw');
             setTimeout(() => chart.classList.remove('chart-draw'), 1800);
           }
-          renderChart();
+          if (changed) historyShown = HISTORY_STEP;
+          renderOverview();
         }
         if (screenId === 'home' && changed) {
           PigRig.jump(260);
@@ -6312,8 +6370,7 @@
         subEl.className = 'tx-sub';
         try {
           const d = new Date(tx.createdAt);
-          const locale = detectLang() === 'en' ? 'en-GB' : 'nl-NL';
-          subEl.textContent = d.toLocaleString(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+          subEl.textContent = formatMoment(d);
         } catch {
           subEl.textContent = '';
         }
@@ -6634,6 +6691,47 @@
         setTimeout(() => chip.remove(), 1550);
       }
 
+      // Grafiek en geschiedenis: alleen als Overzicht openstaat, en de lijst in porties
+      const HISTORY_STEP = 50;
+      let historyShown = HISTORY_STEP;
+      function renderOverview() {
+        if (!document.getElementById('screen-overview').classList.contains('active')) return;
+        renderChart();
+
+        // Full history list with filter + search
+        const fullList = document.getElementById('fullTxList');
+        if (!fullList) return;
+        const query = (document.getElementById('txSearchInput')?.value || '').trim().toLowerCase();
+        const filtered = state.transactions.filter((tx) => {
+          if (currentFilter !== 'all' && tx.type !== currentFilter) return false;
+          if (!query) return true;
+          const labelNl = String(tx.label || '').toLowerCase();
+          const labelTranslated = getLabelText(tx.label).toLowerCase();
+          const note = String(tx.note || '').toLowerCase();
+          return labelNl.includes(query) || labelTranslated.includes(query) || note.includes(query);
+        });
+        fullList.innerHTML = '';
+        if (!filtered.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = t('noTxFound');
+          fullList.appendChild(empty);
+          return;
+        }
+        filtered.slice(0, historyShown).forEach((tx) => fullList.appendChild(renderTxItem(tx)));
+        const rest = filtered.length - historyShown;
+        if (rest > 0) {
+          const more = document.createElement('button');
+          more.type = 'button';
+          more.id = 'moreTxBtn';
+          more.className = 'btn-pill';
+          more.setAttribute('data-liquid-btn', '');
+          more.textContent = detectLang() === 'en' ? `Show more (${rest} left)` : `Meer tonen (nog ${rest})`;
+          more.addEventListener('click', () => { historyShown += HISTORY_STEP; renderOverview(); });
+          fullList.appendChild(more);
+        }
+      }
+
       let newTxId = null;
       function renderAll() {
         applyThemeAndGlass();
@@ -6716,30 +6814,7 @@
         if (statCntEl) statCntEl.textContent = String(state.transactions.length);
         if (statBigEl) statBigEl.textContent = balanceHidden ? '€ ••••' : formatCents(biggest);
 
-        renderChart();
-
-        // Full history list with filter + search
-        const fullList = document.getElementById('fullTxList');
-        if (fullList) {
-          const query = (document.getElementById('txSearchInput')?.value || '').trim().toLowerCase();
-          const filtered = state.transactions.filter((tx) => {
-            if (currentFilter !== 'all' && tx.type !== currentFilter) return false;
-            if (!query) return true;
-            const labelNl = String(tx.label || '').toLowerCase();
-            const labelTranslated = getLabelText(tx.label).toLowerCase();
-            const note = String(tx.note || '').toLowerCase();
-            return labelNl.includes(query) || labelTranslated.includes(query) || note.includes(query);
-          });
-          fullList.innerHTML = '';
-          if (!filtered.length) {
-            const empty = document.createElement('div');
-            empty.className = 'empty-state';
-            empty.textContent = t('noTxFound');
-            fullList.appendChild(empty);
-          } else {
-            filtered.forEach((tx) => fullList.appendChild(renderTxItem(tx)));
-          }
-        }
+        renderOverview();
 
         // Sync settings inputs & switches safely
         const soundEl = document.getElementById('soundToggle');
@@ -6756,6 +6831,8 @@
         if (soundEl) soundEl.checked = Boolean(state.settings.sound);
         if (hapticEl) hapticEl.checked = Boolean(state.settings.haptic);
         if (hideDefEl) hideDefEl.checked = Boolean(state.settings.hideDefault);
+        const ecoEl = document.getElementById('ecoToggle');
+        if (ecoEl) ecoEl.checked = Boolean(state.settings.eco);
         if (goalToggle) goalToggle.checked = Boolean(state.settings.goalEnabled);
         if (goalFields) goalFields.style.display = state.settings.goalEnabled ? 'flex' : 'none';
         if (blurEl && document.activeElement !== blurEl) blurEl.value = String(state.settings.blur);
@@ -7202,10 +7279,11 @@
         b.addEventListener('click', () => {
           currentFilter = b.dataset.filter;
           document.querySelectorAll('[data-filter]').forEach((x) => x.classList.toggle('active', x === b));
+          historyShown = HISTORY_STEP;
           renderAll();
         });
       });
-      on('txSearchInput', 'input', renderAll);
+      on('txSearchInput', 'input', () => { historyShown = HISTORY_STEP; renderOverview(); });
 
       // Settings bindings
       on('pigNameInput', 'input', (e) => {
@@ -7224,6 +7302,11 @@
         state.settings.goalEnabled = e.target.checked;
         saveState();
         renderAll();
+      });
+      on('ecoToggle', 'change', (e) => {
+        state.settings.eco = e.target.checked;
+        saveState();
+        applyThemeAndGlass();
       });
       on('hapticToggle', 'change', (e) => {
         state.settings.haptic = e.target.checked;

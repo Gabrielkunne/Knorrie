@@ -21,6 +21,10 @@ Je kunt meer doelen tegelijk hebben. Je saldo vult eerst het bovenste doel, de r
 
 In de app kun je een wekelijkse melding aanzetten op je zakgelddag. In december draagt Knorrie een kerstmuts, en op oudejaarsdag en nieuwjaarsdag is er vuurwerk.
 
+## Zuinige stand
+
+In Instellingen kun je **Zuinige stand** aanzetten. Dan staan de bewegende achtergrond en Knorries kleine bewegingen stil en is de glasvervaging uit. Knorrie reageert nog wel als je tikt. De stand geldt per toestel.
+
 ## De app installeren
 
 Open je de site op een telefoon of tablet, dan vraagt een venster of je de app wilt. Kies je "Nee, later", dan komt de vraag terug als je de site opnieuw opent. Na "Ja, installeren" niet meer.
