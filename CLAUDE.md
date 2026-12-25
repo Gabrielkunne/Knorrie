@@ -34,3 +34,7 @@ Praat Nederlands met de eigenaar en leg dingen eenvoudig uit.
 - Het eerste doel staat in `goalName`, `goalAmountCents`, `goalDate`; de rest in `moreGoals`. Nieuwe gedeelde instellingen ook in `SHARED` (synchroniseren) zetten.
 - De melding staat in `Reminder.java` (exacte wekker, anders schuift Android hem dagen; per toestel, alleen in de app).
 - De kerstmuts staat in `index.html` (`.pig-santa`) en voor de widgets in `drawable-nodpi/santa.webp`.
+
+## Vensters
+
+- Een venster is `.modal-head`, `.modal-body` (alleen dit scrolt) en `.modal-foot` met de knoppen, die altijd in beeld blijven. Een nieuw venster krijgt dezelfde opbouw.

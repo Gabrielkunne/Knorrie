@@ -1398,6 +1398,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
+      bottom: var(--kb, 0px);   /* boven het toetsenbord blijven */
       z-index: 80;
       background: var(--modal-backdrop);
       backdrop-filter: blur(10px);
@@ -1424,9 +1425,15 @@
       border: 1px solid var(--glass-border);
       box-shadow: var(--shadow-ambient);
       animation: sheetUp 0.34s var(--spring);
-      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
       overflow-y: auto;
     }
+    .modal-head, .modal-foot { flex-shrink: 0; }
+    /* Alleen het midden scrolt; de titel en de knoppen blijven staan. De marge houdt randen en schaduw heel. */
+    .modal-body { flex: 1 1 auto; min-height: 56px; overflow-y: auto; margin: 0 -8px; padding: 4px 8px; }
+    .modal-foot { padding-top: 8px; }
     @keyframes sheetUp {
       from { transform: translateY(36px) scale(0.96); opacity: 0; }
       to { transform: translateY(0) scale(1); opacity: 1; }
@@ -1481,7 +1488,7 @@
     }
     .goal-plan { margin-top: 4px; font-size: 0.76rem; font-weight: 700; color: var(--text-primary); text-align: left; }
     .goal-more { margin-left: 6px; font-size: 0.72rem; font-weight: 800; opacity: 0.75; }
-    .goal-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; max-height: 52vh; overflow-y: auto; }
+    .goal-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
     .goal-list .goal-box { display: block; width: 100%; margin: 0; flex-shrink: 0; }
     .goal-extra { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .goal-extra:empty { display: none; }
@@ -1590,7 +1597,7 @@
       .brand h1 { font-size: 1.05rem; }
       .bottom-nav-wrap { padding-left: 9px; padding-right: 9px; }
       .modal-overlay { padding: 8px; }
-      .modal-sheet { padding: 17px; border-radius: 24px; max-height: 92dvh; }
+      .modal-sheet { padding: 17px; border-radius: 24px; }
       .motion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -1632,7 +1639,6 @@
       }
       .screen { gap: 12px; }
       .modal-overlay { align-items: flex-start; overflow-y: auto; }
-      .modal-sheet { max-height: calc(100dvh - 16px); }
       .hero-stage { min-height: 0; }
     }
 
@@ -3309,43 +3315,47 @@
         <h2 id="moneyModalTitle">Geld erin doen</h2>
         <button type="button" class="icon-btn" id="closeMoneyModalBtn" data-liquid-btn aria-label="Sluit">✕</button>
       </div>
-      <div class="money-input-wrap">
-        <span id="moneyModalCurrencySymbol">€</span>
-        <input type="text" inputmode="decimal" class="money-input" id="moneyInput" placeholder="0,00" />
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px;">
-        <button type="button" class="btn-pill" data-add="0.05" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+5¢</button>
-        <button type="button" class="btn-pill" data-add="0.10" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+10¢</button>
-        <button type="button" class="btn-pill" data-add="0.20" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+20¢</button>
-        <button type="button" class="btn-pill" data-add="0.50" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+50¢</button>
-        <button type="button" class="btn-pill" data-add="1" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+€1</button>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;">
-        <button type="button" class="btn-pill" data-add="2" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+€2</button>
-        <button type="button" class="btn-pill" data-add="5" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+€5</button>
-        <button type="button" class="btn-pill" data-add="10" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+€10</button>
-        <button type="button" class="btn-pill" data-add="20" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+€20</button>
-      </div>
-      <!-- Ingebouwde rekenmachinebalk in de vrije ruimte -->
-      <div class="calc-bar" id="calcBar" style="display:flex;flex-direction:column;gap:6px;padding:8px;margin-bottom:12px;border-radius:16px;background:var(--glass-bg-subtle);border:1px solid var(--glass-border-subtle);">
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span aria-hidden="true" style="font-size:1rem;padding-left:2px;">🧮</span>
-          <input type="text" class="text-input" id="calcInput" placeholder="" autocomplete="off" inputmode="decimal" style="flex:1;min-width:0;padding:8px 10px;border-radius:12px;font-size:0.86rem;" />
-          <button type="button" class="btn-pill" id="calcClearBtn" data-liquid-btn aria-label="Wis som" style="padding:8px 10px;font-size:0.78rem;">C</button>
-          <button type="button" class="btn-pill" data-calc-op="+" data-liquid-btn style="padding:8px 10px;font-size:0.88rem;">+</button>
-          <button type="button" class="btn-pill" data-calc-op="-" data-liquid-btn style="padding:8px 10px;font-size:0.88rem;">−</button>
-          <button type="button" class="btn-pill primary" id="calcEvalBtn" data-liquid-btn style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;line-height:1;font-size:0.95rem;">=</button>
+      <div class="modal-body">
+        <div class="money-input-wrap">
+          <span id="moneyModalCurrencySymbol">€</span>
+          <input type="text" inputmode="decimal" class="money-input" id="moneyInput" placeholder="0,00" />
         </div>
-        <div id="calcPreview" style="font-size:0.78rem;font-weight:700;color:var(--text-muted);padding:0 4px;min-height:1.1em;font-variant-numeric:tabular-nums;"></div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px;">
+          <button type="button" class="btn-pill" data-add="0.05" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+5¢</button>
+          <button type="button" class="btn-pill" data-add="0.10" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+10¢</button>
+          <button type="button" class="btn-pill" data-add="0.20" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+20¢</button>
+          <button type="button" class="btn-pill" data-add="0.50" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+50¢</button>
+          <button type="button" class="btn-pill" data-add="1" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+€1</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;">
+          <button type="button" class="btn-pill" data-add="2" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+€2</button>
+          <button type="button" class="btn-pill" data-add="5" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+€5</button>
+          <button type="button" class="btn-pill" data-add="10" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+€10</button>
+          <button type="button" class="btn-pill" data-add="20" data-liquid-btn style="padding:10px 4px;font-size:0.78rem;">+€20</button>
+        </div>
+        <!-- Ingebouwde rekenmachinebalk in de vrije ruimte -->
+        <div class="calc-bar" id="calcBar" style="display:flex;flex-direction:column;gap:6px;padding:8px;margin-bottom:12px;border-radius:16px;background:var(--glass-bg-subtle);border:1px solid var(--glass-border-subtle);">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span aria-hidden="true" style="font-size:1rem;padding-left:2px;">🧮</span>
+            <input type="text" class="text-input" id="calcInput" placeholder="" autocomplete="off" inputmode="decimal" style="flex:1;min-width:0;padding:8px 10px;border-radius:12px;font-size:0.86rem;" />
+            <button type="button" class="btn-pill" id="calcClearBtn" data-liquid-btn aria-label="Wis som" style="padding:8px 10px;font-size:0.78rem;">C</button>
+            <button type="button" class="btn-pill" data-calc-op="+" data-liquid-btn style="padding:8px 10px;font-size:0.88rem;">+</button>
+            <button type="button" class="btn-pill" data-calc-op="-" data-liquid-btn style="padding:8px 10px;font-size:0.88rem;">−</button>
+            <button type="button" class="btn-pill primary" id="calcEvalBtn" data-liquid-btn style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;line-height:1;font-size:0.95rem;">=</button>
+          </div>
+          <div id="calcPreview" style="font-size:0.78rem;font-weight:700;color:var(--text-muted);padding:0 4px;min-height:1.1em;font-variant-numeric:tabular-nums;"></div>
+        </div>
+        <div class="field-label">Categorie</div>
+        <div class="label-chips" id="labelChipsWrap"></div>
+        <div class="field-stack">
+          <label class="field-label" for="noteInput">Notitie (optioneel)</label>
+          <input type="text" class="text-input" id="noteInput" placeholder="Bijv. statiegeld flessen" maxlength="50" />
+        </div>
       </div>
-      <div class="field-label">Categorie</div>
-      <div class="label-chips" id="labelChipsWrap"></div>
-      <div class="field-stack">
-        <label class="field-label" for="noteInput">Notitie (optioneel)</label>
-        <input type="text" class="text-input" id="noteInput" placeholder="Bijv. statiegeld flessen" maxlength="50" />
+      <div class="modal-foot">
+        <div class="inline-error" id="moneyError"></div>
+        <button type="button" class="cta-btn cta-in" id="confirmMoneyBtn" data-liquid-btn style="width:100%;">Bevestigen</button>
       </div>
-      <div class="inline-error" id="moneyError"></div>
-      <button type="button" class="cta-btn cta-in" id="confirmMoneyBtn" data-liquid-btn style="width:100%;">Bevestigen</button>
     </div>
   </div>
 
@@ -3356,12 +3366,16 @@
         <h2>Saldo corrigeren</h2>
         <button type="button" class="icon-btn" id="closeAdjustBtn" data-liquid-btn aria-label="Sluit">✕</button>
       </div>
-      <div class="money-input-wrap">
-        <span id="adjustCurrencySymbol">€</span>
-        <input type="text" inputmode="decimal" class="money-input" id="adjustInput" placeholder="0,00" autocomplete="off" />
+      <div class="modal-body">
+        <div class="money-input-wrap">
+          <span id="adjustCurrencySymbol">€</span>
+          <input type="text" inputmode="decimal" class="money-input" id="adjustInput" placeholder="0,00" autocomplete="off" />
+        </div>
       </div>
-      <div class="inline-error" id="adjustError"></div>
-      <button type="button" class="cta-btn cta-in" id="applyAdjustBtn" data-liquid-btn style="width:100%;">Saldo bijwerken</button>
+      <div class="modal-foot">
+        <div class="inline-error" id="adjustError"></div>
+        <button type="button" class="cta-btn cta-in" id="applyAdjustBtn" data-liquid-btn style="width:100%;">Saldo bijwerken</button>
+      </div>
     </div>
   </div>
 
@@ -3372,10 +3386,14 @@
         <h2 id="syncCodeTitle">Herstel met sync-code</h2>
         <button type="button" class="icon-btn" id="closeSyncCodeModalBtn" data-liquid-btn aria-label="Sluit">✕</button>
       </div>
-      <p id="syncCodeText" style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:12px;">Plak hier je gekopieerde sync-code om je saldo, transacties en instellingen over te zetten.</p>
-      <textarea class="text-input" id="syncCodeTextarea" rows="4" placeholder="SV1-..."></textarea>
-      <div class="inline-error" id="syncCodeError"></div>
-      <button type="button" class="cta-btn cta-in" id="applySyncCodeBtn" data-liquid-btn style="width:100%;">Gegevens herstellen</button>
+      <div class="modal-body">
+        <p id="syncCodeText" style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:12px;">Plak hier je gekopieerde sync-code om je saldo, transacties en instellingen over te zetten.</p>
+        <textarea class="text-input" id="syncCodeTextarea" rows="4" placeholder="SV1-..."></textarea>
+      </div>
+      <div class="modal-foot">
+        <div class="inline-error" id="syncCodeError"></div>
+        <button type="button" class="cta-btn cta-in" id="applySyncCodeBtn" data-liquid-btn style="width:100%;">Gegevens herstellen</button>
+      </div>
     </div>
   </div>
 
@@ -3386,10 +3404,14 @@
         <h2 id="confirmTitle">Weet je het zeker?</h2>
         <button type="button" class="icon-btn" id="closeConfirmBtn" data-liquid-btn aria-label="Sluit">✕</button>
       </div>
-      <p id="confirmMessage" style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:16px;"></p>
-      <div class="action-grid">
-        <button type="button" class="btn-pill" id="confirmCancelBtn" data-liquid-btn>Annuleren</button>
-        <button type="button" class="cta-btn cta-out" id="confirmOkBtn" data-liquid-btn>Bevestigen</button>
+      <div class="modal-body">
+        <p id="confirmMessage" style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:16px;"></p>
+      </div>
+      <div class="modal-foot">
+        <div class="action-grid">
+          <button type="button" class="btn-pill" id="confirmCancelBtn" data-liquid-btn>Annuleren</button>
+          <button type="button" class="cta-btn cta-out" id="confirmOkBtn" data-liquid-btn>Bevestigen</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3401,11 +3423,15 @@
         <h2 id="installModalTitle">Wil je de app installeren?</h2>
         <button type="button" class="icon-btn" id="closeInstallModalBtn" data-liquid-btn aria-label="Sluit">✕</button>
       </div>
-      <p id="installModalText" style="font-size:0.9rem;margin-bottom:8px;"></p>
-      <p id="installModalNote" style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;" hidden></p>
-      <div style="display:flex;gap:10px;margin-top:6px;">
-        <button type="button" class="btn-pill" id="installModalNoBtn" data-liquid-btn style="flex-shrink:0;">Nee, later</button>
-        <button type="button" class="cta-btn cta-in" id="installModalYesBtn" data-liquid-btn style="flex:1;">Ja, installeren</button>
+      <div class="modal-body">
+        <p id="installModalText" style="font-size:0.9rem;margin-bottom:8px;"></p>
+        <p id="installModalNote" style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;" hidden></p>
+      </div>
+      <div class="modal-foot">
+        <div style="display:flex;gap:10px;margin-top:6px;">
+          <button type="button" class="btn-pill" id="installModalNoBtn" data-liquid-btn style="flex-shrink:0;">Nee, later</button>
+          <button type="button" class="cta-btn cta-in" id="installModalYesBtn" data-liquid-btn style="flex:1;">Ja, installeren</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3417,9 +3443,13 @@
         <h2 id="goalsModalTitle">Mijn spaardoelen</h2>
         <button type="button" class="icon-btn" id="closeGoalsModalBtn" data-liquid-btn aria-label="Sluit">✕</button>
       </div>
-      <p id="goalsModalHint" style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">Je geld vult eerst het bovenste doel, de rest gaat naar het volgende.</p>
-      <div class="goal-list" id="goalList"></div>
-      <button type="button" class="cta-btn cta-in" id="goalsAddBtn" data-liquid-btn style="width:100%;">+ Nieuw doel</button>
+      <div class="modal-body">
+        <p id="goalsModalHint" style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">Je geld vult eerst het bovenste doel, de rest gaat naar het volgende.</p>
+        <div class="goal-list" id="goalList"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="cta-btn cta-in" id="goalsAddBtn" data-liquid-btn style="width:100%;">+ Nieuw doel</button>
+      </div>
     </div>
   </div>
 
@@ -3430,23 +3460,27 @@
         <h2 id="goalModalTitle">Spaardoel instellen</h2>
         <button type="button" class="icon-btn" id="closeGoalModalBtn" data-liquid-btn aria-label="Sluit">✕</button>
       </div>
-      <div class="field-stack" style="margin-bottom:10px;">
-        <label class="field-label" for="goalModalNameInput" id="goalModalNameLabel">Waar spaar je voor?</label>
-        <input type="text" class="text-input" id="goalModalNameInput" maxlength="32" placeholder="Bijv. Nieuwe fiets" />
+      <div class="modal-body">
+        <div class="field-stack" style="margin-bottom:10px;">
+          <label class="field-label" for="goalModalNameInput" id="goalModalNameLabel">Waar spaar je voor?</label>
+          <input type="text" class="text-input" id="goalModalNameInput" maxlength="32" placeholder="Bijv. Nieuwe fiets" />
+        </div>
+        <div class="field-stack" style="margin-bottom:8px;">
+          <label class="field-label" for="goalModalAmountInput" id="goalModalAmountLabel">Doelbedrag (€)</label>
+          <input type="text" inputmode="decimal" class="text-input" id="goalModalAmountInput" placeholder="Bijv. 100,00" />
+        </div>
+        <div class="field-stack" style="margin-bottom:8px;">
+          <label class="field-label" for="goalModalDateInput" id="goalModalDateLabel">Wanneer wil je het hebben? (mag leeg)</label>
+          <input type="date" class="text-input" id="goalModalDateInput" />
+        </div>
+        <div class="goal-extra"><button type="button" class="btn-pill" id="goalModalFirstBtn" data-liquid-btn hidden>Eerst hiervoor sparen</button><button type="button" class="btn-pill" id="goalModalMoreBtn" data-liquid-btn hidden>+ Nog een doel</button></div>
       </div>
-      <div class="field-stack" style="margin-bottom:8px;">
-        <label class="field-label" for="goalModalAmountInput" id="goalModalAmountLabel">Doelbedrag (€)</label>
-        <input type="text" inputmode="decimal" class="text-input" id="goalModalAmountInput" placeholder="Bijv. 100,00" />
-      </div>
-      <div class="field-stack" style="margin-bottom:8px;">
-        <label class="field-label" for="goalModalDateInput" id="goalModalDateLabel">Wanneer wil je het hebben? (mag leeg)</label>
-        <input type="date" class="text-input" id="goalModalDateInput" />
-      </div>
-      <div class="inline-error" id="goalModalError"></div>
-      <div class="goal-extra"><button type="button" class="btn-pill" id="goalModalFirstBtn" data-liquid-btn hidden>Eerst hiervoor sparen</button><button type="button" class="btn-pill" id="goalModalMoreBtn" data-liquid-btn hidden>+ Nog een doel</button></div>
-      <div style="display:flex;gap:10px;">
-        <button type="button" class="btn-pill danger" id="goalModalRemoveBtn" data-liquid-btn style="display:none;align-items:center;justify-content:center;flex-shrink:0;">Verwijderen</button>
-        <button type="button" class="cta-btn cta-in" id="goalModalSaveBtn" data-liquid-btn style="flex:1;">Opslaan</button>
+      <div class="modal-foot">
+        <div class="inline-error" id="goalModalError"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="btn-pill danger" id="goalModalRemoveBtn" data-liquid-btn style="display:none;align-items:center;justify-content:center;flex-shrink:0;">Verwijderen</button>
+          <button type="button" class="cta-btn cta-in" id="goalModalSaveBtn" data-liquid-btn style="flex:1;min-width:120px;">Opslaan</button>
+        </div>
       </div>
     </div>
   </div>
@@ -7717,6 +7751,17 @@
         closeAllModals();
         if (typeof cb === 'function') cb();
       });
+
+      // In de browser schuift het toetsenbord over de pagina heen; de vensters gaan er dan boven staan
+      const view = window.visualViewport;
+      if (view) {
+        const fit = () => {
+          const covered = Math.round(window.innerHeight - view.height - view.offsetTop);
+          document.documentElement.style.setProperty('--kb', covered > 80 && view.scale < 1.05 ? `${covered}px` : '0px');
+        };
+        view.addEventListener('resize', fit);
+        view.addEventListener('scroll', fit);
+      }
 
       // Backdrop click & Escape key close modals
       document.querySelectorAll('.modal-overlay').forEach((overlay) => {
