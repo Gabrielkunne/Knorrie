@@ -14,10 +14,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Knorrie" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
   <style>
+    /* Van de eigen site, dus zonder Google. De app krijgt het lettertype ingebouwd (android/app/build.gradle) */
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-weight: 200 800;
+      font-display: swap;
+      src: url(fonts/plus-jakarta-sans.woff2) format('woff2');
+    }
+
     /* ============================
        Theme Tokens & Base Reset
        ============================ */
@@ -3284,6 +3290,7 @@
             </div>
             <p id="syncStatus" role="status" style="margin:4px 0 0;font-size:0.74rem;line-height:1.4;color:var(--text-secondary);"></p>
             <div class="btn-row" style="gap:6px;margin-top:2px;">
+              <button type="button" class="btn-pill" id="longCodeBtn" data-liquid-btn hidden style="padding:7px 11px;font-size:0.76rem;">Maak een langere code</button>
               <button type="button" class="btn-pill" id="stopSyncBtn" data-liquid-btn hidden style="padding:7px 11px;font-size:0.76rem;">Stop met synchroniseren</button>
             </div>
           </div>
@@ -7606,7 +7613,7 @@
           return say('Geen internet. Je spaargeld staat veilig op dit toestel.', 'No internet. Your savings are safe on this device.');
         };
 
-        async function run(byHand) {
+        async function run(byHand, quiet) {
           if (!link) return;
           if (running) { again = true; return; }
           clearTimeout(timer);
@@ -7640,7 +7647,7 @@
               break;
             }
             failed = '';
-            if (byHand) showToast(say('Gesynchroniseerd! 🐷', 'Synced! 🐷'));
+            if (byHand && !quiet) showToast(say('Gesynchroniseerd! 🐷', 'Synced! 🐷'));
           } catch (err) {
             failed = why(err);
             if (byHand) showToast(failed);
@@ -7661,17 +7668,48 @@
           store();
           run(true);
         }
-        // Vijf willekeurige letters; minstens drie verschillende, zodat het niet "aaaaa" wordt
+        // Zestien willekeurige letters (ruim 72 bits): ook met de hele database in handen niet te raden.
+        // Zonder i, l en o, want die lijken op andere tekens. Oude, kortere codes blijven gewoon werken.
+        const ABC = 'abcdefghjkmnpqrstuvwxyz';
+        const LONG = new RegExp(`^[${ABC}]{4}(-[${ABC}]{4}){3}$`);
+        const dashed = (letters) => letters.match(/.{4}/g).join('-');
         function newCode() {
-          const abc = 'abcdefghijklmnopqrstuvwxyz';
-          for (;;) {
-            const r = crypto.getRandomValues(new Uint8Array(5));
-            const c = Array.from(r, (b) => abc[b % 26]).join('');
-            if (new Set(c).size >= 3) return c;
+          let c = '';
+          while (c.length < 16) {
+            const b = crypto.getRandomValues(new Uint8Array(1))[0];
+            if (b < 230) c += ABC[b % 23];   // 230 = 10 x 23, zo is elke letter even waarschijnlijk
+          }
+          return dashed(c);
+        }
+        // Nieuwe code, en nooit een die al van iemand anders is
+        async function fresh() {
+          let to;
+          do { to = await derive(newCode()); } while ((await read(to)).data);
+          return to;
+        }
+        // Van een oude code naar een lange. De kopie op de oude code blijft staan, want andere toestellen kunnen die nog gebruiken
+        async function upgrade() {
+          if (!link || running || connecting) return;
+          const old = link;
+          connecting = true;
+          show();
+          try {
+            await run(true, true);   // eerst ophalen wat er op andere toestellen is veranderd
+            if (failed || link !== old) return;
+            const to = await fresh();
+            if (link === old) begin(to);
+          } catch (err) {
+            showToast(why(err));
+          } finally {
+            connecting = false;
+            show();
           }
         }
         async function connect(raw) {
-          const code = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+          let code = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+          // Een lange code mag ook zonder streepjes of met spaties
+          const letters = code.replace(/[\s\u2010-\u2015-]/g, '');
+          if (letters.length === 16 && LONG.test(dashed(letters))) code = dashed(letters);
           if (!window.crypto || !crypto.subtle) {
             showToast(say('Synchroniseren kan niet in deze browser', 'Syncing is not possible in this browser'));
             return;
@@ -7696,9 +7734,7 @@
               }
             }
             if (!data) {
-              // Nieuwe code, en nooit een die al van iemand anders is
-              do { to = await derive(newCode()); } while ((await read(to)).data);
-              begin(to);
+              begin(await fresh());
               return;
             }
             const cents = data.tx.reduce((sum, x) => sum + (x.type === 'in' ? x.amountCents : -x.amountCents), 0);
@@ -7737,6 +7773,11 @@
           const off = document.getElementById('stopSyncBtn');
           off.hidden = !link;
           off.textContent = say('Stop met synchroniseren', 'Stop syncing');
+          const oldCode = Boolean(link) && !LONG.test(link.code);
+          const longer = document.getElementById('longCodeBtn');
+          longer.hidden = !oldCode;
+          longer.disabled = busyNow;
+          longer.textContent = say('Maak een langere code', 'Make a longer code');
           let text = say('Nog geen code? Tik op Synchroniseer, dan maakt Knorrie er een. Vul die in op je andere toestel.',
             'No code yet? Tap Sync and Knorrie makes one. Enter it on your other device.');
           if (link) {
@@ -7745,6 +7786,7 @@
             text = failed || (when
               ? say(`Vul deze code in op je andere toestel en deel hem met niemand. Laatst gesynchroniseerd: ${when}.`, `Enter this code on your other device and share it with nobody else. Last synced: ${when}.`)
               : say('Nog niet gesynchroniseerd.', 'Not synced yet.'));
+            if (oldCode && !failed) text += say(' Je hebt nog een oude code. Een langere beschermt je spaargeld beter.', ' You still have an old code. A longer one protects your savings better.');
           }
           document.getElementById('syncStatus').textContent = text;
         }
@@ -7760,11 +7802,19 @@
           replaced() { if (link) { link.base = null; store(); } },   // hele stand ingeladen: samenvoegen, niets wissen
           linked: () => Boolean(link),
           stop,
+          upgrade,
           show,
         };
       })();
       on('syncNowBtn', 'click', codeSync.button);
       on('personalCodeInput', 'keydown', (e) => { if (e.key === 'Enter') { e.target.blur(); codeSync.button(); } });
+      on('longCodeBtn', 'click', () => {
+        const en = detectLang() === 'en';
+        openConfirm(en ? 'Make a longer code?' : 'Een langere code maken?',
+          en ? 'This device gets a new code and your savings come along. On your other devices, tap Stop syncing, enter the new code and tap Sync. Until then, they no longer sync with this device.'
+            : 'Dit toestel krijgt een nieuwe code en je spaargeld gaat mee. Tik op je andere toestellen op Stop met synchroniseren, vul daar de nieuwe code in en tik op Synchroniseer. Tot die tijd lopen ze niet meer gelijk met dit toestel.',
+          codeSync.upgrade, en ? 'Make code' : 'Maak code');
+      });
       on('stopSyncBtn', 'click', () => {
         const en = detectLang() === 'en';
         openConfirm(en ? 'Stop syncing?' : 'Stoppen met synchroniseren?',

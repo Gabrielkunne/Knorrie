@@ -1,8 +1,7 @@
 /* Knorrie service worker
    Verhoog VERSION bij elke release, dan krijgen gebruikers de update-melding. */
-const VERSION = 'v45';
+const VERSION = 'v46';
 const SHELL_CACHE = `spaarvarken-shell-${VERSION}`;
-const FONT_CACHE = 'spaarvarken-fonts-v1';
 
 const SHELL = [
   './',
@@ -10,6 +9,7 @@ const SHELL = [
   'styles.css',
   'app.js',
   'manifest.webmanifest',
+  'fonts/plus-jakarta-sans.woff2',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
@@ -32,7 +32,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys
-      .filter((k) => k.startsWith('spaarvarken-shell-') && k !== SHELL_CACHE)
+      .filter((k) => k.startsWith('spaarvarken-') && k !== SHELL_CACHE)   // ook het vroegere lettertype van Google
       .map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
@@ -75,19 +75,6 @@ async function staleWhileRevalidate(event, cacheName) {
   return cached || (await network) || Response.error();
 }
 
-async function cacheFirst(request, cacheName) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
-  if (cached) return cached;
-  try {
-    const res = await fetch(request);
-    if (res && (res.ok || res.type === 'opaque')) cache.put(request, res.clone());
-    return res;
-  } catch (err) {
-    return Response.error();
-  }
-}
-
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -99,16 +86,6 @@ self.addEventListener('fetch', (event) => {
   // Pagina's: eerst netwerk, offline terugvallen op de opgeslagen app
   if (request.mode === 'navigate') {
     event.respondWith(networkFirstNavigation(request));
-    return;
-  }
-
-  // Google Fonts: stylesheet verversen op de achtergrond, fontbestanden vast bewaren
-  if (url.hostname === 'fonts.googleapis.com') {
-    event.respondWith(staleWhileRevalidate(event, FONT_CACHE));
-    return;
-  }
-  if (url.hostname === 'fonts.gstatic.com') {
-    event.respondWith(cacheFirst(request, FONT_CACHE));
     return;
   }
 

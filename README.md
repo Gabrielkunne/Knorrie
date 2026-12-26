@@ -39,7 +39,9 @@ Zet je potje op je startscherm: kies in de app **Instellingen → Widget**, of h
 
 ## Synchroniseren
 
-Tik bij **Instellingen → Persoonlijke code** op **Synchroniseer**. Knorrie maakt dan een code van 5 letters. Vul die in op je andere toestel en tik daar ook op **Synchroniseer**. Daarna gaat het vanzelf. Deel de code met niemand: wie hem kent, kan bij je spaargeld.
+Tik bij **Instellingen → Persoonlijke code** op **Synchroniseer**. Knorrie maakt dan een code van 16 letters, zoals `abcd-efgh-jkmn-pqrs`. Vul die in op je andere toestel en tik daar ook op **Synchroniseer**. Daarna gaat het vanzelf. Deel de code met niemand: wie hem kent, kan bij je spaargeld.
+
+Oude, kortere codes blijven werken. Heb je er zo een, dan staat er een knop **Maak een langere code**. Vul de nieuwe code daarna ook in op je andere toestellen.
 
 Je gegevens worden op je toestel versleuteld voordat ze naar de opslagplek gaan ([`sync/worker.js`](sync/worker.js), een Cloudflare Worker met een database in Europa). Je code wordt nooit verstuurd.
 
